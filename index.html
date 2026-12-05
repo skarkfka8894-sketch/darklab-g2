@@ -590,7 +590,7 @@ Object.assign(Q,{
     h:['깜깜한 곳에 둔 씨앗도, 흙 없이 젖은 솜 위에 둔 씨앗도 싹이 튼다.','씨앗이 싹 트려면 물과 알맞은 온도가 필요하다.']},
   GATE4:{t:'온실 출구 다이얼',room:'온실',kind:'text',s:'계단으로 내려가는 문에 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「네 번째 숫자」</b>',
     q:'학습지에 적어 둔 단서로 넷째 자리 숫자를 계산해 넣자.',a:['8'],ph:'숫자 하나',
-    h:['학습지 11번, 12번 칸을 다시 보자.','광합성으로 만들어지는 물질의 수 + 도구함 카드 짝의 수.']},
+    h:['학습지 7번, 8번 칸을 다시 보자.','광합성으로 만들어지는 물질의 수 + 도구함 카드 짝의 수.']},
   QN1:{t:'호흡 기관 포스터',room:'보건실',kind:'order',s:'누렇게 바랜 호흡 기관 포스터. 공기가 지나가는 길을 누군가 손톱으로 긁어 놓았다. <b>「내 숨이 지나간 길을 따라와.」</b>',
     q:'코로 들어온 공기가 지나가는 차례대로 눌러 보자.',items:['코','숨관','숨관가지','허파꽈리'],seq:[0,1,2,3],
     h:['호흡계는 코, 숨관, 숨관가지, 허파로 이루어져 있다.','숨관은 두 갈래의 숨관가지로 갈라지고, 숨관가지는 허파 속에서 더 갈라져 허파꽈리와 연결된다.']},
@@ -611,7 +611,7 @@ Object.assign(Q,{
     h:['날씨가 추워도 더워도 몸속 온도는 늘 비슷하게 유지된다.','정상 체온은 약 36.5 °C이다.']},
   GATE5:{t:'보건실 뒷문 다이얼',room:'보건실',kind:'text',s:'비상구 표시등 아래 뒷문에 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「다섯 번째 숫자」</b>',
     q:'학습지에 적어 둔 단서로 다섯째 자리 숫자를 계산해 넣자.',a:['6'],ph:'숫자 하나',
-    h:['학습지 14번, 15번 칸을 다시 보자.','포스터 속 허파의 개수 + 배설계 이름표의 수.']},
+    h:['학습지 9번, 10번 칸을 다시 보자.','포스터 속 허파의 개수 + 배설계 이름표의 수.']},
   QP1:{t:'누런 액체 병',room:'과학준비실',kind:'choice',s:'병 안의 누런 액체가 저절로 일렁인다. 병 옆에 붙은 새 라벨. <b>「베네딕트 용액을 넣고 가열했더니 황적색으로 변했다.」</b>',
     q:'베네딕트 용액으로 검출할 수 있는 영양소는?',o:['포도당','녹말','단백질','지방'],a:['포도당'],
     h:['녹말은 아이오딘-아이오딘화 칼륨 용액, 단백질은 뷰렛 용액, 지방은 수단 Ⅲ 용액으로 검출한다.','포도당이 든 용액에 베네딕트 용액을 넣고 가열하면 황적색으로 변한다.']},
@@ -632,7 +632,7 @@ Object.assign(Q,{
     h:['운동을 하면 근육이 일을 많이 한다. 일을 하려면 무엇이 더 필요할까?','심장이 빨리 뛰면 혈액이 산소와 영양소를 더 빨리, 더 많이 온몸으로 나른다.']},
   GATE6:{t:'마지막 문',room:'과학준비실',kind:'text',s:'복도로 나가는 문에 마지막 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「여섯 번째 숫자. 이것만 맞추면 집에 갈 수 있어.」</b>',
     q:'학습지에 적어 둔 단서로 여섯째 자리 숫자를 계산해 넣자.',a:['8'],ph:'숫자 하나',
-    h:['학습지 17번, 18번 칸을 다시 보자.','심장의 방 수(심방 2개 + 심실 2개) + 모형에 끼운 장기 수.']},
+    h:['학습지 11번, 12번 칸을 다시 보자.','심장의 방 수(심방 2개 + 심실 2개) + 모형에 끼운 장기 수.']},
 });
 const MAIN_Q=['Q1','Q2','Q3','Q4','Q5','Q6','QD1','QD2','QD3','QD4','QD5','QD6','QB1','QB2','QB3','QB4','QB5','QB6','QW1','QW2','QW3','QW4','QG1','QG2','QG3','QG4','QG5','QG6','QN1','QN2','QN3','QN4','QN5','QN6','QP1','QP2','QP3','QP4','QP5','QP6'];
 
@@ -956,8 +956,8 @@ function itemView(k){
 
 /* ═════════ 대화 상자 ═════════ */
 function open(html,wide){clearInterval(card._rt);card.classList.remove('reading');card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
-/* 글이 나오면 5초 동안 읽기만 (버튼 잠금) */
-const READ_SEC=(window.__READSEC??5);
+/* 글이 나오면 4초 동안 읽기만 (버튼 잠금) */
+const READ_SEC=(window.__READSEC??4);
 const READ_SEEN=new Set();
 function readHold(key,sec=READ_SEC){
   if(sec<=0)return;
@@ -1201,7 +1201,7 @@ function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
-  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:5));
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:4));
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
     <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b> — ${o.slot.t}</div>`:''}
@@ -1380,7 +1380,7 @@ Object.assign(ACT,{
       return story('텅 빈 인체 모형',`<p>모형의 장기가 모두 빠져 있다. 빈자리에 맞는 부품을 찾아 가방에서 골라 끼우자.</p><div class="scrap">아직 빈자리 — ${miss.join(', ')}</div>`,'돌아간다')}
     quiz(Q[held],()=>{take(held);S.flags['p_'+held]=1;SND.heart();render();
       if(['heart','lung','stomach','liver'].every(k=>S.flags['p_'+k]))setTimeout(()=>story('모형이 눈을 떴다',`<div class="scrap">마지막 부품을 끼우자 모형의 가슴이 오르내리고, 배 속에서 꾸르륵 소리가 난다.<br>감겨 있던 모형의 눈이 천천히 떠진다. 그리고 복도 문을 가리킨다.</div>`,'계속',()=>
-        wsShow({who:'journal',text:'모형에 장기를 몇 개 끼웠는지 적어.<br>…이제 이 아이도 숨을 쉬고, 먹고, 피가 돈다.',slot:{n:18,t:'인체 모형에 끼운 장기 수'}})),600)});
+        wsShow({who:'journal',text:'모형에 장기를 몇 개 끼웠는지 적어.<br>…이제 이 아이도 숨을 쉬고, 먹고, 피가 돈다.',slot:{n:12,t:'인체 모형에 끼운 장기 수'}})),600)});
   },
   pGate(){
     const left=[];
@@ -1437,7 +1437,7 @@ function sortGame(){
     if(b.dataset.k===deck[0][1]){ok++;deck.shift();SND.tone(480+ok*60,.08);$('#mgc').textContent=ok+' / 8';say('');
       if(!deck.length){stop();busyS=true;S.flags.sort=true;SND.unlock();$('#sc').textContent='완료!';
         setTimeout(()=>story('이름표를 모두 붙였다',`<div class="scrap">마지막 이름표를 붙이자 기록지 맨 아래에 연필 글씨가 떠오른다.<br>「숨은 들어오고, 찌꺼기는 나간다. 너는?」</div>`,'계속',()=>{
-          wsShow({who:'bone',text:'분류 끝~ 배설계 이름표가 몇 장이었는지 적어 둬.<br>나는 배설할 게 없어. 뼈만 있거든.',slot:{n:15,t:'배설계 이름표의 수'}})}),700);return}
+          wsShow({who:'bone',text:'분류 끝~ 배설계 이름표가 몇 장이었는지 적어 둬.<br>나는 배설할 게 없어. 뼈만 있거든.',slot:{n:10,t:'배설계 이름표의 수'}})}),700);return}
       show()}
     else{SND.bad();left=Math.max(1,left-3);say('지지직! 3초가 줄었다.',false);$('#sc').classList.add('bad');setTimeout(()=>$('#sc').classList.remove('bad'),400);deck.push(deck.shift());show()}});
   show();
@@ -1468,7 +1468,7 @@ function memoryGame(){
     if(cards[a.dataset.i].k===cards[b.dataset.i].k){a.classList.add('ok');b.classList.add('ok');ok++;SND.tone(500+ok*80,.1);$('#mgc').textContent=ok+' / 6 쌍';
       if(ok===6){S.flags.memory=true;SND.unlock();say('모든 짝을 찾았다!',true);
         setTimeout(()=>story('6쌍 모두 찾았다',`<div class="scrap">마지막 짝을 맞추자 카드들이 한꺼번에 툭 떨어진다.<br>카드 뒷면마다 같은 글씨가 적혀 있다. 「여기서 나가게 해 줘.」</div>`,'계속',()=>{
-          wsShow({who:'bone',text:'짝 맞추기 끝~ 몇 쌍이었는지 적어 둬.<br>나는 짝이 없어. 뼈만 있거든. …농담이야.',slot:{n:12,t:'도구함 카드 짝의 수'}})}),900)}}
+          wsShow({who:'bone',text:'짝 맞추기 끝~ 몇 쌍이었는지 적어 둬.<br>나는 짝이 없어. 뼈만 있거든. …농담이야.',slot:{n:8,t:'도구함 카드 짝의 수'}})}),900)}}
     else{busyM=true;b.classList.add('bad');a.classList.add('bad');SND.bad();setTimeout(()=>{a.classList.remove('up','bad');b.classList.remove('up','bad');busyM=false},800)}});
 }
 
@@ -1493,7 +1493,7 @@ function simonGame(){
     got++;if(got===seq.length){busyS=true;round++;
       if(round===LENS.length){S.flags.simon=true;SND.unlock();$('#sm').textContent='4판 통과!';say('믹서 화면에 「4판 통과」가 뜬다.',true);
         setTimeout(()=>story('4판 통과',`<div class="scrap">마지막 소리가 끝나자 믹서의 모든 불이 한꺼번에 꺼진다.<br>그리고 스피커에서… 박수 소리. 이 방에는 나밖에 없는데.</div>`,'계속',()=>{
-          wsShow({who:'bone',text:'오~ 귀 좋은데? 몇 판 넘겼는지 적어 둬~<br>나는 귀가 없어서 이런 거 못 해. 뼈만 있거든.',slot:{n:9,t:'믹서에서 넘긴 판 수'}})}),900)}
+          wsShow({who:'bone',text:'오~ 귀 좋은데? 몇 판 넘겼는지 적어 둬~<br>나는 귀가 없어서 이런 거 못 해. 뼈만 있거든.',slot:{n:6,t:'믹서에서 넘긴 판 수'}})}),900)}
       else{say('통과! 다음 판.',true);setTimeout(()=>{say('');next()},1100)}}});
   next();
 }
@@ -1558,7 +1558,7 @@ function reflectGame(){
     svg.querySelectorAll('.mir').forEach(el=>el.onclick=()=>{if(done)return;const k=el.dataset.k;M[k]=M[k]==='/'?'\\':'/';SND.tone(700,.05,{vol:.03});draw()});
     if(t.win&&!done){done=true;S.flags.reflect=true;SND.unlock();say('빛이 감지기에 닿았다!',true);
       setTimeout(()=>story('감지기가 초록빛으로 바뀐다',`<div class="scrap">빛이 감지기에 닿자 붉던 불이 초록빛으로 바뀐다. 문 안쪽에서 딸깍, 걸쇠가 풀리는 소리.<br>…그리고 거울 쪽에서 누가 박수를 친다. 한 번, 두 번.</div>`,'계속',()=>{
-        wsShow({who:'bone',text:'오~ 빛 길 만들었네? 빛이 거울에 몇 번 부딪혔는지 셌어?<br>세어서 적어 둬~ 나중에 문 열 때 필요하거든.',slot:{n:6,t:'빛이 부딪힌 거울의 수'}})}),900)}
+        wsShow({who:'bone',text:'오~ 빛 길 만들었네? 빛이 거울에 몇 번 부딪혔는지 셌어?<br>세어서 적어 둬~ 나중에 문 열 때 필요하거든.',slot:{n:4,t:'빛이 부딪힌 거울의 수'}})}),900)}
   }
   draw();
 }
@@ -1572,7 +1572,7 @@ function wireMaze(){
   mazeGame($('#mz'),{cols:8,rows:5,seed:20261013,bulbs:3,decoys:3,goalTag:'⏻',startTag:'🔋',onWin:lit=>{
     S.flags.maze=true;SND.unlock();
     story('전구가 켜졌다',`<div class="scrap">회로가 이어지자 지나온 길의 전구들이 하나씩 켜진다.<br>…그리고 꺼진 전구들 쪽에서 누가 숨을 내쉬는 소리.</div>`,'계속',()=>{
-      wsShow({who:'bone',text:`어이 거기~ 방금 불 켜진 전구 몇 개였는지 셌지?<br>안 적으면 까먹는다~ 나도 그래서 뼈만 남았잖아.`,slot:{n:3,t:'회로 미로에서 불이 켜진 전구 수'}})});
+      wsShow({who:'bone',text:`어이 거기~ 방금 불 켜진 전구 몇 개였는지 셌지?<br>안 적으면 까먹는다~ 나도 그래서 뼈만 남았잖아.`,slot:{n:2,t:'회로 미로에서 불이 켜진 전구 수'}})});
   }});
 }
 const AFTER={
@@ -1580,15 +1580,15 @@ const AFTER={
     setTimeout(()=>jumpScare({img:'nurse_bed_shadow.jpg',size:'250% auto',pos:'45.8% 21.7%',
       t:'커튼이 확 젖혀졌다',s:'그림자가 커튼을 뚫고 나를 덮쳤다… 고 생각했다.<br>다시 보니 커튼은 그대로 닫혀 있다. 그런데 그 뒤의 그림자가 <b>이쪽으로 고개를 돌리고</b> 있다.'}),1800)},
   QP1:()=>{SND.creak();toast('뒤에서 무언가 바닥을 끄는 소리… 스윽.')},
-  QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>로 이루어져 있어.<br>좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:17,t:'심장의 방 수 (심방 + 심실)'}}),
-  QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파를 세어 봐.<br>왼쪽, 오른쪽… 그리고 커튼 쪽을 봐.',slot:{n:14,t:'포스터 속 허파의 개수'}})},
+  QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>로 이루어져 있어.<br>좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:11,t:'심장의 방 수 (심방 + 심실)'}}),
+  QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파를 세어 봐.<br>왼쪽, 오른쪽… 그리고 커튼 쪽을 봐.',slot:{n:9,t:'포스터 속 허파의 개수'}})},
   QN2:()=>{SND.heart();toast('그림자가 숨을 멈췄다. 이쪽을 보는 것 같다.')},
   QG1:()=>{SND.whisper();toast('화분 쪽에서 바스락… 무언가 움직였다.')},
-  QG3:()=>wsShow({who:'teacher',text:`치익… 잘 찾았어. 초록색 알갱이가 <b>엽록체</b>야. 엽록체 속 엽록소가 빛에너지를 흡수해.<br>엽록체에서 이산화 탄소와 물로 <b>포도당과 산소</b>, 두 가지 물질이 만들어져.`,slot:{n:11,t:'광합성으로 만들어지는 물질의 수 (포도당, 산소)'}}),
+  QG3:()=>wsShow({who:'teacher',text:`치익… 잘 찾았어. 초록색 알갱이가 <b>엽록체</b>야. 엽록체 속 엽록소가 빛에너지를 흡수해.<br>엽록체에서 이산화 탄소와 물로 <b>포도당과 산소</b>, 두 가지 물질이 만들어져.`,slot:{n:7,t:'광합성으로 만들어지는 물질의 수 (포도당, 산소)'}}),
   QG5:()=>{SND.heart();toast('화분들이 동시에 고개를 숙였다…')},
-  QD1:()=>wsShow({who:'journal',text:'빛 세 가지를 모으면 흰빛.<br>이 세 빛을 잊지 마.',slot:{n:5,t:'빛의 삼원색 세 가지'}}),
+  QD1:()=>wsShow({who:'journal',text:'빛 세 가지를 모으면 흰빛.<br>이 세 빛을 잊지 마.',slot:{n:3,t:'빛의 삼원색 세 가지'}}),
   QD3:()=>{SND.whisper();toast('거울 속에 무언가 달라졌다…')},
-  QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.`,slot:{n:8,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
+  QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.`,slot:{n:5,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
   QB5:()=>{SND.heart();toast('창밖에서 무언가 움직였다…')},
   QW1:()=>{SND.whisper();toast('나뭇잎이 멈췄다. 물결은 아직 퍼지고 있는데.')},
   QW2:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동에서 가장 높은 곳은 <b>마루</b>, 가장 낮은 곳은 <b>골</b>이야.<br>마루에서 이웃한 마루까지의 거리가 <b>파장</b>, 진동 중심에서 마루까지의 높이가 <b>진폭</b>이야.`,slot:null}),
@@ -1596,32 +1596,32 @@ const AFTER={
   QW4:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동이 진행할 때 매질이 진동하면서 <b>에너지</b>를 주변으로 전달해.<br>그래서 파도는 바위를 깎고, 지진파는 건물을 무너뜨리기도 해.`,slot:null}),
   Q1:()=>ACT.circuit(),
   Q4:()=>ACT.circuit(),
-  Q3:()=>wsShow({who:'journal',text:'적어 두지 않으면 잊어버린다.<br>나처럼.',slot:{n:2,t:'전류가 흐르는 코일 주위에 생기는 것'}}),
+  Q3:()=>wsShow({who:'journal',text:'적어 두지 않으면 잊어버린다.<br>나처럼.',slot:{n:1,t:'전류가 흐르는 코일 주위에 생기는 것'}}),
   Q5:()=>toast('주머니 속에 손전등이 있었다. 가방을 눌러 손에 들 수 있다.'),
 };
 function onEnter(id){
   if(JUMPSCARE&&id==='prep'&&S.solved.QP1&&!S.seen.scare){S.seen.scare=1;setTimeout(()=>jumpScare({img:'scare_model.jpg',
     t:'…방금 뭐였지?',s:'눈앞에 인체 모형의 얼굴이 있었다. 눈을 번쩍 뜨고.<br>정신을 차리고 보니 인체 모형은 <b>서랍장 옆</b>에 서 있다. 아까는 방 한가운데 있었는데.<br>모형의 눈이 이쪽을 보고 있다.'}),1600)}
   if(id==='prep'&&!S.seen.prepIntro){S.seen.prepIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어. 방 이름이랑 목표부터 적자.`,
-      slot:{n:16,t:'방 이름: 과학준비실 / 목표: 인체 모형을 되살리고 마지막 문 열기'}}),700)}
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어.`,
+      slot:null}),700)}
   if(id==='nurse'&&!S.seen.nurseIntro){S.seen.nurseIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 보건실이구나. ${TEACHER_CALL}야.<br>여긴 숨과 몸의 방이야. 뒷문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
-      slot:{n:13,t:'방 이름: 보건실 / 목표: 호흡과 배설의 비밀을 풀고 뒷문 열기'}}),700)}
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 보건실이구나. ${TEACHER_CALL}야.<br>여긴 숨과 몸의 방이야. 뒷문에도 숫자 다이얼이 있대.`,
+      slot:null}),700)}
   if(id==='gh'&&!S.seen.ghIntro){S.seen.ghIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 옥상 온실이구나. ${TEACHER_CALL}야.<br>여긴 식물의 방이야. 계단 문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
-      slot:{n:10,t:'방 이름: 옥상 온실 / 목표: 식물의 비밀을 풀고 계단 문 열기'}}),700)}
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 옥상 온실이구나. ${TEACHER_CALL}야.<br>여긴 식물의 방이야. 계단 문에도 숫자 다이얼이 있대.`,
+      slot:null}),700)}
   if(id==='lab'&&!S.seen.labIntro){S.seen.labIntro=1;
-    setTimeout(()=>{SND.chalk();wsShow({who:'teacher',text:`치익… 치지직… 들리니? ${TEACHER_CALL}야.<br>과학실에 갇혔다고? 침착해. 이 무전기로 도와줄게.<br>지금 있는 방 이름이랑, 해야 할 일부터 학습지에 적자.`,
-      slot:{n:1,t:'방 이름: 과학실 / 목표: 배전반을 고쳐 비상등 켜기, 암실 문 열기'}})},500)}
+    setTimeout(()=>{SND.chalk();wsShow({who:'teacher',text:`치익… 치지직… 들리니? ${TEACHER_CALL}야.<br>과학실에 갇혔다고? 침착해. 이 무전기로 도와줄게.<br>노란 점을 하나씩 눌러 살펴보자.`,
+      slot:null})},500)}
   if(id==='board'&&S.flags.power&&!S.seen.boardRed){S.seen.boardRed=1;SND.whisper()}
   if(id==='dark'&&!S.seen.darkIntro){S.seen.darkIntro=1;toast('손전등을 켰다. 손가락을 움직여 비춰 보자.');
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 암실까지 왔구나. ${TEACHER_CALL}야.<br>여긴 빛의 방이야. 철문은 빛으로만 열린대.<br>방 이름이랑 목표부터 적고 시작하자.`,
-      slot:{n:4,t:'방 이름: 암실 / 목표: 빛 감지기에 빛을 보내 철문 열기'}}),900)}
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 암실까지 왔구나. ${TEACHER_CALL}야.<br>여긴 빛의 방이야. 철문은 빛으로만 열린대.`,
+      slot:null}),900)}
   if(id==='dmirror'&&S.solved.QD3&&!S.seen.ghostSeen){S.seen.ghostSeen=1;SND.heart()}
   if(id==='bc'&&!S.seen.bcIntro){S.seen.bcIntro=1;SND.radio();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 방송실이구나. ${TEACHER_CALL}야.<br>여긴 소리와 파동의 방이야. 복도로 나가는 문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
-      slot:{n:7,t:'방 이름: 방송실 / 목표: 테이프 녹음을 듣고 복도로 나가는 문 열기'}}),700)}
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 방송실이구나. ${TEACHER_CALL}야.<br>여긴 소리와 파동의 방이야. 복도로 나가는 문에도 숫자 다이얼이 있대.`,
+      slot:null}),700)}
   if(id==='bwin'&&S.flags.tapePlayed&&!S.seen.shadow2){S.seen.shadow2=1;SND.heart()}
 }
 
@@ -1681,7 +1681,7 @@ const SLIDES=[
     <div class="who"><img src="skel_peek.png" alt=""><div><b>뼈 선배</b><br>과학실 해골 표본. 문제를 틀리면 놀리러 나타난다.</div></div>
     <div class="who"><div style="font-size:44px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
 ];
-const SLIDE_SEC=(window.__READSEC??5);
+const SLIDE_SEC=(window.__READSEC??4);
 function introSlides(st,i){
   if(i>=SLIDES.length)return howTo(st);
   const sl=SLIDES[i];
@@ -1701,7 +1701,7 @@ function howTo(st){
       <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
-      <li>⏳ 글은 <b>5초 동안</b> 천천히 읽어요. 틀리면 <b>5초 → 10초 → 15초</b> 기다려야 해요.</li>
+      <li>⏳ 글은 <b>4초 동안</b> 천천히 읽어요. 틀리면 <b>5초 → 10초 → 15초</b> 기다려야 해요.</li>
     </ol>
     <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">20</span>)</button></div></div>`;
   let n=(window.__READSEC??20);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
