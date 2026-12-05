@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>불 꺼진 과학실의 마지막 실험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Song+Myung&family=East+Sea+Dokdo&family=Gaegu:wght@400;700&family=Do+Hyeon&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080c; --ink:#dfe6f0; --mute:#8592a6; --line:#223047; --teal:#7fd1c7; --red:#e0565b; --gold:#e3c27a; --paper:#e8dcc0;
+  --f-body:'Gowun Dodum',sans-serif; --f-title:'Song Myung',serif; --f-chalk:'East Sea Dokdo',cursive;
+  --f-note:'Gaegu',cursive; --f-bone:'Do Hyeon',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100dvh}
+
+/* 위 막대 */
+#top{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #121a27;background:#080b11;flex:none}
+#where{font-family:var(--f-title);font-size:20px;letter-spacing:1px;color:#e9dfc8;min-width:120px}
+#slots{display:flex;gap:5px;margin-left:auto}
+#slots span{width:26px;height:32px;border:1px solid #2a3850;border-radius:5px;display:grid;place-items:center;font-family:var(--f-bone);color:#4b5a73;font-size:17px;background:#0b111b}
+.tbtn{background:#0e1520;border:1px solid #24324a;border-radius:8px;padding:6px 10px;font-size:14px;color:#b9c4d6}
+.tbtn:active{transform:scale(.96)}
+
+/* 무대 */
+#stage{flex:1;display:grid;place-items:center;min-height:0;position:relative}
+#frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px;box-shadow:0 0 60px #000}
+#scene{position:absolute;inset:0;transition:transform .5s cubic-bezier(.5,0,.6,1),opacity .5s ease,filter .5s}
+#scene.out{opacity:0}
+#scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#scene.dim .bg{filter:brightness(.82)}
+.spot{position:absolute;background:transparent;border:0;padding:0;z-index:2}
+.spot::after{content:"";position:absolute;inset:0;border-radius:8px;border:1.5px dashed rgba(180,220,230,.0);transition:.2s}
+.spot:hover::after,.spot.flash::after{border-color:rgba(180,220,230,.55);background:rgba(160,210,230,.07)}
+.spot{--dot:max(.3em,5px)}  /* 노란 점 크기: 여기 숫자로 조절 */
+.spot .dot{position:absolute;right:6%;top:6%;width:var(--dot);height:var(--dot);border-radius:50%;background:#ffd21f;box-shadow:0 0 .35em .12em rgba(255,210,31,.85),0 0 0 1px rgba(0,0,0,.55);pointer-events:none}
+.spot .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(255,210,31,.95);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.95}to{transform:scale(3.2);opacity:0}}
+.spot.done .dot{background:#7c8696;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.spot.done .dot::after{display:none}
+.spot:hover .dot,.spot.flash .dot{opacity:.25}
+.spot .tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(4,8,14,.78);border:1px solid #2a3a52;color:#d7e2f0;padding:.35em .8em;border-radius:20px;font-size:1.25em;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.spot:hover .tip,.spot.flash .tip{opacity:1}
+.spot.done .tip::before{content:"✓ ";color:var(--teal)}
+.pick{position:absolute;z-index:3;border:0;background:none;padding:0;filter:drop-shadow(0 .4em .6em rgba(0,0,0,.7));animation:bob 3s ease-in-out infinite}
+.pick img{width:100%;display:block}
+#card .endT{float:right;width:34%;max-width:220px;margin:-6px -6px 6px 12px;filter:drop-shadow(0 0 18px rgba(255,236,170,.25));animation:endRise 1.4s cubic-bezier(.2,1.2,.4,1) both,talk 2.4s ease-in-out 1.4s infinite;transform-origin:50% 100%}
+@keyframes endRise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.readbar{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,102,.08);border:1px dashed rgba(255,214,102,.45);color:#ffe7a3;font-size:15px;text-align:center}
+.readbar b{font-size:18px;margin:0 2px}
+#card.reading .opt,#card.reading .chip,#card.reading .go,#card.reading input{opacity:.55}
+#win{position:fixed;inset:0;z-index:320;background:#000;display:grid;place-items:center;overflow:hidden;text-align:center;cursor:default}
+#win .door{position:absolute;inset:0;display:flex}
+#win .door i{flex:1;background:linear-gradient(90deg,#0d0f14,#1c2230);border:1px solid #2a3142;animation:wDOpenL 1.3s cubic-bezier(.6,0,.2,1) .5s forwards}
+#win .door i+i{animation-name:wDOpenR;background:linear-gradient(270deg,#0d0f14,#1c2230)}
+@keyframes wDOpenL{to{transform:translateX(-102%)}}@keyframes wDOpenR{to{transform:translateX(102%)}}
+#win .light{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 55%,#fff8dc 0,#ffd77a 18%,#7a5a1a 45%,#05060a 75%);opacity:0;animation:wLightIn 1.6s ease-out .7s forwards}
+@keyframes wLightIn{to{opacity:1}}
+#win .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:wFlash .9s ease-out 1.5s}
+@keyframes wFlash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+#win .ttl{position:relative;font-family:var(--f-bone);font-size:clamp(64px,13vw,150px);line-height:1;color:#fff;letter-spacing:4px;
+  text-shadow:0 0 20px #ffd34d,0 0 60px #ff9f1c,0 6px 0 #8a4b00;display:flex;gap:.04em;justify-content:center}
+#win .ttl b{display:inline-block;opacity:0;animation:wPop .6s cubic-bezier(.2,1.6,.4,1) forwards,wBounce 1.6s ease-in-out infinite}
+@keyframes wPop{from{opacity:0;transform:scale(3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes wBounce{50%{transform:translateY(-10px)}}
+#win .sub{position:relative;margin-top:18px;font-family:var(--f-title);font-size:clamp(20px,3vw,30px);color:#2a1a00;background:rgba(255,248,220,.92);padding:8px 22px;border-radius:40px;opacity:0;animation:wFadeUp .6s ease-out 2.9s forwards}
+#win .who{position:relative;margin-top:10px;font-family:var(--f-note);font-size:clamp(18px,2.4vw,24px);color:#3b2600;opacity:0;animation:wFadeUp .6s ease-out 3.4s forwards}
+#win .go{position:relative;margin-top:26px;font-size:20px;padding:14px 34px;opacity:0;animation:wFadeUp .5s ease-out 4.2s forwards;background:#2a1a00;color:#ffe9a8;border:2px solid #ffd34d;border-radius:14px}
+@keyframes wFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#win .cf{position:absolute;top:-20px;width:10px;height:16px;opacity:0;animation:wFall linear forwards}
+@keyframes wFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(720deg)}}
+#win .sk{position:absolute;right:3%;bottom:-4%;width:min(24vw,230px);opacity:0;animation:wSkUp .8s cubic-bezier(.2,1.4,.4,1) 3.8s forwards}
+#win .gr{position:absolute;left:3%;bottom:-2%;width:min(26vw,250px);opacity:0;animation:wSkUp .8s cubic-bezier(.2,1.4,.4,1) 3.6s forwards}
+@keyframes wSkUp{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#win *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+#scare{position:fixed;inset:0;z-index:300;background-color:#000;background-repeat:no-repeat;
+  animation:scareIn .12s ease-out both;filter:contrast(1.5) saturate(.5) brightness(1.25)}
+#scare::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(120,0,0,.65));mix-blend-mode:multiply}
+#scare.out{animation:scareOut .5s ease-in forwards}
+@keyframes scareIn{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes scareOut{to{opacity:0;transform:scale(1.15)}}
+body.shake #app,body.shake #frame{animation:shk .08s linear 10}
+@keyframes shk{0%{transform:translate(0,0)}25%{transform:translate(-9px,5px)}50%{transform:translate(8px,-6px)}75%{transform:translate(-6px,-4px)}100%{transform:translate(0,0)}}
+#start .sbox.slide{max-width:660px;text-align:left;background:rgba(8,12,20,.86);padding:24px 30px;border-radius:16px;border:1px solid #2d3d57}
+.slide h2{text-align:center;margin:0 0 4px}.slide .pg{text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+#start .slide p{font-size:17px;line-height:1.8;margin:8px 0;text-align:left}
+.slide .route{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.slide .route span{padding:4px 10px;border-radius:999px;background:#13203a;border:1px solid #2d3d57;font-size:14px}
+.slide .who{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin:10px 0}
+.slide .who img{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#0b1220}
+.slide .go{display:block;margin:16px auto 0}
+@keyframes bob{50%{transform:translateY(-3%)}}
+#back{position:absolute;left:1.2%;bottom:2%;z-index:4;background:rgba(5,9,15,.8);border:1px solid #2d3d57;border-radius:30px;padding:.5em 1.1em;font-size:1.35em;color:#cfd9e8}
+.chalk{position:absolute;z-index:1;font-family:var(--f-chalk);color:rgba(240,246,240,.86);text-shadow:0 0 .08em rgba(255,255,255,.5);pointer-events:none;line-height:1.05}
+.chalk div{white-space:nowrap;clip-path:inset(0 0 0 0)}
+.chalk div.new{animation:write 2.6s steps(30) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.plate{position:absolute;font-family:var(--f-title);color:#2c2a26;pointer-events:none;transform:rotate(-1deg);opacity:.85}
+
+/* 손전등 */
+.torch{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--tx,50%) var(--ty,55%),rgba(0,0,0,0) 0,rgba(0,0,0,.08) 8%,rgba(0,0,0,.9) 17%,rgba(0,0,0,.965) 100%)}
+.sensor-on{position:absolute;width:9em;height:9em;margin:-4.5em 0 0 -4.5em;border-radius:50%;background:radial-gradient(rgba(150,255,190,.95),rgba(60,220,140,.35) 40%,transparent 70%);mix-blend-mode:screen;animation:glow 2s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes glow{50%{opacity:.6}}
+.hg{position:relative;border-radius:8px;overflow:hidden;touch-action:none;cursor:crosshair}
+.hg img{width:100%;display:block}
+.hgt{position:absolute;background:transparent;border:0;z-index:3;padding:0}
+.hgt.found{border:3px solid #ffd21f;border-radius:50%;box-shadow:0 0 14px rgba(255,210,31,.8);z-index:2}
+.hglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hglist span{background:#101827;border:1px solid #273650;border-radius:20px;padding:6px 12px;font-size:15px}
+.hglist span.ok{border-color:#57c08e;color:#9fe0bd}
+.hglist span.ok::before{content:"✓ "}
+.rf{display:block;margin:6px auto;max-width:100%;touch-action:manipulation}
+.rf .mir{cursor:pointer}
+
+/* 소리 따라 하기 */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.mc{aspect-ratio:1/1;border-radius:12px;border:2px solid #2d3d57;background:#0f1726 repeating-linear-gradient(45deg,#13203a 0 8px,#0f1726 8px 16px);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:transparent;transition:transform .15s}
+.mc .e{font-size:30px;line-height:1}
+.mc.up{background:#16251a;border-color:#4f8a62;color:#e7efe7}
+.mc.ok{background:#0f2219;border-color:#57c08e;color:#cfe9d8;opacity:.7}
+.mc.bad{animation:shake .4s;border-color:var(--red)}
+.mc:not(.up) .e{visibility:hidden}
+.sortcard{margin:14px auto;width:60%;padding:26px 10px;text-align:center;font-size:30px;border-radius:16px;border:2px solid #4b5f80;background:#111a2b;font-family:var(--f-title)}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sortbtns button{padding:20px 6px;font-size:19px;border-radius:14px;border:2px solid #2d3d57;background:#0f1726}
+.sortbtns button small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.simon{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.pad{border-radius:14px;padding:18px 10px;border:2px solid #2d3d57;background:#0f1726;text-align:center;font-size:18px;transition:transform .1s,box-shadow .15s,background .15s}
+.pad small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.pad.on{background:#3b3412;border-color:#ffd21f;box-shadow:0 0 24px rgba(255,210,31,.55);transform:scale(1.03)}
+.pad.hi.on{background:#1f2f4a;border-color:#7fb2ff;box-shadow:0 0 24px rgba(127,178,255,.6)}
+.pad.lo.on{background:#3a1f2f;border-color:#ff8ab0;box-shadow:0 0 24px rgba(255,138,176,.5)}
+.pad:disabled{opacity:.85}
+.wave{display:block;width:100%;max-width:420px;margin:8px auto;background:#07110c;border:1px solid #24493b;border-radius:8px}
+
+/* 가방 */
+#bagbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid #121a27;background:#080b11;min-height:74px}
+#bagbar .lbl{font-size:13px;color:var(--mute);writing-mode:horizontal-tb;min-width:34px}
+#items{display:flex;gap:8px;overflow-x:auto;flex:1}
+.it{width:58px;height:58px;flex:none;border-radius:10px;background:#0d1420;border:1px solid #24324a;display:grid;place-items:center;padding:5px;position:relative}
+.it img{max-width:100%;max-height:100%}
+.it.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,194,122,.35),0 0 18px rgba(227,194,122,.25)}
+.empty{color:#4f5d73;font-size:14px}
+#holding{font-size:13px;color:var(--gold);min-width:0}
+
+/* 카드(대화 상자) */
+.veil{position:fixed;inset:0;background:rgba(2,4,8,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:14px}
+.veil.on{display:flex}
+#card.wide{width:min(980px,100%)}
+#card{width:min(620px,100%);max-height:92dvh;overflow:auto;background:#0b1019;border:1px solid #26354d;border-radius:14px;padding:22px 22px 18px;position:relative;box-shadow:0 20px 60px #000;animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--teal);margin-bottom:4px}
+#card h2{font-family:var(--f-title);font-weight:400;font-size:26px;margin:0 0 12px;color:#efe5cc}
+#card p{line-height:1.75;font-size:17px;margin:8px 0}
+.scrap{background:#0f1622;border-left:3px solid #3a4c69;padding:10px 14px;border-radius:6px;line-height:1.75;font-size:16.5px;color:#cdd6e3;margin:10px 0}
+.qtext{font-size:18px;line-height:1.7;margin:14px 0 10px}
+.photo{width:100%;border-radius:8px;margin:6px 0}
+.ans{position:relative;min-height:120px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#101827;border:1px solid #273650;border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.5}
+.opt .k{font-family:var(--f-bone);color:var(--teal);min-width:20px}
+.opt.on{border-color:var(--gold);background:#1a1a12}
+.opt.good{border-color:#57c08e;background:#0f2219}
+.opt.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#101827;border:1px solid #273650;border-radius:22px;padding:10px 16px;font-size:16.5px}
+.chip.on{border-color:#57c08e;background:#0f2219;color:#9fe0bd}
+.chip.bad{animation:shake .4s;border-color:var(--red)}
+.seq{margin-top:10px;font-size:15px;color:var(--mute)}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1;font-family:var(--f-body);font-size:20px;padding:10px 14px;border-radius:10px;border:1px solid #2d3d57;background:#070b12;color:var(--ink);outline:none}
+.inrow input:focus{border-color:var(--teal)}
+.go{background:#1b2a3f;border:1px solid #39506f;border-radius:10px;padding:10px 18px;font-size:16px;color:#e6edf6}
+.go.pri{background:#264536;border-color:#3f7a5d}
+.go.ghost{background:transparent}
+.go:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.say{min-height:22px;margin-top:10px;font-size:15.5px}
+.say.no{color:#ff9a9a}.say.ok{color:#8fe0b5}
+.hintbtn{background:transparent;border:1px dashed #3d5170;border-radius:10px;padding:8px 14px;font-size:14.5px;color:#9fb0c8}
+.hint{margin-top:10px;background:#0f1a16;border:1px solid #24493b;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.65;color:#bfe6d2}
+.hint b{display:block;font-size:12px;letter-spacing:1px;color:#6fbf9a;margin-bottom:2px}
+
+/* 오답 잠금 */
+.lock{position:absolute;inset:-4px;background:rgba(3,5,9,.94);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;z-index:5;border:1px solid #3b1f24;animation:pop .2s}
+.lock .cnt{font-family:var(--f-bone);font-size:46px;color:var(--red);line-height:1}
+.lock .msg{font-size:16px;color:#d9c3c3;padding:0 14px}
+.lock .msg.chalky{font-family:var(--f-chalk);font-size:30px;color:#f1f1ea}
+.lock .sub{font-size:13px;color:#7d8798}
+
+/* 뼈 선배 */
+#bone{position:fixed;right:18px;bottom:90px;z-index:72;display:flex;align-items:flex-end;gap:8px;transform:translateY(calc(100% + 130px));transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#bone.on{transform:none}
+#bone .face{width:120px;height:120px;flex:none}
+#bone .face img{width:100%;height:100%;object-fit:contain}
+/* 움직임: 뼈 선배·가람쌤 */
+#bone .face{animation:bob 2.6s ease-in-out infinite}
+#bone .face>*{display:block;width:100%;height:100%;transform-origin:50% 90%;animation:sway 3.4s ease-in-out infinite}
+#bone.laugh .face>*{animation:laugh .16s ease-in-out 10 alternate,sway 3.4s ease-in-out 1.6s infinite}
+#bone.laugh .jaw{animation:clack .12s linear 14 alternate}
+.jaw{transform-box:fill-box;transform-origin:50% 0}
+.wsbox.bone .av>*{transform-origin:50% 90%;animation:sway 3s ease-in-out infinite}
+.wsbox.bone .av .jaw{animation:clack .5s ease-in-out infinite alternate}
+.wsbox.teacher .av>*{transform-origin:50% 100%;animation:talk 1.1s ease-in-out infinite}
+.wsbox.teacher .av{position:relative}
+.wsbox.teacher .av::after{content:'';position:absolute;inset:-2px;border-radius:14px;border:2px solid #5f9b7c;opacity:0;animation:sig 1.6s ease-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes laugh{from{transform:rotate(-11deg) scale(1.04)}to{transform:rotate(11deg) scale(.97)}}
+@keyframes clack{from{transform:translateY(0)}to{transform:translateY(5px)}}
+@keyframes talk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2deg)}50%{transform:translateY(0) scale(1.03)}75%{transform:translateY(-1px) rotate(2deg)}}
+@keyframes sig{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#bone .face,#bone .face>*,.wsbox .av>*,.jaw,.wsbox.teacher .av::after{animation:none!important}}
+.bub{background:#f5f1e6;color:#1b1b1b;font-family:var(--f-bone);font-size:21px;line-height:1.35;padding:12px 16px;border-radius:18px 18px 4px 18px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+
+/* 효과 */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:66}
+.hand{position:absolute;width:150px;opacity:0;animation:handin 4s ease forwards}
+@keyframes handin{10%{opacity:.85}80%{opacity:.7}100%{opacity:0}}
+.flick{animation:flick 1.6s steps(1) 1}
+@keyframes flick{0%{filter:brightness(.2)}8%{filter:brightness(1)}15%{filter:brightness(.15)}30%{filter:brightness(.9)}38%{filter:brightness(.1)}60%{filter:brightness(1)}}
+.blackout{position:fixed;inset:0;background:#000;z-index:65;animation:bo 1.4s ease forwards;pointer-events:none}
+@keyframes bo{0%{opacity:0}15%{opacity:.96}70%{opacity:.9}100%{opacity:0}}
+.sil{position:fixed;inset:0;z-index:65;pointer-events:none;background:radial-gradient(ellipse 9% 30% at 50% 58%,rgba(0,0,0,.95),transparent 70%),radial-gradient(circle 4.5% at 50% 26%,rgba(0,0,0,.95),transparent 72%);animation:sil 1.8s ease forwards}
+@keyframes sil{0%,100%{opacity:0}20%,45%{opacity:1}30%{opacity:.2}}
+.wall{position:fixed;inset:0;z-index:65;pointer-events:none;font-family:var(--f-chalk);color:rgba(235,240,232,.16);font-size:44px;line-height:1.1;overflow:hidden;padding:20px;word-break:keep-all;animation:wallin 5s ease forwards}
+@keyframes wallin{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+
+/* 학습지 알림 */
+#ws{z-index:80}
+.wsbox{width:min(520px,100%);border-radius:16px;padding:20px;position:relative;animation:pop .3s}
+.wsbox.teacher{background:#0d1a14;border:1px solid #2f6a4e;box-shadow:0 0 40px rgba(60,200,140,.15)}
+.wsbox.bone{background:#151515;border:1px solid #444}
+.wsbox.journal{background:var(--paper);color:#2b2418;border:1px solid #b9a77f}
+.wshead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.wshead .av{width:74px;height:74px;border-radius:14px;flex:none;overflow:hidden;display:grid;place-items:center;background:#0a120e;border:1px solid #2b5843}
+.wshead .av img{width:100%;height:100%;object-fit:cover}
+.wshead .nm{font-size:14px;color:#8fd3b0;letter-spacing:1px}
+.wsbox.bone .nm{color:#ddd}
+.wsbox.journal .nm{color:#6b5a3a}
+.wstext{font-size:18px;line-height:1.7}
+.wsbox.bone .wstext{font-family:var(--f-bone);font-size:21px}
+.wsbox.journal .wstext{font-family:var(--f-note);font-size:23px;line-height:1.5}
+.wsslot{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:16px;line-height:1.6}
+.wsbox.journal .wsslot{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.25)}
+.static{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);animation:stat .2s steps(2) infinite}
+@keyframes stat{50%{background-position:0 2px}}
+
+/* 쪽지·일지 */
+.paper{background:var(--paper);color:#2b2418;border-radius:6px;padding:18px 20px;font-family:var(--f-note);font-size:23px;line-height:1.5;box-shadow:inset 0 0 40px rgba(120,90,40,.25);margin:8px 0}
+.paper .ln{display:block}
+.paper.log{font-size:21px}
+.paper.log .ln{border-bottom:1px solid rgba(80,60,30,.25);padding:2px 0}
+.big{display:block;margin:6px auto;max-height:220px;max-width:70%}
+
+/* 미니게임 */
+.mg-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px;font-size:14.5px;color:var(--mute)}
+.tbar{height:6px;background:#1a2333;border-radius:4px;overflow:hidden;flex:1;margin-left:12px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .25s linear}
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 70px;padding:4px 0}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcell{background:#101827;border:1px solid #273650;border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:17px;padding:6px}
+.mcell svg{width:78px;height:40px}
+.mcell.sel{border-color:var(--gold)}
+.mcell.ok{border-color:#57c08e;background:#0f2219;opacity:.75}
+.mcell.bad{animation:shake .4s;border-color:var(--red)}
+.maze{display:grid;margin:6px auto;touch-action:none;background:#05080d;border:2px solid #34465f;border-radius:6px;position:relative}
+.mz{position:relative;border:0 solid #6d84a6}
+.mz.on{background:radial-gradient(circle,rgba(230,150,80,.55) 0 22%,rgba(230,150,80,.12) 23% 60%,transparent 62%)}
+.mz.cur{background:radial-gradient(circle,#ffd28a 0 26%,rgba(255,200,120,.25) 28% 60%,transparent 62%)}
+.mz .tag{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#9fb0c8;pointer-events:none;font-family:var(--f-bone)}
+.mz .bulb{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #8a8f96;background:#1b1f25;pointer-events:none}
+.mz .bulb.lit{background:#ffe9a8;border-color:#fff3c9;box-shadow:0 0 14px 4px rgba(255,220,130,.7)}
+.mzmsg{text-align:center;font-size:15px;color:var(--mute);min-height:22px;margin-top:6px}
+
+/* 시작 화면 */
+#start{position:fixed;inset:0;z-index:90;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:16px}
+#start .sbox.howto{max-width:660px;text-align:left;background:rgba(8,12,20,.85);padding:22px 28px;border-radius:16px;border:1px solid #2d3d57}
+#start .howto .steps li{text-align:left}
+.howto h2{text-align:center;margin:0 0 12px}
+.steps{margin:0 0 18px;padding-left:22px;line-height:1.7;font-size:16.5px}
+.steps li{margin:6px 0}
+.dotx{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.3);margin-right:6px;vertical-align:-1px}
+.dotx.off{background:#8a8f98;box-shadow:0 0 0 3px rgba(138,143,152,.25)}
+.howto .go{display:block;margin:0 auto}
+#start::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82) 70%)}
+.sbox{position:relative;width:min(560px,100%);text-align:center}
+.sbox h1{font-family:var(--f-title);font-weight:400;font-size:clamp(30px,6vw,50px);line-height:1.25;margin:0 0 8px;color:#f0e6cc;text-shadow:0 4px 30px #000}
+.sbox .sub{color:#aab6c8;font-size:15px;margin-bottom:22px}
+.cls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.cls button{background:rgba(10,16,26,.85);border:1px solid #33465f;border-radius:22px;padding:9px 16px;font-size:16px}
+.cls button.on{border-color:var(--gold);color:var(--gold)}
+.sbox input{width:100%;font-family:var(--f-body);font-size:20px;padding:12px 16px;border-radius:12px;border:1px solid #33465f;background:rgba(5,8,13,.9);color:var(--ink);text-align:center;outline:none}
+.sbox .go{margin-top:16px;font-size:19px;padding:12px 34px}
+.sbox .tip2{margin-top:14px;font-size:13px;color:#7f8ba0}
+
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:rgba(8,12,20,.95);border:1px solid #2d3d57;border-radius:24px;padding:10px 18px;font-size:15.5px;z-index:95;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.final{font-family:var(--f-bone);font-size:44px;letter-spacing:12px;text-align:center;color:var(--gold);margin:10px 0}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tally div{background:#101827;border:1px solid #273650;border-radius:10px;padding:10px;text-align:center;font-size:14px;color:var(--mute)}
+.tally b{display:block;font-size:22px;color:var(--ink);font-family:var(--f-bone);margin-top:2px}
+.stars{text-align:center;font-size:40px;letter-spacing:6px;color:var(--gold)}
+.mcell.L.txt{font-size:14.5px;line-height:1.35;text-align:left;padding:6px 12px;justify-content:flex-start}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div id="where">복도</div>
+    <div id="slots"></div>
+    <button class="tbtn" id="lookBtn">둘러보기</button>
+    <button class="tbtn" id="logBtn">일지</button>
+    <button class="tbtn" id="sndBtn">소리 켬</button>
+  </div>
+  <div id="stage"><div id="frame"><div id="scene"></div></div></div>
+  <div id="bagbar"><span class="lbl">가방</span><div id="items"></div><div id="holding"></div></div>
+</div>
+<div class="veil" id="veil"><div id="card"></div></div>
+<div class="veil" id="ws"></div>
+<div id="bone"><div class="bub" id="boneSay"></div><div class="face" id="boneFace"></div></div>
+<div id="fx"></div>
+<div id="toast"></div>
+<div id="start"></div>
+
+<script>
+/* ═════════════════════════════════════════════
+   선생님이 바꾸는 곳
+   · NAMES: 이야기 속 쪽지·이름표·낙서에 나오는 친구 이름.
+     할 때마다 이 중에서 무작위로 골라 쓴다. (8명 이상 권장)
+   ═════════════════════════════════════════════ */
+const NAMES = ['연우','현우','영준','유정','채민','시현','태유','민규','지우','태현','승현','승연'];
+const TEACHER = '남가람';
+const TEACHER_CALL = '가람쌤';
+/* 깜짝 놀래키기(점프 스케어): 끄려면 false */
+const JUMPSCARE = true;
+/* ═════════════════════════════════════════════ */
+
+const $=s=>document.querySelector(s);
+const S={me:'',F:[],scene:'hall',solved:{},wrongs:{},first:{},bag:[],sel:null,flags:{},taken:{},
+  hints:0,read:{},hintShown:{},laugh:0,t0:0,visits:{},seen:{}};
+const josa=(w,t)=>{const c=w.charCodeAt(w.length-1)-0xAC00;const b=c>=0&&c<11172&&c%28!==0;
+  const m={'이가':['이','가'],'은는':['은','는'],'을를':['을','를'],'아야':['아','야'],'이':['이','']}[t];return w+(b?m[0]:m[1])};
+const F=i=>S.F[i%S.F.length]||'누군가';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ── 그림이 아직 없을 때 대신 보여 줄 것 ── */
+const SKULL=`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="44" rx="34" ry="32" fill="#eeeae0"/><g class="jaw"><rect x="34" y="66" width="32" height="18" rx="6" fill="#eeeae0"/><ellipse cx="37" cy="44" rx="9" ry="10" fill="#1b1b1b"/><ellipse cx="63" cy="44" rx="9" ry="10" fill="#1b1b1b"/><path d="M47 58l3-6 3 6z" fill="#1b1b1b"/><path d="M40 72v10M47 72v10M53 72v10M60 72v10" stroke="#1b1b1b" stroke-width="2"/></g><circle cx="39" cy="42" r="2.2" fill="#fff"/><circle cx="65" cy="42" r="2.2" fill="#fff"/></svg>`;
+const RADIO=`<svg viewBox="0 0 100 100"><rect x="22" y="26" width="56" height="64" rx="8" fill="#26352d" stroke="#5f9b7c" stroke-width="2"/><rect x="62" y="6" width="5" height="22" fill="#5f9b7c"/><rect x="30" y="34" width="40" height="22" rx="3" fill="#0d1a14" stroke="#5f9b7c"/><path d="M34 46h4l3-6 4 12 4-10 3 4h14" stroke="#8fe0b5" fill="none" stroke-width="2"/><circle cx="38" cy="72" r="6" fill="#5f9b7c"/><path d="M52 66h18M52 72h18M52 78h18" stroke="#5f9b7c" stroke-width="2"/></svg>`;
+const imgOr=(src,fallback,cls='')=>`<img src="${src}" class="${cls}" alt="" onerror="this.outerHTML=this.dataset.fb" data-fb='${fallback.replace(/'/g,"&#39;")}'>`;
+
+/* ── 물건 ── */
+const ITEMS={
+  battery:{n:'건전지',img:'item_battery.webp',d:'원통형 건전지. 아직 힘이 남아 있을까? 어딘가 넣을 곳이 있을 것 같다.'},
+  bulb:{n:'꼬마전구',img:'item_bulb.webp',d:'끼우개에 꽂힌 꼬마전구. 필라멘트는 멀쩡하다.'},
+  compass:{n:'나침반',img:'item_compass.webp',d:'오래된 나침반. 바늘이 북쪽이 아니라 자꾸 이상한 쪽으로 떨린다. 근처에 자석이 있는 걸까.'},
+  coil:{n:'코일',img:'item_coil.webp',d:'쇠못에 구리선을 감은 코일. 전류가 흐르면 주위에 자기장이 생긴다.'},
+  flashlight:{n:'손전등',img:'item_flashlight.webp',d:'작은 손전등. 켜진다. 다행이다.'},
+  key_dark:{n:'녹슨 열쇠',img:'item_key_dark.webp',d:'녹슨 옛날 열쇠. 꼬리표에 희미하게 「암실」이라고 적혀 있다.'},
+  journal:{n:'일지 1쪽',img:'item_journal.webp',d:'',read:'J1'},
+  filter:{n:'색 필터',img:'item_filter.webp',d:'빨강·초록·파랑 필터 세 장. 빛에 대면 그 색의 빛만 지나간다.'},
+  fork:{n:'소리굽쇠',img:'item_fork.webp',d:'소리굽쇠와 고무망치. 두드리면 맑은 소리가 오래 울린다.'},
+  mirror:{n:'거울 조각',img:'item_mirror.webp',d:'손바닥만 한 깨진 거울 조각. 비친 내 눈이 한 박자 늦게 깜빡인 것 같다.'},
+  pass:{n:'방송실 출입증',img:'item_pass_broadcast.webp',d:'목걸이 출입증. 앞면은 비어 있다. 뒷면에 손톱으로 긁은 글씨 「방송실」.'},
+  journal2:{n:'일지 2쪽',img:'item_journal.webp',d:'',read:'J2'},
+  tape:{n:'카세트테이프',img:'item_tape.webp',d:'라벨이 누렇게 바랜 카세트테이프. 아무것도 적혀 있지 않다. 테이프가 조금 감겨 있다. 누가 마지막에 들었을까.'},
+  key_green:{n:'온실 열쇠',img:'item_key_green.webp',d:'작은 열쇠. 꼬리표에 「온실」이라고 희미하게 적혀 있다.'},
+  key_nurse:{n:'보건실 열쇠',img:'item_key_nurse.webp',d:'흰 끈이 묶인 둥근 열쇠. 꼬리표에 「보건실」이라고 희미하게 적혀 있다.'},
+  stethoscope:{n:'청진기',img:'item_stethoscope.webp',d:'차가운 청진기. 귀에 꽂으면 아주 작은 소리까지 들린다. 몸속 소리라든가.'},
+  key_prep:{n:'준비실 열쇠',img:'item_key_prep.webp',d:'작은 쇠 열쇠. 검은 끈 꼬리표에 「과학준비실」이라고 희미하게 적혀 있다.'},
+  heart:{n:'심장 부품',img:'item_heart.webp',d:'인체 모형의 심장 부품. 손에 쥐면… 아주 약하게 쿵, 하고 울린다.'},
+  lung:{n:'폐 부품',img:'item_lung.webp',d:'인체 모형의 허파 부품. 표면이 오돌토돌하다. 차갑다.'},
+  stomach:{n:'위 부품',img:'item_stomach.webp',d:'인체 모형의 위 부품. 안쪽에서 꾸르륵 소리가 난 것 같다.'},
+  liver:{n:'간 부품',img:'item_liver.webp',d:'인체 모형의 간 부품. 묵직하다. 아래쪽에 쓸개가 붙어 있던 자국이 있다.'},
+};
+const WRONG_USE={
+  flashlight:['손전등을 비췄다. …아무것도 없다. 아마도.','빛이 닿자 그림자가 움찔한 것 같다. 기분 탓이겠지.'],
+  key_dark:['열쇠 구멍이 없다. 열쇠가 조금 서운해 보인다.','여기엔 맞지 않는다.'],
+  battery:['건전지를 넣을 데가 없다. 여기엔.'],
+  compass:['나침반 바늘이 파르르 떤다. 여긴 아닌가 보다.'],
+  mirror:['거울 조각에 내 얼굴이 비친다. …웃고 있다. 나는 웃지 않았는데.'],
+  filter:['필터를 대 보니 세상이 빨갛게 보인다. 별 차이는 없다.'],
+  fork:['소리굽쇠를 두드렸다. 우웅— 소리가 오래 남는다. 여긴 아닌 것 같다.'],
+  tape:['테이프를 넣을 곳이 없다.'],
+  pass:['출입증을 대 봤지만 아무 반응이 없다.'],
+  key_green:['열쇠 구멍이 없다. 이 열쇠는 이미 제 몫을 다했다.'],
+  key_nurse:['열쇠 구멍이 없다.'],
+  key_prep:['여기엔 맞지 않는다. 이 열쇠는 다른 방 것이다.'],
+  stethoscope:['청진기를 대 보았다. …내 심장 소리만 쿵쿵 들린다.','청진기 너머로 아무 소리도 없다. 아직은.'],
+  heart:['여기에 끼울 수는 없다. 이건 인체 모형의 부품이다.'],
+  lung:['여기에 끼울 수는 없다. 인체 모형 가슴 쪽에 맞을 것 같다.'],
+  stomach:['여기에 끼울 수는 없다. 인체 모형 배 쪽에 맞을 것 같다.'],
+  liver:['여기에 끼울 수는 없다. 인체 모형 배 쪽에 맞을 것 같다.'],
+  _:['여기엔 쓸 수 없을 것 같다.','손에 든 것을 다시 내려다본다. 여긴 아니다.']
+};
+
+/* ── 쪽지·이야기 ── */
+const NOTE={
+  pwindow:()=>({t:'높은 창',s:'천장 가까이 붙은 작은 창. 달빛이 벽을 타고 흘러내린다. 창틀에 손자국이 찍혀 있다. 안쪽에서.'}),
+  pboxes:()=>({t:'상자 더미',s:'전선과 실험 도구가 아무렇게나 담긴 상자들. 맨 위 상자에 「버리지 마시오」라는 글씨가 보인다.'}),
+  pshelf:()=>({t:'철제 선반',s:'파란 바구니 안에 비커가 가득하다. 비커 하나에 물이 반쯤 차 있다. 방금 누가 마신 것처럼.'}),
+  pjarsother:()=>({t:'표본 병들',s:'식물 뿌리와 곤충이 누런 액체 속에 떠 있다. 병 하나에 붙은 라벨만 새것이다.'}),
+  pglassdoor:()=>({t:'유리문',s:'유리문에 거미줄이 잔뜩. 그 너머로 비상구 불빛이 깜빡인다.'}),
+  pmodelface:()=>({t:'모형의 얼굴',s:'반쪽은 피부, 반쪽은 근육. 눈을 감고 있다. …아까는 떠 있었던 것 같은데.'}),
+  pdrawers:()=>({t:'위 서랍들',s:'위 서랍 세 칸은 텅 비어 있다. 맨 아래 칸만 자물쇠가 걸려 있다.'}),
+  pmodelgone:()=>({t:'빈 받침대',s:'인체 모형이 서 있던 받침대만 남았다. 바닥에 질질 끈 자국이 서랍장 쪽으로 이어진다.'}),
+  nwindow:()=>({t:'보건실 창문',s:'창으로 달빛이 쏟아진다. 유리에 입김 자국이 남아 있다. 바깥쪽에.'}),
+  nscale:()=>({t:'체중계',s:'바늘식 체중계. 아무도 올라가 있지 않은데 바늘이 조금씩 흔들린다.'}),
+  bedwarm:()=>({t:'빈 침대',s:'하얀 시트가 반듯하다. 손을 대 보니… 미지근하다. 방금까지 누가 누워 있었던 것처럼.'}),
+  curtainL:()=>({t:'커튼',s:'커튼 고리가 철봉을 따라 아주 조금씩 움직인다. 찰칵. 찰칵.'}),
+  towels:()=>({t:'수건 더미',s:'개어 둔 수건. 맨 위 수건만 축축하다.'}),
+  labels:()=>({t:'약병들',s:'유리문 너머 약병이 줄지어 있다. 라벨 글씨가 모두 지워져 있다.'}),
+  nposterwall:()=>({t:'벽',s:'포스터를 붙였던 자국만 남아 있다.'}),
+  moon:()=>({t:'유리 지붕 너머 달',s:'구름 사이로 달이 떠 있다. 달빛이 유리 지붕을 지나 온실 바닥까지 희미하게 들어온다.<br>빛은 있다. 아주 조금.'}),
+  can:()=>({t:'물뿌리개',s:'바닥에 쓰러진 물뿌리개. 안에 물이 조금 남아 있다. 미지근하다. 방금까지 누가 들고 있었던 것처럼.'}),
+  fallenpot:()=>({t:'깨진 화분',s:'바닥에 엎어진 화분. 흙 위에 작은 발자국이 찍혀 있다. 맨발이다.'}),
+  ghdoor:()=>({t:'계단 문',s:'초록 비상등 아래 계단으로 내려가는 문. 문 너머에서 누군가 계단을 한 칸씩 올라오는 소리가 난다. …멈췄다.'}),
+  trowel:()=>({t:'모종삽',s:'흙이 잔뜩 묻은 모종삽. 손잡이에 「원예부」라고 새겨져 있다.'}),
+  pots2note:()=>({t:'시든 잎',s:'누렇게 시든 잎이 바스락거린다. 바람은 불지 않는다.'}),
+  glassman:()=>({t:'유리 너머 그림자',s:'김 서린 유리 너머, 온실 뼈대 사이로 사람 모양 그림자가 서 있다.<br>소매로 김을 닦아 보았다. 아무도 없다.'}),
+  greenlight:()=>({t:'초록 불빛',s:'비상구 표시등이다. 깜빡, 깜빡. 내 심장 소리와 박자가 같다.'}),
+  soilbag:()=>({t:'흙 포대',s:'배양토 포대가 쌓여 있다. 맨 아래 포대가 숨 쉬듯 조금씩 부풀었다 꺼진다.'}),
+  cabdoor:()=>({t:'도구함 문 안쪽',s:'문 안쪽에 손톱으로 긁은 자국이 가득하다. 그 사이에 겨우 읽히는 글씨.<br><b>「빛이 없으면 우리는 숨만 쉰다.」</b>'}),
+  slide:()=>({t:'받침유리',s:'받침유리 위에 얇게 자른 잎 조각이 올려져 있다. 누군가 표본을 만들다 말고 사라졌다.'}),
+  eyepiece:()=>({t:'접안렌즈',s:'접안렌즈에 눈을 대 보았다. 깜깜하다. 아래쪽 반사경이 깨져 있어서 빛이 들어오지 않는다.<br>빛을 반사할 무언가가 있으면 좋겠다.'}),
+  board_notice:()=>({t:'복도 게시판',s:`학년 게시판. 동아리 홍보지들 사이에 누렇게 바랜 종이 한 장이 붙어 있다.<br><br><b>「과학 동아리 부원 모집 — 마지막 실험을 함께할 사람」</b><br><br>날짜는 10년 전이다. 아무도 떼지 않았다.`}),
+  shoes:()=>({t:'신발장',s:`신발장 칸이 다 비어 있다. 딱 한 칸에만 실내화가 가지런히 놓여 있다.<br>이름표에 적힌 이름은 <b>${F(2)}</b>. …${josa(F(2),'이가')} 아까 먼저 집에 갔는데.`}),
+  plate:()=>({t:'명패',s:'명패의 글씨가 반쯤 지워져 있다. 「과학실」.<br>그 아래 누군가 손톱으로 긁어 쓴 글씨가 있다. <b>「들어오지 마」</b>'}),
+  window:()=>({t:'창문',s:'창밖은 운동장이다. 가로등 하나가 깜빡인다.<br>유리에 내 얼굴이 비친다. 그리고 그 뒤로 실험대 하나가 더 있는 것 같다. 아까는 없었는데.'}),
+  logbook:()=>({t:'낡은 동아리 기록부',html:`<p>손때 묻은 기록부. 마지막 몇 장에 이름이 적혀 있다.</p>
+    <div class="paper log"><span class="ln">3월 · ${F(0)} — 마찰 전기 실험</span><span class="ln">5월 · ${F(1)} — 코일 주위의 자기장</span><span class="ln">9월 · ${F(3)} — 빛의 반사</span><span class="ln">10월 · ${F(4)} — 마지막 실험 (미완료)</span><span class="ln">&nbsp;</span></div>
+    <p>마지막 칸은 비어 있다. 그런데… 방금 펜으로 쓴 것처럼 잉크가 번져 있다.</p>`}),
+  phone:()=>({t:'휴대폰',s:`내 휴대폰이다. 화면이 켜지지 않는다.<br>버튼을 누르자 화면이 잠깐 깜빡인다. <b>부재중 전화 1통 — 발신: 과학실</b>`}),
+  lockerDoor:()=>({t:'사물함 문 안쪽',s:`안쪽에 이름표가 붙어 있다. <b>${F(5)}</b>.<br>그 밑에 작은 글씨. 「나도 여기 갇혔었어. 사물함 아래 칸, 불빛이 있어야 보여.」`}),
+  chalk:()=>({t:'분필',s:'분필 몇 자루. 한 자루는 반으로 부러져 있고, 끝이 아직 따뜻하다.'}),
+  eraser:()=>({t:'지우개',s:'칠판지우개. 들어 올리자 분필 가루가 떨어지며 글자 모양을 만든다. 「끝내」.'}),
+  wires:()=>({t:'엉킨 전선',s:'전선이 뒤엉켜 있다. 손대지 않는 게 좋겠다. 지지직, 소리가 난다.'}),
+  curtain:()=>({t:'검은 커튼',s:'두꺼운 검은 커튼. 아래쪽 자락이 살랑거린다.<br>창문은 꽉 닫혀 있는데, 어디서 바람이 들어오는 걸까.'}),
+  smallmirror:()=>({t:'작은 거울장',s:'유리문 달린 작은 장. 안쪽 게시판에 동아리 단체 사진이 붙어 있다.<br>사진 아래 이름 칸은 모두 비어 있다. 그리고 사진 속 한 사람만 이쪽을 보고 있다.'}),
+  camera:()=>({t:'거울 속 카메라',s:'거울 속에 삼각대 위 카메라가 비친다. 뒤를 돌아본다.<br>…아무것도 없다.<br>다시 거울을 보니, 카메라의 빨간 녹화 불이 켜져 있다.'}),
+  ghost:()=>({t:'거울 속 그림자',s:'아까는 없던 그림자가 거울 속에 서 있다. 뒤를 돌아볼 용기가 나지 않는다.<br>그림자가 천천히 손을 들어 <b>철문</b> 쪽을 가리킨다.'}),
+  doorwin:()=>({t:'작은 유리창',s:'철문의 작은 유리창 너머로 복도 비상구 불빛이 보인다.<br>그 앞을 무언가 휙 지나간다. 발소리는 들리지 않았다.'}),
+  J2:()=>({t:'일지 2쪽',html:`<div class="paper"><span class="ln">10월 13일, 밤 9시.</span><span class="ln">암실의 문은 빛으로만 열린다.</span><span class="ln">&nbsp;</span><span class="ln">둘째 숫자 = 빛의 삼원색의 수</span><span class="ln">　　　　　+ 빛이 부딪힌 거울의 수</span><span class="ln">&nbsp;</span><span class="ln">거울을 너무 오래 보지 마.</span><span class="ln">거울 속 나는 나보다 늦게 움직인다.</span></div>`}),
+  rspeaker:()=>({t:'오른쪽 스피커',s:'오른쪽 스피커에서 아주 작게 치지직 소리가 난다.<br>귀를 가까이 대 본다. …숨소리 같다. 들이쉬고, 내쉬고.'}),
+  hmic:()=>({t:'책상 위 마이크',s:'마이크에 대고 작게 "아" 해 본다.<br>잠시 뒤, 복도 끝 스피커에서 "아" 소리가 돌아온다. 한 번. 그리고… 내가 내지 않은 두 번째 "아".'}),
+  board_bc:()=>({t:'방송실 게시판',s:'방송 순서표가 붙어 있다. 맨 아래 칸에 연필로 적힌 글씨.<br><b>「10월 13일 밤 9시 30분 — 특별 방송」</b><br>그 시간까지 몇 분 남지 않았다.'}),
+  redlight:()=>({t:'빨간 불',s:'믹서의 빨간 불이 켜져 있다. 녹음 중이라는 표시다.<br>누가 녹음을 켰을까. 지금 이 방의 소리가 어딘가에 녹음되고 있다.'}),
+  hole:()=>({t:'철망 속 구멍',s:'철망 한가운데가 찢겨 시커먼 구멍이 나 있다. 손전등을 비춰도 안쪽이 보이지 않는다.<br>구멍 안쪽에서 무언가 철망을 톡, 톡 두드린다.'}),
+  shadow1:()=>({t:'운동장의 그림자',s:'운동장 한가운데 누군가 서 있다. 이쪽 창문을 올려다보고 있는 것 같다.<br>이 시간에 운동장에 누가?'}),
+  shadow2:()=>({t:'창문 앞 그림자',s:'그림자가 바로 창문 앞까지 와 있다. 여기는 4층인데.<br>창문 유리에 입김이 서린다. 바깥쪽에서.'}),
+  TAPE:()=>({t:'테이프 녹음',html:`<div class="scrap">치익… 치지직…<br>"10월 13일, 방송실. 누군가 이 테이프를 듣고 있다면… 내 목소리가 들리지? 공기가 떨려서 네 귀까지 온 거야.<br>셋째 숫자는 <b>소리의 3요소의 수</b>에 <b>믹서에서 넘긴 판 수</b>를 더하면 돼.<br>그리고… 창문 밖은 보지 마. 절대로."<br>…철컥. 녹음이 끝났다.</div>`}),
+  J1:()=>({t:'일지 1쪽',html:`<div class="paper"><span class="ln">10월 13일.</span><span class="ln">오늘 밤 마지막 실험을 시작한다.</span><span class="ln">첫 번째 문은 과학실에서 열린다.</span><span class="ln">&nbsp;</span><span class="ln">문의 숫자 = 회로 미로에서 끝까지</span><span class="ln">불이 켜진 전구 수 + 서랍 자물쇠 번호</span><span class="ln">&nbsp;</span><span class="ln">적어 두지 않으면 잊어버린다. 나처럼.</span></div>`}),
+};
+
+/* ── 문제 ── kind: choice / multi / text / order */
+const Q={
+  Q1:{t:'회로판',room:'과학실',kind:'choice',s:'회로판 위에 꼬마전구 두 개가 한 줄로 이어져 있다. 직렬연결이다. 전구 하나가 소켓에서 빠져 있다.',
+    q:'전구 두 개를 직렬로 연결한 회로에서 전구 하나를 빼면, 남은 전구는 어떻게 될까?',
+    o:['꺼진다','더 밝아진다','그대로 켜져 있다','한 번 깜빡이고 다시 켜진다'],a:['꺼진다'],
+    h:['직렬연결은 전류가 지나는 길이 하나뿐이다.','길 한 곳이 끊기면 전류는 어디로도 흐르지 못한다.']},
+  Q4:{t:'회로판',room:'과학실',kind:'order',s:'전선이 전지의 (−)극과 스위치, 스위치와 전구, 전구와 전지의 (+)극을 잇고 있다. 판 옆에 쪽지가 끼워져 있다. 「전자가 지나간 길을 밟아라.」',
+    q:'전자가 이동하는 차례대로 눌러 보자.',
+    items:['전지 (+)극','전구','스위치','전지 (−)극'],seq:[3,2,1,0],
+    h:['전자는 (−)전하를 띤 아주 작은 알갱이다.','전자는 전지의 (−)극에서 나와 회로를 돌아 (+)극으로 들어간다.']},
+  Q2:{t:'서랍 자물쇠',room:'과학실',kind:'text',s:'오른쪽 서랍에 숫자 자물쇠가 걸려 있다. 자물쇠에 테이프로 쪽지가 붙어 있다.<br><b>「전압 6 V, 저항 3 Ω. 흐르는 전류의 세기가 번호다.」</b>',
+    q:'이 회로에 흐르는 전류의 세기는 몇 A일까? 숫자만 넣자.',a:['2'],ph:'숫자',
+    h:['옴의 법칙: 전류 = 전압 ÷ 저항','6 ÷ 3 을 계산해 보자.']},
+  Q3:{t:'칠판',room:'과학실',kind:'choice',s:'칠판 구석에 코일 그림이 그려져 있다. 코일 옆 나침반 바늘이 빙글 돌아간 그림. 그 아래 분필로 꾹꾹 눌러 쓴 글씨. <b>「전류를 흘리자 바늘이 움직였다.」</b>',
+    q:'전류가 흐르는 코일 가까이 둔 나침반 바늘이 움직인 까닭은?',o:['코일 주위에 자기장이 생겨서','코일이 뜨거워져서','코일에서 바람이 나와서','나침반이 고장 나서'],a:['코일 주위에 자기장이 생겨서'],
+    h:['자석의 힘(자기력)이 작용하는 공간을 자기장이라고 한다.','전류가 흐르는 코일 주위에는 자기장이 생겨서 나침반 바늘이 움직인다.']},
+  Q5:{t:'실험복',room:'과학실',kind:'choice',s:'실험복 주머니가 불룩하다. 손을 넣으려는데 주머니 입구에 막대자석 두 개가 N극끼리 마주 보고 걸려 있다. 둘이 자꾸 떨어지려 한다.',
+    q:'막대자석 두 개의 N극끼리 가까이 하면 어떻게 될까?',
+    o:['서로 밀어낸다','서로 끌어당긴다','아무 일도 일어나지 않는다','둘 다 S극으로 바뀐다'],a:['서로 밀어낸다'],give:'flashlight',
+    h:['같은 극끼리, 다른 극끼리 어떻게 되는지 떠올려 보자.','같은 극끼리는 밀어내고, 다른 극끼리는 끌어당긴다.']},
+  Q6:{t:'출석부',room:'과학실',kind:'choice',s:'출석부 아래에 바람 빠진 풍선이 끼어 있다. 풍선에 머리카락 몇 올이 달라붙어 있다. 누구 머리카락일까.',
+    q:'풍선을 머리카락에 문지르면 머리카락이 풍선에 달라붙는 까닭은?',
+    o:['마찰할 때 풍선과 머리카락이 전기를 띠어서','풍선이 자석이라서','풍선 속 공기가 빨아들여서','머리카락이 젖어 있어서'],a:['마찰할 때 풍선과 머리카락이 전기를 띠어서'],
+    h:['서로 다른 두 물체를 마찰하면 한 물체에서 다른 물체로 전자가 이동한다.','물체가 전기를 띠는 현상을 대전이라고 한다. 다른 종류의 전기를 띤 물체끼리는 서로 끌어당긴다.']},
+  GATE:{t:'암실 문 다이얼',room:'과학실',kind:'text',s:'문 옆에 숫자 다이얼이 하나 있다. 그 위에 긁힌 글씨. <b>「첫 번째 숫자」</b>',
+    q:'학습지에 적어 둔 단서로 첫째 자리 숫자를 계산해 넣자.',a:['5'],ph:'숫자 하나',
+    h:['일지 1쪽을 다시 읽어 보자. 가방에 있다.','회로 미로에서 끝까지 불이 켜진 전구 수 + 서랍 자물쇠 번호.']},
+};
+Object.assign(Q,{
+  QD1:{t:'색 필터',room:'암실',kind:'multi',pick:3,give:'filter',s:'틀에 끼운 빨강·초록·파랑 필터가 나란히 서 있다. 틀 아래 쪽지 한 장. 「세 빛을 모으면 흰빛이 된다.」',
+    q:'빛의 삼원색 세 가지를 모두 고르자.',o:['빨강','초록','파랑','노랑','검정'],a:['빨강','초록','파랑'],
+    h:['여러 빛을 섞어 거의 모든 색을 만들 수 있는 기본 빛 세 가지다.','텔레비전 화면을 돋보기로 가까이 보면 보이는 세 가지 색이다.']},
+  QD2:{t:'렌즈',room:'암실',kind:'choice',s:'받침대에 세운 렌즈. 가운데가 가장자리보다 두껍다. 렌즈 너머로 내 손가락을 비춰 본다.',
+    q:'가운데가 두꺼운 볼록 렌즈로 가까이 있는 물체를 보면 어떻게 보일까?',
+    o:['실제보다 크게 보인다','실제보다 작게 보인다','아예 보이지 않는다','색이 반대로 보인다'],a:['실제보다 크게 보인다'],
+    h:['돋보기가 바로 볼록 렌즈다.','돋보기로 작은 글씨를 보면 어떻게 보였는지 떠올리자.']},
+  QD3:{t:'벽 거울',room:'암실',kind:'choice',s:'커다란 벽 거울. 김이 서려 뿌옇다. 오른손을 들어 본다. 거울 속 나도 손을 든다.',
+    q:'평면거울에 비친 내 모습(상)의 크기는 실제 나와 비교해 어떨까?',o:['실제와 같다','실제보다 크다','실제보다 작다','거울에서 멀어질수록 커진다'],a:['실제와 같다'],
+    h:['거울을 통해 보이는 물체의 모습을 상이라고 한다.','평면거울에 의한 상은 물체와 크기가 같고, 거울에서 물체까지의 거리와 거울에서 상까지의 거리가 같다.']},
+  QD4:{t:'상자 자물쇠',room:'암실',kind:'text',s:'검은 상자에 자물쇠가 걸려 있다. 뚜껑에 거울과 빛줄기가 그려져 있다.<br><b>「빛이 거울에 35°로 들어왔다. 튕겨 나가는 각이 번호다.」</b>',
+    q:'입사각이 35°일 때 반사각은 몇 도일까? 숫자만 넣자.',a:['35'],ph:'숫자',
+    h:['빛이 거울에 들어오는 각을 입사각, 튕겨 나가는 각을 반사각이라고 한다.','반사의 법칙: 입사각 = 반사각']},
+  QD5:{t:'프리즘',room:'암실',kind:'choice',s:'삼각기둥 모양의 유리 프리즘. 창으로 들어온 달빛이 프리즘을 지나 탁자에 희미한 무지개를 만든다.',
+    q:'햇빛이 프리즘을 지나면 어떻게 될까?',o:['여러 가지 색의 빛으로 나뉜다','빛이 모두 사라진다','빨간색 빛 하나만 나온다','빛이 더 하얘진다'],a:['여러 가지 색의 빛으로 나뉜다'],
+    h:['비 온 뒤 하늘에 생기는 것을 떠올리자.','햇빛에는 여러 가지 색의 빛이 섞여 있다.']},
+  QD6:{t:'광학 실험대',room:'암실',kind:'choice',s:'광학 실험대 위의 렌즈 받침대에 손전등을 비추자 벽에 커다란 그림자가 생긴다.<br>그런데 그림자가 하나 더 있다. 내 것이 아닌.',
+    q:'빛을 비추면 물체 뒤에 그림자가 생기는 까닭은?',o:['빛이 곧게 나아가서','빛이 물체를 휘어 돌아가서','물체가 빛을 만들어서','그림자는 원래 거기 있어서'],a:['빛이 곧게 나아가서'],
+    h:['빛은 물체를 만나면 뒤로 돌아가지 못한다.','빛은 곧게 나아가는 성질(빛의 직진)이 있다.']},
+  GATE2:{t:'철문 다이얼',room:'암실',kind:'text',s:'철문 손잡이 아래 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「두 번째 숫자」</b>',
+    q:'학습지에 적어 둔 단서로 둘째 자리 숫자를 계산해 넣자.',a:['6'],ph:'숫자 하나',
+    h:['일지 2쪽을 다시 읽어 보자. 가방에 있다.','빛의 삼원색의 수 + 빛이 부딪힌 거울의 수.']},
+});
+const CELLS=(()=>{const cells=[[95,40],[165,30],[235,35],[305,45],[80,105],[150,95],[220,100],[290,110],[355,95],[120,160],[195,165],[270,170]];
+  const rnd=(a)=>{let x=Math.sin(a*99.1)*1e4;return x-Math.floor(x)};
+  return `<svg class="wave" viewBox="0 0 420 180" style="background:#050805;border-color:#2b4a2b"><defs><clipPath id="fov"><circle cx="210" cy="90" r="86"/></clipPath></defs>
+  <g clip-path="url(#fov)"><rect width="420" height="180" fill="#dfe9c4"/>
+  ${cells.map(([x,y],i)=>`<rect x="${x-34}" y="${y-28}" width="68" height="56" rx="10" fill="#e9f1d2" stroke="#8aa26a" stroke-width="2.5"/>`+Array.from({length:7},(_,j)=>{const a=rnd(i*7+j)*6.28,r=10+rnd(i*13+j)*14;return `<ellipse cx="${(x+Math.cos(a)*r*1.3).toFixed(1)}" cy="${(y+Math.sin(a)*r*.8).toFixed(1)}" rx="5.5" ry="3.6" transform="rotate(${Math.round(a*57)} ${(x+Math.cos(a)*r*1.3).toFixed(1)} ${(y+Math.sin(a)*r*.8).toFixed(1)})" fill="#4f9a3a" stroke="#2c6421" stroke-width=".8"/>`}).join('')).join('')}</g>
+  <circle cx="210" cy="90" r="86" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M232 105 L328 150" stroke="#ffd76a" stroke-width="1.8"/><text x="300" y="168" fill="#ffd76a" font-size="13" font-family="sans-serif">초록색 알갱이 = ?</text>
+  <path d="M150 80 L70 30" stroke="#9fd0ff" stroke-width="1.6"/><text x="18" y="24" fill="#9fd0ff" font-size="13" font-family="sans-serif">세포</text></svg>`})();
+const WAVE=`<svg class="wave" viewBox="0 0 420 150"><text x="10" y="20" fill="#8fe0b5" font-size="15" font-family="sans-serif">A</text><text x="10" y="95" fill="#8fe0b5" font-size="15" font-family="sans-serif">B</text>
+  <path d="${Array.from({length:181},(_,i)=>`${i?'L':'M'}${30+i*2} ${42+22*Math.sin(i/180*Math.PI*2*3)}`).join(' ')}" fill="none" stroke="#7dffb0" stroke-width="2.5"/>
+  <path d="${Array.from({length:181},(_,i)=>`${i?'L':'M'}${30+i*2} ${117+22*Math.sin(i/180*Math.PI*2*9)}`).join(' ')}" fill="none" stroke="#7dffb0" stroke-width="2.5"/>
+  <line x1="30" y1="75" x2="392" y2="75" stroke="#24493b"/></svg>`;
+
+const WAVE2=(()=>{const y0=97,A=42,L=180,x0=30;
+  const path=Array.from({length:181},(_,i)=>{const x=x0+i*2;return `${i?'L':'M'}${x} ${(y0-A*Math.sin(2*Math.PI*(x-x0-L/4+L/4)/L)).toFixed(1)}`}).join(' ');
+  const T='font-size="17" font-family="sans-serif" font-weight="bold" fill="#ffd76a"';
+  return `<svg class="wave" viewBox="0 0 420 180">
+  <line x1="30" y1="${y0}" x2="392" y2="${y0}" stroke="#24493b" stroke-dasharray="4 4"/>
+  <path d="${path}" fill="none" stroke="#7dffb0" stroke-width="2.5"/>
+  <line x1="75" y1="16" x2="255" y2="16" stroke="#ffd76a" stroke-width="1.6"/><path d="M75 16 l8 -4 v8z M255 16 l-8 -4 v8z" fill="#ffd76a"/>
+  <line x1="75" y1="18" x2="75" y2="${y0-A}" stroke="#ffd76a" stroke-dasharray="2 3"/><line x1="255" y1="18" x2="255" y2="${y0-A}" stroke="#ffd76a" stroke-dasharray="2 3"/>
+  <text x="158" y="34" ${T}>㉢</text>
+  <circle cx="75" cy="${y0-A}" r="5" fill="#ff8a8a"/><text x="88" y="${y0-A+4}" ${T}>㉡</text>
+  <circle cx="165" cy="${y0+A}" r="5" fill="#ff8a8a"/><text x="157" y="${y0+A+24}" ${T}>㉣</text>
+  <line x1="345" y1="${y0}" x2="345" y2="${y0+A}" stroke="#ffd76a" stroke-width="1.6"/><path d="M345 ${y0} l-4 8 h8z M345 ${y0+A} l-4 -8 h8z" fill="#ffd76a"/>
+  <text x="356" y="${y0+A/2+6}" ${T}>㉠</text></svg>`})();
+Object.assign(Q,{
+  QB1:{t:'스피커',room:'방송실',kind:'choice',s:'철망 위에 쌀알 몇 개가 붙어 있다. 스피커에서 지지직 소리가 나자 쌀알이 톡톡 튀어 오른다.',
+    q:'소리가 날 때 스피커 위의 쌀알이 튀는 까닭은?',o:['스피커가 떨리기 때문에','스피커가 뜨거워져서','쌀알이 스스로 소리를 내서','바람이 불어서'],a:['스피커가 떨리기 때문에'],
+    h:['소리가 나는 물체에 손을 대 보면 어떤 느낌이 드는지 떠올리자.','소리가 나는 물체는 떨린다.']},
+  QB2:{t:'믹서 음량 손잡이',room:'방송실',kind:'choice',s:'믹서의 음량 손잡이를 끝까지 밀어 올리자 스피커 소리가 쿵 커진다. 스피커 철망이 크게 떨린다.',
+    q:'소리가 커질 때 함께 커지는 것은?',o:['진폭 (떨림의 크기)','진동수 (1초 동안 떨리는 횟수)','소리의 빠르기','소리의 음색'],a:['진폭 (떨림의 크기)'],
+    h:['소리가 커지면 스피커가 더 세게, 더 크게 떨린다.','떨림의 크기를 진폭이라고 한다. 진폭이 클수록 큰 소리다.']},
+  QB3:{t:'스탠드 마이크',room:'방송실',kind:'choice',s:'소리굽쇠를 두드려 마이크에 대자 믹서 화면에 파형(소리 모양 그래프)이 뜬다. 다른 소리굽쇠를 대자 다른 파형이 뜬다.'+WAVE,
+    q:'A와 B 중 더 높은 소리의 파형은?',o:['B (물결이 더 촘촘하다)','A (물결이 더 듬성하다)','둘 다 높이가 같다','파형으로는 알 수 없다'],a:['B (물결이 더 촘촘하다)'],
+    h:['소리의 높낮이는 1초 동안 떨리는 횟수(진동수)로 정해진다.','진동수가 클수록 물결이 촘촘하고, 더 높은 소리다.']},
+  QB4:{t:'서랍 자물쇠',room:'방송실',kind:'text',s:'책상 서랍에 숫자 자물쇠가 걸려 있다. 자물쇠 옆 쪽지. <b>「이 소리굽쇠는 1초에 440번 떨린다. 진동수가 번호다.」</b>',
+    q:'이 소리굽쇠의 진동수는 몇 Hz(헤르츠)일까? 숫자만 넣자.',a:['440'],ph:'숫자',
+    h:['진동수는 1초 동안 떨리는 횟수다.','1초에 440번 떨리면 진동수는 440 Hz다.']},
+  QB5:{t:'테이프 녹음',room:'방송실',kind:'choice',s:'녹음 속 목소리가 말했다. "공기가 떨려서 네 귀까지 온 거야."<br>잠시 뒤 테이프에서 다른 목소리가 속삭인다. "…우주에서는 아무리 소리쳐도 아무도 못 들어."',
+    q:'우주처럼 공기가 없는 곳(진공)에서 소리가 전달되지 않는 까닭은?',o:['소리를 전달하는 매질(공기 등)이 없어서','우주가 너무 추워서','빛이 너무 밝아서','소리가 너무 빨라서'],a:['소리를 전달하는 매질(공기 등)이 없어서'],
+    h:['파동을 전달하는 물질을 매질이라고 한다. 소리는 공기와 같은 매질을 통해 전달되는 파동이다.','매질이 없으면 진동을 전달할 것이 없으니 소리도 전달되지 않는다.']},
+  QB6:{t:'창밖',room:'방송실',kind:'choice',s:'멀리 하늘에서 번개가 번쩍인다. 하나, 둘, 셋… 한참 뒤에야 우르릉 천둥소리가 들린다.',
+    q:'번개가 친 뒤 천둥소리가 늦게 들리는 까닭은?',o:['빛이 소리보다 훨씬 빠르기 때문에','소리가 빛보다 빠르기 때문에','천둥이 번개보다 늦게 생겨서','바람이 소리를 막아서'],a:['빛이 소리보다 훨씬 빠르기 때문에'],
+    h:['번개와 천둥은 사실 같은 순간에 생긴다.','빛은 1초에 약 30만 km, 소리는 1초에 약 340 m를 간다.']},
+  QW1:{t:'창틀 빗물',room:'방송실',kind:'choice',s:'창틀에 빗물이 고여 있다. 천장에서 물방울이 톡 떨어지자 동그란 물결이 바깥으로 퍼져 나간다.<br>물 위에 떠 있던 작은 나뭇잎은… 물결을 따라 밀려나지 않는다. 그 자리에서 까딱까딱 위아래로만 움직인다. 누가 붙잡고 있는 것처럼.',
+    q:'물결이 퍼져 나갈 때 물 위의 나뭇잎은 어떻게 움직일까?',o:['제자리에서 위아래로 진동만 한다','물결을 따라 바깥으로 밀려간다','물속으로 가라앉는다','물결과 반대쪽으로 끌려온다'],a:['제자리에서 위아래로 진동만 한다'],
+    h:['물과 같이 파동을 전달하는 물질을 매질이라고 한다.','파동이 진행할 때 매질은 제자리에서 진동만 할 뿐 파동의 진행 방향으로 이동하지 않는다.']},
+  QW2:{t:'모니터 화면',room:'방송실',kind:'order',s:'믹서 옆 모니터가 저절로 켜진다. 초록 물결이 화면을 가로지르고, 군데군데 기호가 깜빡인다. 그 아래 글씨. <b>「이름을 부르는 차례대로…」</b>'+WAVE2,
+    q:'마루 → 골 → 파장 → 진폭 차례대로 그림의 기호를 눌러 보자.',items:['㉠','㉡','㉢','㉣'],seq:[1,3,2,0],
+    h:['물결에서 가장 높은 곳을 마루, 가장 낮은 곳을 골이라고 한다.','마루에서 이웃한 마루까지의 거리를 파장, 진동 중심에서 마루나 골까지의 거리를 진폭이라고 한다.']},
+  QW3:{t:'서랍 바닥 글씨',room:'방송실',kind:'text',s:'서랍 바닥에 손톱으로 긁은 글씨가 있다. 긁힌 자국이 아직 하얗다.<br><b>「어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것. 물결파도, 소리도, 빛도 이것이다. 이름을 불러 줘.」</b>',
+    q:'어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것을 무엇이라고 할까? 두 글자로 넣자.',a:['파동'],ph:'두 글자',
+    h:['잔잔한 호수에 솔방울이 떨어지면 동그란 물결이 퍼져 나간다.','어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것을 파동이라고 한다.']},
+  QW4:{t:'책상 위 마이크',room:'방송실',kind:'choice',s:'책상 위 마이크에 귀를 대자, 꺼져 있던 마이크에서 오래된 뉴스가 흘러나온다.<br>"…파도가 오랜 시간 동안 바위를 깎아 절벽을 만들었습니다… 지진파에 의해 건물이 무너졌습니다…"<br>마지막에 아주 작은 목소리. "…나도 이렇게 깎여 나갔어."',
+    q:'파도가 바위를 깎고, 지진파가 건물을 무너뜨릴 수 있는 까닭은?',o:['파동이 진행할 때 에너지를 전달하기 때문에','매질이 파동을 따라 멀리 이동하기 때문에','파동은 진동하지 않기 때문에','바위와 건물이 물에 녹기 때문에'],a:['파동이 진행할 때 에너지를 전달하기 때문에'],
+    h:['파동이 진행할 때 매질은 제자리에서 진동하면서 무언가를 주변으로 전달한다.','파동이 진행할 때 매질이 진동하면서 에너지를 주변으로 전달한다.']},
+  GATE3:{t:'방송실 문 다이얼',room:'방송실',kind:'text',s:'복도로 나가는 문에 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「세 번째 숫자」</b>',
+    q:'학습지에 적어 둔 단서로 셋째 자리 숫자를 계산해 넣자.',a:['7'],ph:'숫자 하나',
+    h:['테이프 녹음을 다시 떠올려 보자. 카세트 플레이어를 누르면 다시 들을 수 있다.','소리의 3요소의 수 + 믹서에서 넘긴 판 수.']},
+  QG1:{t:'시든 화분',room:'온실',kind:'multi',pick:2,s:'흙이 바싹 말라 갈라져 있다. 화분에 꽂힌 이름표에 누가 적어 두었다. <b>「나도 양분을 만들고 싶었어. 빛은 있었는데…」</b>',
+    q:'식물이 광합성을 할 때 빛 말고 꼭 필요한 물질 두 가지를 고르자.',o:['물','이산화 탄소','산소','포도당'],a:['물','이산화 탄소'],
+    h:['광합성은 빛에너지로 양분을 만드는 과정이다. 재료와 만들어지는 것을 나눠 보자.','재료: 물 + 이산화 탄소 → 만들어지는 것: 포도당 + 산소']},
+  QG2:{t:'판자 뒤 약병',room:'온실',kind:'choice',s:'판자 뒤에 갈색 약병이 숨겨져 있다. 라벨에 <b>「아이오딘-아이오딘화 칼륨 용액」</b>. 옆에 놓인 잎에 한 방울 떨어뜨리자 잎이 청람색(푸르스름한 보라색)으로 변한다.',
+    q:'잎이 청람색으로 변했다. 잎 속에 무엇이 있다는 뜻일까?',o:['녹말','포도당','산소','물'],a:['녹말'],
+    h:['광합성으로 만들어진 포도당은 잎에서 다른 물질로 바뀌어 잠시 저장된다.','아이오딘 반응: 녹말을 만나면 청람색으로 변한다.']},
+  QG3:{t:'현미경 속 잎',room:'온실',kind:'text',s:'반사경에 달빛이 비치자 시야가 밝아진다. 받침유리 위 얇은 잎 조각이 보인다. 세포마다 초록색 알갱이가 가득하다.'+CELLS,
+    q:'잎 세포 속 초록색 알갱이로, 광합성이 일어나는 곳의 이름은? (세 글자)',a:['엽록체'],ph:'세 글자',
+    h:['이 알갱이 속에는 빛에너지를 흡수하는 초록색 색소(엽록소)가 있다.','엽○체 — 광합성이 일어나는 곳.']},
+  QG4:{t:'김 서린 유리',room:'온실',kind:'multi',pick:3,s:'김 서린 유리에 누가 손가락으로 써 놓았다. <b>「더 밝게. 더 따뜻하게. 이산화 탄소를 더 많이.」</b> 식물을 살리려던 사람의 마지막 메모 같다.',
+    q:'광합성에 영향을 미치는 환경요인 세 가지를 고르자.',o:['빛의 세기','이산화 탄소의 농도','온도','화분의 색깔','물뿌리개의 크기'],a:['빛의 세기','이산화 탄소의 농도','온도'],
+    h:['유리에 적힌 메모 세 줄을 다시 읽어 보자.','빛이 셀수록, 이산화 탄소가 많을수록 광합성이 활발해진다. 온도는 알맞을 때 가장 활발하다.']},
+  QG5:{t:'고개 돌린 화분',room:'온실',kind:'choice',s:'식물들이 아까와 다르게 모두 내 쪽으로 고개를 돌린 것 같다. 이파리가 숨 쉬듯 들썩인다. 지금은 빛 한 줌 없는 한밤중이다.',
+    q:'빛이 없는 밤에 식물이 하는 일은?',o:['호흡만 한다','광합성만 한다','광합성과 호흡을 모두 한다','아무것도 하지 않는다'],a:['호흡만 한다'],
+    h:['광합성은 빛이 있어야 일어난다. 호흡은 살아 있는 동안 늘 일어난다.','광합성은 주로 빛이 있는 낮에 일어나지만, 호흡은 낮과 밤에 관계없이 항상 일어난다. 밤에는 호흡만 한다.']},
+  QG6:{t:'도구함 자물쇠',room:'온실',kind:'multi',pick:2,s:'도구함에 자물쇠가 걸려 있다. 자물쇠에 씨앗 봉투가 묶여 있고 그 위에 낙서. <b>「싹을 틔워 봐. 두 가지만 있으면 돼.」</b>',
+    q:'씨앗이 싹 트는 데 꼭 필요한 조건 두 가지를 고르자.',o:['적당한 양의 물','알맞은 온도','밝은 빛','양분이 많은 흙'],a:['적당한 양의 물','알맞은 온도'],
+    h:['깜깜한 곳에 둔 씨앗도, 흙 없이 젖은 솜 위에 둔 씨앗도 싹이 튼다.','씨앗이 싹 트려면 물과 알맞은 온도가 필요하다.']},
+  GATE4:{t:'온실 출구 다이얼',room:'온실',kind:'text',s:'계단으로 내려가는 문에 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「네 번째 숫자」</b>',
+    q:'학습지에 적어 둔 단서로 넷째 자리 숫자를 계산해 넣자.',a:['8'],ph:'숫자 하나',
+    h:['학습지 11번, 12번 칸을 다시 보자.','광합성으로 만들어지는 물질의 수 + 도구함 카드 짝의 수.']},
+  QN1:{t:'호흡 기관 포스터',room:'보건실',kind:'order',s:'누렇게 바랜 호흡 기관 포스터. 공기가 지나가는 길을 누군가 손톱으로 긁어 놓았다. <b>「내 숨이 지나간 길을 따라와.」</b>',
+    q:'코로 들어온 공기가 지나가는 차례대로 눌러 보자.',items:['코','숨관','숨관가지','허파꽈리'],seq:[0,1,2,3],
+    h:['호흡계는 코, 숨관, 숨관가지, 허파로 이루어져 있다.','숨관은 두 갈래의 숨관가지로 갈라지고, 숨관가지는 허파 속에서 더 갈라져 허파꽈리와 연결된다.']},
+  QN2:{t:'커튼 뒤 그림자',room:'보건실',kind:'choice',s:'커튼 너머 그림자가 천천히 숨을 들이쉰다. 가슴이 부풀어 오른다. …나는 숨을 참았다.',
+    q:'숨을 들이쉴 때(들숨) 갈비뼈와 가로막은 어떻게 움직일까?',o:['갈비뼈는 올라가고, 가로막은 내려간다','갈비뼈는 내려가고, 가로막은 올라간다','갈비뼈와 가로막이 모두 올라간다','갈비뼈와 가로막이 모두 내려간다'],a:['갈비뼈는 올라가고, 가로막은 내려간다'],
+    h:['허파는 근육이 없어 스스로 움직이지 못한다. 갈비뼈와 가로막이 움직여 흉강(가슴 속 공간)의 부피를 바꾼다.','들숨: 갈비뼈가 올라가고 가로막이 내려간다 → 허파의 부피가 커진다 → 공기가 허파로 들어온다.']},
+  QN3:{t:'청진기 너머',room:'보건실',kind:'choice',s:'청진기를 커튼에 대 보았다. 쉬익— 쉬익— 숨소리. 그 사이로 속삭임. <b>「허파꽈리에서… 혈액 속으로… 무엇이 들어가지?」</b>',
+    q:'허파꽈리에서 모세혈관으로 이동하는 기체는?',o:['산소','이산화 탄소','질소','수증기'],a:['산소'],
+    h:['허파꽈리는 모세혈관으로 둘러싸여 있고, 여기서 기체 교환이 일어난다.','산소는 허파꽈리에서 모세혈관으로, 이산화 탄소는 모세혈관에서 허파꽈리로 이동한다.']},
+  QN4:{t:'약품장 자물쇠',room:'보건실',kind:'text',s:'약품장 자물쇠에 숫자 대신 글자 다이얼이 달려 있다. 다이얼 옆 쪽지. <b>「혈액 속 노폐물을 걸러 오줌을 만드는 곳. 허리 뒤쪽에 두 개.」</b>',
+    q:'혈액에 있는 노폐물을 걸러 오줌을 만드는 기관의 이름은? (두 글자)',a:['콩팥'],ph:'두 글자',
+    h:['배설계는 콩팥, 오줌관, 방광, 요도로 이루어져 있다.','콩○ — 허리의 등 쪽 좌우에 하나씩 있다.']},
+  QN5:{t:'갈색 약병',room:'보건실',kind:'choice',s:'라벨이 지워진 갈색 약병. 흔들자 안에서 무언가 찰랑인다. 병에 붙은 쪽지. <b>「단백질이 분해되면 독한 암모니아가 생겨. 간이 그걸 바꿔 줘.」</b>',
+    q:'간에서 암모니아가 바뀌어 만들어지는, 독성이 약한 물질은?',o:['요소','포도당','이산화 탄소','쓸개즙'],a:['요소'],
+    h:['단백질이 분해될 때 생기는 암모니아는 독성이 강하다.','암모니아는 간에서 독성이 약한 요소로 바뀐 뒤, 콩팥에서 걸러져 오줌으로 나간다.']},
+  QN6:{t:'귀 체온계',room:'보건실',kind:'choice',s:'귀 체온계 화면이 혼자 켜진다. 숫자가 빠르게 내려간다. 37… 35… 30… 화면이 꺼졌다.',
+    q:'건강한 사람의 정상 체온은 약 몇 °C일까?',o:['약 36.5 °C','약 30 °C','약 40 °C','약 25 °C'],a:['약 36.5 °C'],
+    h:['날씨가 추워도 더워도 몸속 온도는 늘 비슷하게 유지된다.','정상 체온은 약 36.5 °C이다.']},
+  GATE5:{t:'보건실 뒷문 다이얼',room:'보건실',kind:'text',s:'비상구 표시등 아래 뒷문에 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「다섯 번째 숫자」</b>',
+    q:'학습지에 적어 둔 단서로 다섯째 자리 숫자를 계산해 넣자.',a:['6'],ph:'숫자 하나',
+    h:['학습지 14번, 15번 칸을 다시 보자.','포스터 속 허파의 개수 + 배설계 이름표의 수.']},
+  QP1:{t:'누런 액체 병',room:'과학준비실',kind:'choice',s:'병 안의 누런 액체가 저절로 일렁인다. 병 옆에 붙은 새 라벨. <b>「베네딕트 용액을 넣고 가열했더니 황적색으로 변했다.」</b>',
+    q:'베네딕트 용액으로 검출할 수 있는 영양소는?',o:['포도당','녹말','단백질','지방'],a:['포도당'],
+    h:['녹말은 아이오딘-아이오딘화 칼륨 용액, 단백질은 뷰렛 용액, 지방은 수단 Ⅲ 용액으로 검출한다.','포도당이 든 용액에 베네딕트 용액을 넣고 가열하면 황적색으로 변한다.']},
+  QP2:{t:'위 부품 끼우기',room:'과학준비실',kind:'order',s:'위 부품을 모형 배 속에 대자, 모형의 입이 달싹인다. <b>「음식이 지나가는 길… 차례대로…」</b>',
+    q:'음식물이 지나가는 소화관의 차례대로 눌러 보자.',items:['입','식도','위','작은창자','큰창자','항문'],seq:[0,1,2,3,4,5],
+    h:['소화계는 입에서 항문까지 이어진 소화관과 침샘, 간, 쓸개, 이자로 이루어져 있다.','입 → 식도 → 위 → 작은창자 → 큰창자 → 항문']},
+  QP3:{t:'간 부품 끼우기',room:'과학준비실',kind:'choice',s:'간 부품을 끼우려 하자, 아래쪽에 작은 초록색 주머니가 붙어 있던 자국이 보인다. 쓸개 자리다.',
+    q:'소화효소는 들어 있지 않지만, 지방이 잘 소화되도록 돕는 소화액은?',o:['쓸개즙','침','위액','이자액'],a:['쓸개즙'],
+    h:['간에서 만들어져 쓸개에 저장되는 소화액이다.','쓸개즙은 소화효소가 없지만 지방이 잘 소화되도록 돕는다.']},
+  QP4:{t:'심장 부품 끼우기',room:'과학준비실',kind:'order',s:'심장 부품을 끼우는 순간, 모형 가슴 속에서 쿵, 쿵 소리가 난다. 붉은 선이 혈관을 따라 번지기 시작한다.',
+    q:'온몸순환에서 혈액이 지나가는 차례대로 눌러 보자.',items:['좌심실','대동맥','온몸의 모세혈관','대정맥','우심방'],seq:[0,1,2,3,4],
+    h:['온몸순환은 심장에서 나간 혈액이 온몸을 거쳐 다시 심장으로 돌아오는 순환이다.','좌심실 → 대동맥 → 온몸의 모세혈관 → 대정맥 → 우심방']},
+  QP5:{t:'폐 부품 끼우기',room:'과학준비실',kind:'choice',s:'폐 부품을 끼우자 모형이 길게 숨을 들이쉰다. 들어온 산소를 누군가 혈관을 따라 온몸으로 나르기 시작한다.',
+    q:'혈구 중에서 산소를 운반하는 것은?',o:['적혈구','백혈구','혈소판','혈장'],a:['적혈구'],
+    h:['혈액은 액체 성분인 혈장과 세포 성분인 혈구(적혈구, 백혈구, 혈소판)로 이루어져 있다.','적혈구는 산소 운반, 백혈구는 몸을 지키는 일, 혈소판은 혈액을 굳게 하는 일을 한다.']},
+  QP6:{t:'서랍장 자물쇠',room:'과학준비실',kind:'choice',s:'맨 아래 서랍 자물쇠 옆에 낙서가 있다. <b>「달리고 나면 가슴이 쿵쾅거리지? 왜일까?」</b>',
+    q:'운동을 하면 심장이 빨리 뛰는 까닭으로 알맞은 것은?',o:['몸 곳곳에 산소와 영양소를 더 많이 보내기 위해서','심장이 쉬고 싶어서','몸이 차가워져서','혈액이 갑자기 사라져서'],a:['몸 곳곳에 산소와 영양소를 더 많이 보내기 위해서'],
+    h:['운동을 하면 근육이 일을 많이 한다. 일을 하려면 무엇이 더 필요할까?','심장이 빨리 뛰면 혈액이 산소와 영양소를 더 빨리, 더 많이 온몸으로 나른다.']},
+  GATE6:{t:'마지막 문',room:'과학준비실',kind:'text',s:'복도로 나가는 문에 마지막 숫자 다이얼이 있다. 그 위에 긁힌 글씨. <b>「여섯 번째 숫자. 이것만 맞추면 집에 갈 수 있어.」</b>',
+    q:'학습지에 적어 둔 단서로 여섯째 자리 숫자를 계산해 넣자.',a:['8'],ph:'숫자 하나',
+    h:['학습지 17번, 18번 칸을 다시 보자.','심장의 방 수(심방 2개 + 심실 2개) + 모형에 끼운 장기 수.']},
+});
+const MAIN_Q=['Q1','Q2','Q3','Q4','Q5','Q6','QD1','QD2','QD3','QD4','QD5','QD6','QB1','QB2','QB3','QB4','QB5','QB6','QW1','QW2','QW3','QW4','QG1','QG2','QG3','QG4','QG5','QG6','QN1','QN2','QN3','QN4','QN5','QN6','QP1','QP2','QP3','QP4','QP5','QP6'];
+
+/* ── 장면 ── x,y,w,h 는 그림 크기의 % */
+const SC={
+  hall:{name:'4층 복도',img:'hall.jpg',spots:[
+    {x:47,y:41,w:13,h:26,t:'복도 끝 문',go:'hall_door'},
+    {x:37,y:39,w:6.5,h:19,t:'게시판',n:'board_notice'},
+    {x:1,y:60,w:23,h:38,t:'신발장',n:'shoes'}]},
+  hall_door:{name:'과학실 앞',img:'hall_door.jpg',parent:'hall',spots:[
+    {x:20,y:30,w:37,h:68,t:'과학실 문',act:'enterLab',done:()=>S.seen.labIntro},
+    {x:47,y:11,w:17,h:17,t:'명패',n:'plate'}],
+    extra:()=>`<div class="plate" style="left:51.5%;top:14.5%;font-size:3.1em">과학실</div>`},
+  lab:{name:'과학실',img:()=>S.flags.power?'lab_lit.jpg':'lab.jpg',spots:[
+    {x:4,y:19,w:16,h:44,t:'배전반',go:()=>S.flags.panelOpen?'panel_open':'panel'},
+    {x:29,y:34,w:12,h:62,t:'사물함',go:'locker'},
+    {x:48,y:39,w:8.5,h:31,t:'뒷문 (암실)',act:'darkDoor',need:'key_dark',done:()=>S.solved.GATE},
+    {x:58,y:38,w:29,h:18,t:'칠판',go:'board'},
+    {x:64,y:56,w:19,h:10,t:'교탁',go:'desk'},
+    {x:56,y:77,w:44,h:23,t:'실험대',go:'bench'},
+    {x:94,y:27,w:6,h:31,t:'창문',n:'window'}]},
+  panel:{name:'배전반',img:'lab_panel_closed.jpg',parent:'lab',spots:[
+    {x:33,y:10,w:34,h:78,t:'배전반 문',act:'openPanel',done:()=>S.flags.panelOpen}]},
+  panel_open:{name:'배전반',img:'lab_panel_open.jpg',parent:'lab',spots:[
+    {x:44,y:29,w:20,h:50,t:'차단기',act:'breakers',done:()=>S.flags.power},
+    {x:37,y:79,w:31,h:11,t:'엉킨 전선',n:'wires'}]},
+  locker:{name:'사물함',img:'lab_locker_open.jpg',parent:'lab',spots:[
+    {x:46,y:16,w:18,h:57,t:'실험복',q:'Q5'},
+    {x:42,y:74,w:21,h:24,t:'아래 칸 (깜깜하다)',act:'lockerBottom',need:'flashlight',done:()=>S.flags.lockerLit&&S.taken.journal},
+    {x:65,y:5,w:18,h:68,t:'사물함 문 안쪽',n:'lockerDoor'}],
+    picks:[{id:'journal',x:47,y:79,w:11,cond:()=>S.flags.lockerLit}],
+    extra:()=>S.flags.lockerLit?'':`<div style="position:absolute;left:42%;top:73%;width:22%;height:26%;background:radial-gradient(#000 40%,transparent 75%);pointer-events:none"></div>`},
+  board:{name:'칠판',img:'lab_board.jpg',parent:'lab',spots:[
+    {x:28,y:8,w:70,h:64,t:'칠판',q:'Q3'},
+    {x:69,y:86,w:22,h:12,t:'분필',n:'chalk'},
+    {x:46,y:74,w:11,h:13,t:'지우개',n:'eraser'}],
+    extra:()=>chalkHTML()},
+  desk:{name:'교탁',img:'lab_desk.jpg',parent:'lab',spots:[
+    {x:20,y:54,w:33,h:31,t:'동아리 기록부',n:'logbook'},
+    {x:55,y:58,w:10.5,h:29,t:'출석부',q:'Q6'},
+    {x:65.5,y:63,w:21,h:22,t:'휴대폰',n:'phone'}],
+    picks:[{id:'compass',x:87,y:74,w:8.5}]},
+  bench:{name:'실험대',img:'lab_bench.jpg',parent:'lab',spots:[
+    {x:28,y:23,w:52,h:32,t:'회로판',act:'circuit',done:()=>S.flags.maze},
+    {x:23,y:68,w:45,h:32,t:'아래 서랍',go:'drawerL'},
+    {x:70,y:54,w:27,h:34,t:'오른쪽 서랍 (자물쇠)',act:'drawerR',done:()=>S.solved.Q2&&sceneDone('drawerR')}]},
+  drawerL:{name:'아래 서랍',img:'lab_drawer_open.jpg',parent:'bench',spots:[],
+    picks:[{id:'battery',x:28,y:42,w:24},{id:'bulb',x:60,y:30,w:13}]},
+  dark:{name:'암실',img:'dark.jpg',torch:true,spots:[
+    {x:56,y:36,w:23,h:27,t:'벽 거울',go:'dmirror'},
+    {x:19,y:27,w:13,h:39,t:'작은 거울장',n:'smallmirror'},
+    {x:32,y:12,w:20,h:44,t:'검은 커튼',n:'curtain'},
+    {x:44,y:52,w:12,h:16,t:'광학 선반',go:'dshelf'},
+    {x:27,y:72,w:13,h:14,t:'실험대 위 상자',go:'dbox'},
+    {x:41,y:70,w:33,h:30,t:'광학 실험대',q:'QD6'},
+    {x:0,y:72,w:20,h:28,t:'어수선한 구석',act:'hidden',done:()=>S.flags.hidden},
+    {x:83,y:34,w:17,h:55,t:'철문',go:'ddoor'}]},
+  dmirror:{name:'벽 거울',img:()=>S.solved.QD3?'dark_mirror_ghost.jpg':'dark_mirror.jpg',parent:'dark',spots:[
+    {x:14,y:12,w:83,h:86,t:'거울',q:'QD3'},
+    {x:53,y:52,w:8,h:19,t:'거울 속 카메라',n:'camera'},
+    {x:63,y:46,w:9,h:50,t:'그림자',n:'ghost',cond:()=>S.solved.QD3}]},
+  dshelf:{name:'광학 선반',img:'dark_shelf.jpg',parent:'dark',spots:[
+    {x:20,y:46,w:11,h:21,t:'프리즘',q:'QD5'},
+    {x:33,y:43,w:10,h:24,t:'렌즈',q:'QD2'},
+    {x:43,y:40,w:33,h:25,t:'색 필터',q:'QD1'}]},
+  dbox:{name:'검은 상자',img:'dark_box_closed.jpg',parent:'dark',spots:[
+    {x:29,y:37,w:41,h:41,t:'자물쇠 걸린 상자',act:'openBox',done:()=>S.solved.QD4&&sceneDone('dbox_open')}]},
+  dbox_open:{name:'검은 상자 속',img:'dark_box_open.jpg',parent:'dark',spots:[],
+    picks:[{id:'pass',x:25,y:28,w:24},{id:'fork',x:56,y:26,w:17},{id:'journal2',x:40,y:58,w:15}]},
+  ddoor:{name:'철문',img:'dark_door.jpg',parent:'dark',spots:[
+    {x:71,y:26,w:12,h:19,t:'빛 감지기',act:'reflect',done:()=>S.flags.reflect},
+    {x:59,y:52,w:16,h:20,t:'손잡이',act:'darkGate',done:()=>S.solved.GATE2},
+    {x:34,y:0,w:34,h:31,t:'작은 유리창',n:'doorwin'}],
+    extra:()=>S.flags.reflect?'<div class="sensor-on" style="left:77%;top:36%"></div>':''},
+  bc:{name:'방송실',img:'broadcast.jpg',spots:[
+    {x:27,y:11,w:9,h:20,t:'왼쪽 스피커',go:'bspeaker'},
+    {x:76,y:10,w:9,h:20,t:'오른쪽 스피커',n:'rspeaker'},
+    {x:38,y:13,w:22,h:40,t:'창문',go:'bwin'},
+    {x:63,y:46,w:7,h:22,t:'스탠드 마이크',act:'micFork',need:'fork',done:()=>S.solved.QB3},
+    {x:32,y:70,w:11,h:10,t:'책상 위 마이크',q:'QW4'},
+    {x:43,y:69,w:30,h:16,t:'믹서',go:'bmixer'},
+    {x:79,y:73,w:20,h:15,t:'카세트 플레이어',go:'bdeck'},
+    {x:28,y:87,w:46,h:13,t:'책상 서랍',go:'bdrawer'},
+    {x:95,y:14,w:5,h:45,t:'게시판',n:'board_bc'},
+    {x:28,y:31,w:8,h:28,t:'복도로 나가는 문',act:'bcGate',done:()=>S.solved.GATE3}]},
+  bspeaker:{name:'스피커',img:'broadcast_speaker.jpg',parent:'bc',spots:[
+    {x:25,y:7,w:50,h:83,t:'스피커 철망',q:'QB1'},
+    {x:39,y:34,w:17,h:28,t:'철망 속 구멍',n:'hole'}]},
+  bmixer:{name:'믹서',img:'broadcast_mixer.jpg',parent:'bc',spots:[
+    {x:0,y:28,w:52,h:58,t:'소리 버튼들',act:'simon',done:()=>S.flags.simon},
+    {x:55,y:50,w:36,h:48,t:'음량 손잡이',q:'QB2'},
+    {x:54,y:33,w:7,h:10,t:'빨간 불',n:'redlight'},
+    {x:61,y:10,w:15,h:23,t:'모니터 화면',q:'QW2'}]},
+  bdeck:{name:'카세트 플레이어',img:'broadcast_deck.jpg',parent:'bc',spots:[
+    {x:34,y:24,w:41,h:66,t:'카세트 플레이어',act:'deck',need:['battery','tape'],done:()=>S.flags.tapePlayed&&S.solved.QB5}]},
+  bdrawer:{name:'책상 서랍',img:'broadcast_drawer_closed.jpg',parent:'bc',spots:[
+    {x:31,y:37,w:46,h:34,t:'자물쇠 걸린 서랍',act:'bDrawer',done:()=>S.solved.QB4&&sceneDone('bdrawer_open')}]},
+  bdrawer_open:{name:'열린 서랍',img:'broadcast_drawer_open.jpg',parent:'bc',spots:[
+    {x:30,y:66,w:40,h:20,t:'서랍 바닥 글씨',q:'QW3'}],
+    picks:[{id:'tape',x:28,y:30,w:24},{id:'key_green',x:58,y:42,w:15}]},
+  bwin:{name:'창밖',img:()=>S.flags.tapePlayed?'broadcast_window_closer.jpg':'broadcast_window.jpg',parent:'bc',spots:[
+    {x:36,y:3,w:40,h:40,t:'밤하늘',q:'QB6'},
+    {x:46,y:50,w:8,h:15,t:'그림자',n:'shadow1',cond:()=>!S.flags.tapePlayed},
+    {x:59,y:53,w:15,h:43,t:'그림자',n:'shadow2',cond:()=>S.flags.tapePlayed},
+    {x:77,y:84,w:22,h:14,t:'창틀 빗물',q:'QW1'}]},
+  gh:{name:'옥상 온실',img:'green.jpg',spots:[
+    {x:2,y:40,w:33,h:40,t:'화분 선반',go:'gpots'},
+    {x:61,y:41,w:16,h:44,t:'원예 도구함',go:()=>S.flags.cabOpen?'gcab_open':'gcab'},
+    {x:88,y:53,w:12,h:22,t:'현미경',go:'gmicro'},
+    {x:80,y:20,w:18,h:28,t:'유리벽',go:'gglass'},
+    {x:19,y:1,w:9,h:10,t:'달',n:'moon'},
+    {x:62,y:84,w:8,h:11,t:'물뿌리개',n:'can'},
+    {x:33,y:83,w:6,h:8,t:'깨진 화분',n:'fallenpot'},
+    {x:37.5,y:44,w:7,h:24,t:'계단 문',act:'ghGate',done:()=>S.solved.GATE4}]},
+  gpots:{name:'화분 선반',img:()=>S.solved.QG1?'green_pots2.jpg':'green_pots.jpg',parent:'gh',spots:[
+    {x:78,y:58,w:16,h:26,t:'바싹 마른 화분',q:'QG1'},
+    {x:51,y:56,w:22,h:22,t:'고개 돌린 화분',q:'QG5',cond:()=>S.solved.QG1},
+    {x:4,y:23,w:15,h:70,t:'계단 문',n:'ghdoor'},
+    {x:43,y:69,w:8,h:6,t:'모종삽',n:'trowel'},
+    {x:58,y:33,w:16,h:15,t:'시든 잎',n:'pots2note',cond:()=>S.solved.QG1}]},
+  gglass:{name:'유리벽',img:'green_glass.jpg',parent:'gh',spots:[
+    {x:3,y:5,w:48,h:80,t:'김 서린 유리',q:'QG4'},
+    {x:53,y:20,w:22,h:50,t:'유리 너머',n:'glassman'},
+    {x:94,y:46,w:6,h:15,t:'초록 불빛',n:'greenlight'}]},
+  gcab:{name:'원예 도구함',img:'green_cabinet_closed.jpg',parent:'gh',spots:[
+    {x:48,y:49,w:11,h:14,t:'자물쇠',act:'cabLock',done:()=>S.solved.QG6},
+    {x:14,y:60,w:12,h:14,t:'흙 포대',n:'soilbag'}]},
+  gcab_open:{name:'열린 도구함',img:'green_cabinet_open.jpg',parent:'gh',spots:[
+    {x:42,y:30,w:34,h:52,t:'칸마다 꽂힌 카드',act:'memory',done:()=>S.flags.memory},
+    {x:32,y:30,w:9,h:50,t:'기대 놓은 판자',q:'QG2'},
+    {x:78,y:22,w:13,h:60,t:'문 안쪽',n:'cabdoor'}],
+    picks:[{id:'key_nurse',x:46,y:60,w:12,cond:()=>S.flags.memory}]},
+  gmicro:{name:'현미경',img:'green_micro.jpg',parent:'gh',spots:[
+    {x:35,y:4,w:12,h:24,t:'접안렌즈',act:'microView',done:()=>S.solved.QG3},
+    {x:41,y:69,w:10,h:11,t:'깨진 반사경',act:'microMirror',need:'mirror',done:()=>S.flags.microLit},
+    {x:60,y:80,w:12,h:10,t:'받침유리',n:'slide'}]},
+  nurse:{name:'보건실',img:'nurse.jpg',spots:[
+    {x:15,y:18,w:32,h:58,t:'커튼 친 침대',go:'nbed'},
+    {x:47.5,y:27,w:13,h:22,t:'약품장',go:()=>S.solved.QN4?'ncab_open':'ncab'},
+    {x:57,y:51,w:15,h:16,t:'보건 책상',go:'ndesk'},
+    {x:76,y:20,w:6.5,h:22,t:'벽 포스터',go:'nposter'},
+    {x:83,y:12,w:7,h:38,t:'창문',n:'nwindow'},
+    {x:73,y:80,w:14,h:13,t:'체중계',n:'nscale'},
+    {x:65.5,y:25,w:9,h:25,t:'뒷문',act:'nGate',done:()=>S.solved.GATE5}]},
+  nbed:{name:'침대',img:()=>S.solved.QN1?'nurse_bed_shadow.jpg':'nurse_bed.jpg',parent:'nurse',spots:[
+    {x:48,y:55,w:22,h:38,t:'빈 침대',n:'bedwarm',cond:()=>!S.solved.QN1},
+    {x:8,y:5,w:36,h:85,t:'커튼',n:'curtainL',cond:()=>!S.solved.QN1},
+    {x:36,y:20,w:30,h:72,t:'커튼 뒤 그림자',act:'shadow',need:'stethoscope',done:()=>S.solved.QN2&&S.solved.QN3,cond:()=>S.solved.QN1}]},
+  ncab:{name:'약품장',img:'nurse_cabinet_closed.jpg',parent:'nurse',spots:[
+    {x:57,y:40,w:11,h:30,t:'자물쇠',act:'ncabLock',done:()=>S.solved.QN4},
+    {x:38,y:5,w:18,h:40,t:'약병들',n:'labels'}]},
+  ncab_open:{name:'열린 약품장',img:'nurse_cabinet_open.jpg',parent:'nurse',spots:[
+    {x:42,y:18,w:13,h:24,t:'갈색 약병',q:'QN5'}],
+    picks:[{id:'key_prep',x:58,y:66,w:14,cond:()=>S.solved.QN5}],
+    extra:()=>'<img src="item_bottle.webp" alt="" style="position:absolute;left:44.5%;top:20%;height:21%;pointer-events:none;filter:brightness(.8)">'},
+  ndesk:{name:'보건 책상',img:'nurse_desk.jpg',parent:'nurse',spots:[
+    {x:60,y:43,w:24,h:25,t:'귀 체온계',q:'QN6'},
+    {x:12,y:35,w:47,h:31,t:'기록지',act:'sort',done:()=>S.flags.sort},
+    {x:0,y:10,w:21,h:22,t:'수건 더미',n:'towels'}],
+    picks:[{id:'stethoscope',x:25,y:70,w:15}]},
+  nposter:{name:'벽 포스터',img:'nurse_poster.jpg',parent:'nurse',spots:[
+    {x:31,y:11,w:37,h:78,t:'호흡 기관 포스터',q:'QN1'}]},
+  prep:{name:'과학준비실',img:()=>S.solved.QP1?'prep_moved.jpg':'prep.jpg',spots:[
+    {x:35,y:32,w:27,h:20,t:'표본장',go:'pjars'},
+    {x:39.5,y:53,w:12,h:40,t:'인체 모형',go:'pmodel',cond:()=>!S.solved.QP1},
+    {x:39.5,y:62,w:12,h:30,t:'빈 받침대',n:'pmodelgone',cond:()=>S.solved.QP1},
+    {x:69.5,y:44,w:8,h:31,t:'인체 모형',go:'pmodel',cond:()=>S.solved.QP1},
+    {x:57,y:58,w:12,h:12,t:'실험 책상',act:'enzyme',done:()=>S.flags.enzyme},
+    {x:77.5,y:59,w:11,h:36,t:'서랍장',go:()=>S.solved.QP6?'pcab_open':'pcab'},
+    {x:32,y:11,w:25,h:19,t:'높은 창',n:'pwindow'},
+    {x:52,y:76,w:14,h:16,t:'상자 더미',n:'pboxes'},
+    {x:0,y:55,w:13,h:16,t:'철제 선반',n:'pshelf'},
+    {x:15,y:25,w:14,h:48,t:'복도로 나가는 문',act:'pGate',done:()=>S.solved.GATE6}]},
+  pjars:{name:'표본장',img:'prep_jars.jpg',parent:'prep',spots:[
+    {x:57,y:43,w:8,h:26,t:'누런 액체 병',q:'QP1'},
+    {x:37,y:20,w:15,h:18,t:'표본 병들',n:'pjarsother'},
+    {x:3,y:12,w:24,h:66,t:'유리문',n:'pglassdoor'}],
+    picks:[{id:'lung',x:70,y:72,w:10,cond:()=>S.solved.QP1}]},
+  pmodel:{name:'인체 모형',img:'prep_model.jpg',parent:'prep',spots:[
+    {x:51,y:33,w:16,h:18,t:'텅 빈 가슴',act:'organ',need:['heart','lung'],done:()=>S.flags.p_heart&&S.flags.p_lung},
+    {x:51,y:52,w:16,h:28,t:'텅 빈 배',act:'organ',need:['stomach','liver'],done:()=>S.flags.p_stomach&&S.flags.p_liver},
+    {x:51,y:4,w:11,h:20,t:'모형의 얼굴',n:'pmodelface'}],
+    extra:()=>[['lung',53,34,21],['heart',57.5,37,12],['liver',53.5,53,10],['stomach',57.5,56,12]].filter(([k])=>S.flags['p_'+k])
+      .map(([k,x,y,h])=>`<img src="item_${k}.webp" alt="" style="position:absolute;left:${x}%;top:${y}%;height:${h}%;pointer-events:none;filter:brightness(.55) saturate(.8)">`).join('')},
+  pcab:{name:'서랍장',img:'prep_cabinet_closed.jpg',parent:'prep',spots:[
+    {x:49,y:57,w:9,h:32,t:'자물쇠',act:'pLock',done:()=>S.solved.QP6},
+    {x:37,y:2,w:30,h:16,t:'위 서랍들',n:'pdrawers'}]},
+  pcab_open:{name:'열린 서랍',img:'prep_cabinet_open.jpg',parent:'prep',spots:[],
+    picks:[{id:'stomach',x:30,y:33,w:19},{id:'liver',x:55,y:40,w:22}]},
+  drawerR:{name:'오른쪽 서랍',img:'lab_drawer_open.jpg',parent:'bench',spots:[],
+    picks:[{id:'key_dark',x:30,y:28,w:19},{id:'coil',x:55,y:42,w:24}]},
+};
+
+/* ═════════ 소리: 파일 없이 만들어 낸다 ═════════ */
+const SND={on:true,ctx:null,
+  ac(){if(!this.on)return null;if(!this.ctx){try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx},
+  tone(f,d,o={}){const c=this.ac();if(!c)return;const t=c.currentTime+(o.delay||0),osc=c.createOscillator(),g=c.createGain();
+    osc.type=o.type||'sine';osc.frequency.setValueAtTime(f,t);if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.08,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    osc.connect(g).connect(c.destination);osc.start(t);osc.stop(t+d+.05)},
+  noise(d,vol,freq,o={}){const c=this.ac();if(!c)return;const t=c.currentTime+(o.delay||0);const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);
+    for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(o.env?Math.pow(1-i/n,o.env):1);
+    const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type=o.type||'lowpass';f.frequency.setValueAtTime(freq||900,t);
+    if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);if(o.q)f.Q.value=o.q;
+    const g=c.createGain();g.gain.value=vol||.05;s.connect(f).connect(g).connect(c.destination);s.start(t)},
+  tap(){this.tone(520,.06,{vol:.03})},
+  scream(){this.noise(.9,.5,2600,{type:'bandpass',to:900,q:2});this.tone(880,.8,{type:'sawtooth',vol:.18,to:220});this.tone(1240,.7,{type:'square',vol:.07,to:300});this.slam()},
+  step(){this.noise(.12,.12,300,{env:2});this.noise(.12,.1,280,{env:2,delay:.28})},
+  creak(){this.noise(.9,.06,500,{type:'bandpass',to:1400,q:9});this.tone(90,.8,{type:'sawtooth',vol:.015,to:140})},
+  slam(){this.noise(.4,.5,180,{env:3});this.tone(55,.4,{vol:.2,to:35})},
+  buzz(){this.tone(60,.5,{type:'sawtooth',vol:.05});this.noise(.4,.05,3000,{type:'highpass'})},
+  good(){this.tone(523,.14);this.tone(784,.22,{delay:.1})},
+  bad(){this.tone(180,.3,{type:'square',vol:.04,to:110})},
+  item(){this.tone(660,.1);this.tone(990,.16,{delay:.08})},
+  unlock(){this.noise(.08,.2,2000,{env:2});this.tone(880,.12,{delay:.1});this.tone(1320,.3,{delay:.2})},
+  whisper(){this.noise(1.4,.05,2600,{type:'bandpass',q:3,env:.6})},
+  foot(n=4){for(let i=0;i<n;i++)this.noise(.14,.08+i*.05,260,{env:2,delay:i*.55})},
+  heart(){for(let i=0;i<3;i++){this.tone(55,.16,{vol:.25,delay:i*.8});this.tone(50,.16,{vol:.18,delay:i*.8+.22})}},
+  radio(){this.noise(.5,.05,2400,{type:'bandpass',q:1.5});this.tone(1200,.06,{vol:.03,delay:.45})},
+  chalk(){for(let i=0;i<9;i++)this.noise(.07,.05,3500,{type:'bandpass',q:4,delay:i*.12+Math.random()*.05})},
+  fanfare(){[[523,0,.18],[659,.16,.18],[784,.32,.18],[1047,.5,.6],[784,.95,.14],[1047,1.1,.9]].forEach(([f,d,l])=>{this.tone(f,l,{type:'triangle',vol:.12,delay:d});this.tone(f/2,l,{type:'square',vol:.03,delay:d})});this.noise(1.2,.08,6000,{type:'highpass',delay:1.1,env:1})},
+  laugh(){[0,.13,.26,.39].forEach((d,i)=>this.tone(300-i*20,.09,{type:'square',vol:.025,delay:d}))},
+};
+
+/* ═════════ 화면 그리기 ═════════ */
+const scene=$('#scene'),frame=$('#frame'),veil=$('#veil'),card=$('#card');
+function fit(){const st=$('#stage').getBoundingClientRect();let w=Math.min(st.width-8,(st.height-8)*16/9);frame.style.width=w+'px';frame.style.fontSize=(w/100)+'px'}
+addEventListener('resize',fit);
+const val=v=>typeof v==='function'?v():v;
+
+function chalkHTML(){
+  const lines=['실험을 끝내.','그래야 나갈 수 있어.'];
+  if(S.flags.power)lines.push('다시 읽어.');
+  const n=Math.min(lines.length,1+(S.visits.board||1)-1+(S.flags.power?1:0));
+  const show=lines.slice(0,Math.max(1,n));
+  const fresh=!S.seen['chalk'+show.length];S.seen['chalk'+show.length]=1;
+  if(fresh)setTimeout(()=>SND.chalk(),500);
+  return `<div class="chalk" style="left:33%;top:22%;font-size:6em;transform:rotate(-9deg) skewY(-3deg)">${show.map((l,i)=>`<div class="${fresh&&i===show.length-1?'new':''}">${l}</div>`).join('')}</div>`;
+}
+
+function render(){
+  const sc=SC[S.scene];
+  $('#where').textContent=sc.name;
+  scene.innerHTML=`<img class="bg" src="${val(sc.img)}" alt="">`+(sc.extra?sc.extra():'')+(sc.torch?'<div class="torch"></div>':'');
+  sc.spots.filter(sp=>!sp.cond||sp.cond()).forEach(sp=>scene.appendChild(spotEl(sp)));
+  (sc.picks||[]).forEach(p=>{if(S.taken[p.id]||(p.cond&&!p.cond()))return;
+    const b=document.createElement('button');b.className='pick';b.style.cssText=`left:${p.x}%;top:${p.y}%;width:${p.w}%`;
+    b.innerHTML=`<img src="${ITEMS[p.id].img}" alt="${ITEMS[p.id].n}">`;
+    b.onclick=()=>{S.taken[p.id]=1;give(p.id);toast(`${ITEMS[p.id].n}을(를) 가방에 넣었다.`);render();
+      if(ITEMS[p.id].read)setTimeout(()=>readNote(ITEMS[p.id].read),400)};
+    scene.appendChild(b)});
+  if(sc.parent){const b=document.createElement('button');b.id='back';b.textContent='← 뒤로';b.onclick=()=>{SND.step();go(sc.parent,null,true)};scene.appendChild(b)}
+}
+function spotEl(sp){
+  const b=document.createElement('button');
+  const done=spotDone(sp);
+  b.className='spot'+(done?' done':'');
+  b.style.cssText=`left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;height:${sp.h}%`;
+  b.innerHTML=`<span class="dot"></span><span class="tip">${sp.t}</span>`;
+  b.onclick=()=>onSpot(sp,b);
+  return b;
+}
+function spotDone(sp){
+  if(sp.q)return !!S.solved[sp.q];
+  if(sp.done)return !!sp.done();
+  if(sp.n)return !!S.read[sp.n];
+  const g=val(sp.go);if(g)return sceneDone(g);
+  return false;
+}
+function sceneDone(id){const sc=SC[id];
+  return sc.spots.filter(sp=>!sp.cond||sp.cond()).every(spotDone)&&(sc.picks||[]).every(p=>S.taken[p.id]||(p.cond&&!p.cond()&&false));
+}
+function onSpot(sp,el){
+  const target=val(sp.go);
+  if(target&&!sp.need){SND.step();return go(target,el)}
+  if(S.sel){
+    const held=S.sel;S.sel=null;bag();
+    if([].concat(sp.need||[]).includes(held))return ACT[sp.act](held);
+    SND.tap();return toast(rnd(WRONG_USE[held]||WRONG_USE._));
+  }
+  SND.tap();
+  if(sp.n)return readNote(sp.n);
+  if(sp.q)return quiz(sp.q);
+  if(sp.act)return ACT[sp.act](false);
+}
+let busy=false;
+function go(id,fromEl,back){
+  if(busy)return;busy=true;
+  S.visits[id]=(S.visits[id]||0)+1;
+  if(fromEl){const r=fromEl.getBoundingClientRect(),f=frame.getBoundingClientRect();
+    scene.style.transformOrigin=`${(r.left+r.width/2-f.left)/f.width*100}% ${(r.top+r.height/2-f.top)/f.height*100}%`;
+    scene.style.transform='scale(2.6)';scene.classList.add('out')}
+  else{scene.style.transformOrigin='50% 50%';scene.style.transform=back?'scale(.8)':'scale(1)';scene.classList.add('out')}
+  setTimeout(()=>{
+    S.scene=id;render();
+    scene.style.transition='none';scene.style.transform=back?'scale(1.25)':'scale(1.12)';scene.style.transformOrigin='50% 50%';
+    void scene.offsetWidth;scene.style.transition='';scene.classList.remove('out');scene.style.transform='scale(1)';
+    setTimeout(()=>{busy=false;onEnter(id)},450);
+  },430);
+}
+
+/* ═════════ 가방 ═════════ */
+function bag(){
+  const box=$('#items');
+  if(!S.bag.length){box.innerHTML='<span class="empty">아직 아무것도 없다</span>'}
+  else box.innerHTML=S.bag.map(k=>`<button class="it${S.sel===k?' sel':''}" data-k="${k}" title="${ITEMS[k].n}"><img src="${ITEMS[k].img}" alt="${ITEMS[k].n}"></button>`).join('');
+  box.querySelectorAll('.it').forEach(b=>b.onclick=()=>itemView(b.dataset.k));
+  $('#holding').textContent=S.sel?`손에 든 것: ${ITEMS[S.sel].n}`:'';
+}
+function give(k){if(!S.bag.includes(k)){S.bag.push(k);SND.item();bag()}}
+function take(k){S.bag=S.bag.filter(x=>x!==k);if(S.sel===k)S.sel=null;bag()}
+function itemView(k){
+  SND.tap();const it=ITEMS[k];
+  if(it.read)return readNote(it.read);
+  const holding=S.sel===k;
+  open(`<div class="eyebrow">가방</div><h2>${it.n}</h2><img class="big" src="${it.img}" alt=""><p>${it.d}</p>
+    <div class="row"><button class="go pri" id="hold">${holding?'내려놓는다':'손에 든다'}</button><button class="go ghost" id="x">닫기</button></div>`);
+  $('#hold').onclick=()=>{S.sel=holding?null:k;bag();close();if(S.sel)toast(`${it.n}을(를) 들었다. 쓸 곳을 눌러 보자.`)};
+  $('#x').onclick=close;
+}
+
+/* ═════════ 대화 상자 ═════════ */
+function open(html,wide){clearInterval(card._rt);card.classList.remove('reading');card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
+/* 글이 나오면 5초 동안 읽기만 (버튼 잠금) */
+const READ_SEC=(window.__READSEC??5);
+const READ_SEEN=new Set();
+function readHold(key,sec=READ_SEC){
+  if(sec<=0)return;
+  if(key!=null){if(READ_SEEN.has(key))return;READ_SEEN.add(key)}
+  const els=[...card.querySelectorAll('button,input')].filter(e=>!e.disabled);
+  els.forEach(e=>e.disabled=true);card.classList.add('reading');
+  const bar=document.createElement('div');bar.className='readbar';bar.innerHTML=`📖 천천히 읽는 시간 <b>${sec}</b>초`;card.appendChild(bar);
+  let left=sec;card._rt=setInterval(()=>{left--;const b=bar.querySelector('b');if(b)b.textContent=left;
+    if(left<=0){clearInterval(card._rt);els.forEach(e=>e.disabled=false);bar.remove();card.classList.remove('reading')}},1000);
+}
+function close(){veil.classList.remove('on');render()}
+function say(t,ok){const e=$('#say');if(e){e.textContent=t;e.className='say '+(ok?'ok':'no')}}
+let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+function story(title,html,btn='계속',cb){open(`<div class="eyebrow">${SC[S.scene].name}</div><h2>${title}</h2>${html}<div class="row"><button class="go pri" id="x">${btn}</button></div>`);$('#x').onclick=()=>{close();cb&&cb()};readHold('st:'+title+'|'+html)}
+function readNote(k){S.read[k]=1;SND.noise(.25,.05,1500,{type:'bandpass'});const n=NOTE[k]();
+  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold('n:'+k+'|'+n.t+'|'+(n.html||n.s))}
+
+/* ═════════ 문제 ═════════ */
+let lockTimer=null;
+function quiz(k,after){
+  const q=Q[k];
+  if(S.solved[k]&&k!=='GATE'){open(`<div class="eyebrow">${q.room}</div><h2>${q.t}</h2><p>이미 풀었다. 더 볼 것은 없다.</p><div class="row"><button class="go ghost" id="x">돌아간다</button></div>`);return $('#x').onclick=close}
+  const shown=S.hintShown[k]||0;
+  let body='';
+  if(q.kind==='choice'||q.kind==='multi'){
+    const os=shuffle(q.o);
+    body=`<div class="opts">${os.map((t,i)=>`<button class="opt" data-t="${t}"><span class="k">${'ㄱㄴㄷㄹㅁㅂ'[i]}</span><span>${t}</span></button>`).join('')}</div>`
+      +(q.kind==='multi'?`<div class="row"><button class="go pri" id="chk" disabled>${q.pick}개 골랐으면 확인</button></div>`:'');
+  }else if(q.kind==='text'){
+    body=`<div class="inrow"><input id="inp" placeholder="${q.ph||'답'}" autocomplete="off"><button class="go pri" id="chk">확인</button></div>`;
+  }else if(q.kind==='order'){
+    body=`<div class="chips">${shuffle(q.items.map((t,i)=>({t,i}))).map(o=>`<button class="chip" data-i="${o.i}">${o.t}</button>`).join('')}</div><div class="seq" id="seq">누른 차례: —</div>`;
+  }
+  open(`<div class="eyebrow">${q.room}</div><h2>${q.t}</h2>${q.img?`<img class="photo" src="${q.img}">`:''}
+    <div class="scrap">${q.s}</div><div class="qtext"><b>${q.q}</b></div>
+    <div class="ans" id="ans">${body}</div><div class="say" id="say"></div>
+    <div class="row"><button class="hintbtn" id="hb">${shown>=q.h.length?'힌트를 다 봤다':'힌트 받기 (환기구 미로)'}</button><button class="go ghost" id="x" style="margin-left:auto">돌아간다</button></div>
+    <div id="hints">${q.h.slice(0,shown).map((h,i)=>`<div class="hint"><b>${TEACHER_CALL} 무전 · 힌트 ${i+1}</b>${h}</div>`).join('')}</div>`);
+  readHold('q:'+k);
+  $('#x').onclick=()=>{if(lockTimer)return;close()};
+  if(shown>=q.h.length)$('#hb').disabled=true;
+  $('#hb').onclick=()=>{if(lockTimer||shown>=q.h.length)return;hintMaze(k,after)};
+  const win=()=>solve(k,after);
+  const wrong=el=>{if(el){el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),400)}miss(k)};
+  if(q.kind==='choice'){
+    card.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(lockTimer)return;
+      if(q.a.includes(o.dataset.t)){o.classList.add('good');card.querySelectorAll('.opt').forEach(x=>x.disabled=true);win()}else wrong(o)});
+  }else if(q.kind==='multi'){
+    const picked=new Set();
+    card.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(lockTimer)return;SND.tap();
+      if(picked.has(o.dataset.t)){picked.delete(o.dataset.t);o.classList.remove('on')}else if(picked.size<q.pick){picked.add(o.dataset.t);o.classList.add('on')}
+      $('#chk').disabled=picked.size!==q.pick});
+    $('#chk').onclick=()=>{if(lockTimer)return;
+      if([...picked].every(t=>q.a.includes(t))){card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(picked.has(x.dataset.t))x.classList.add('good')});$('#chk').disabled=true;win()}
+      else{card.querySelectorAll('.opt.on').forEach(x=>{x.classList.remove('on')});picked.clear();$('#chk').disabled=true;wrong(null)}};
+  }else if(q.kind==='text'){
+    const inp=$('#inp');const norm=s=>s.replace(/\s|℃|°C|°|A|a|암페어|도|Hz|hz|헤르츠/g,'').trim();
+    const chk=()=>{if(lockTimer)return;if(!inp.value.trim())return;
+      if(q.a.map(norm).includes(norm(inp.value))){inp.disabled=true;$('#chk').disabled=true;win()}else{inp.value='';wrong(null)}};
+    $('#chk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
+  }else if(q.kind==='order'){
+    let got=[];
+    card.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(lockTimer)return;
+      const i=+c.dataset.i;
+      if(i===q.seq[got.length]){got.push(i);SND.tap();c.classList.add('on');c.disabled=true;
+        $('#seq').textContent='누른 차례: '+got.map(x=>q.items[x]).join(' → ');
+        if(got.length===q.seq.length)win()}
+      else{got=[];card.querySelectorAll('.chip').forEach(x=>{x.classList.remove('on');x.disabled=false});$('#seq').textContent='누른 차례: —';wrong(c)}});
+  }
+}
+function solve(k,after){
+  const q=Q[k];S.solved[k]=true;if(!S.wrongs[k])S.first[k]=true;SND.good();say('맞다.',true);
+  let extra='';
+  if(q.give){give(q.give);extra+=`<p class="say ok">${ITEMS[q.give].n}을(를) 얻었다.</p>`}
+  card.insertAdjacentHTML('beforeend',extra+`<div class="row"><button class="go pri" id="x2">계속한다</button></div>`);
+  $('#x').disabled=true;$('#hb').disabled=true;
+  $('#x2').onclick=()=>{close();after?after():AFTER[k]&&AFTER[k]()};
+  render();veil.classList.add('on');
+}
+
+/* ── 틀렸을 때: 5→10→15초(그 뒤 계속 15초) 기다림 + 뼈 선배 / 으스스한 일 ── */
+const MOCK=[
+  [()=>'찍었지? 다 봤어 ㅋ',()=>'음~ 그건 아니지~',()=>'문제 다시 읽어 봐~ 천천히~',()=>'보기를 다 눌러 볼 생각이었지?'],
+  [()=>'이 속도면 졸업 전엔 나가겠네~',()=>'나도 그렇게 찍다가 뼈만 남았어.',()=>`${josa(F(1),'은는')} 이거 한 번에 맞혔는데?`,()=>'천천히. 문제는 도망 안 가.'],
+  [()=>'오답 3번… 이름 적어 둔다.',()=>`출석부에 '찍기 장인'이라고 적어 둘게.`,()=>'이제 진짜 읽을 때가 됐다.'],
+];
+const SPOOK=[
+  [{m:'…틀렸어.',fx:'hand'},{m:'등 뒤에서 누군가 숨을 쉰다.',fx:'whisper'}],
+  [{m:'복도에서 발소리가 가까워진다.',fx:'foot'},{m:'불이 꺼졌다 켜졌다. 문 밖에 누가 서 있었다.',fx:'sil'}],
+  [{m:'다시 읽어',fx:'wall',chalk:true},{m:'심장 소리가 점점 커진다.',fx:'heart'}],
+];
+function miss(k){
+  S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
+  const lv=Math.min(S.wrongs[k],3)-1, secs=5*Math.min(S.wrongs[k],3);
+  const mock=Math.random()<.5;
+  const ans=$('#ans');if(!ans)return;
+  const lk=document.createElement('div');lk.className='lock';
+  let msg='';
+  if(mock){S.laugh++;msg=rnd(MOCK[lv])();showBone(msg);SND.laugh();lk.innerHTML=`<div class="cnt" id="cnt">${secs}</div><div class="msg">뼈 선배가 웃고 있다.</div><div class="sub">문제를 다시 읽으며 기다리자</div>`}
+  else{const sp=rnd(SPOOK[lv]);doFx(sp.fx);lk.innerHTML=`<div class="cnt" id="cnt">${secs}</div><div class="msg${sp.chalk?' chalky':''}">${sp.m}</div><div class="sub">숨을 죽이고 문제를 다시 읽자</div>`}
+  ans.appendChild(lk);say('');
+  let left=secs;
+  lockTimer=setInterval(()=>{left--;const c=$('#cnt');if(c)c.textContent=left;
+    if(left<=0){clearInterval(lockTimer);lockTimer=null;lk.remove();hideBone()}},1000);
+}
+let boneT;
+function showBone(m){const B=$('#bone');B.classList.remove('laugh');void B.offsetWidth;B.classList.add('laugh');const f=$('#boneFace');f.innerHTML=imgOr('skel_peek.png',SKULL);$('#boneSay').textContent=m;$('#bone').classList.add('on');clearTimeout(boneT)}
+function hideBone(){boneT=setTimeout(()=>$('#bone').classList.remove('on'),200)}
+function jumpScare(o){
+  const z=document.createElement('div');z.id='scare';
+  z.style.backgroundImage=`url('${o.img}')`;z.style.backgroundSize=o.size||'cover';z.style.backgroundPosition=o.pos||'center';
+  document.body.appendChild(z);
+  SND.scream();document.body.classList.add('shake');
+  setTimeout(()=>z.classList.add('out'),750);
+  setTimeout(()=>{z.remove();document.body.classList.remove('shake');story(o.t,`<div class="scrap">${o.s}</div>`,o.btn||'숨을 고른다')},1250);
+}
+function doFx(t){
+  const fx=$('#fx');
+  if(t==='hand'){SND.whisper();const h=document.createElement('div');h.className='hand';h.style.left=(10+Math.random()*70)+'%';h.style.top=(10+Math.random()*50)+'%';
+    h.innerHTML=imgOr('fx_handprint.png',`<svg viewBox="0 0 100 120"><g fill="rgba(200,215,225,.55)"><ellipse cx="50" cy="80" rx="26" ry="30"/><rect x="22" y="22" width="11" height="50" rx="5.5"/><rect x="37" y="10" width="11" height="58" rx="5.5"/><rect x="52" y="12" width="11" height="56" rx="5.5"/><rect x="66" y="24" width="10" height="46" rx="5"/><rect x="4" y="58" width="10" height="34" rx="5" transform="rotate(-35 9 75)"/></g></svg>`);
+    fx.appendChild(h);setTimeout(()=>h.remove(),4200)}
+  else if(t==='whisper'){SND.whisper();scene.classList.add('flick');setTimeout(()=>scene.classList.remove('flick'),1700)}
+  else if(t==='foot'){SND.foot(5)}
+  else if(t==='sil'){SND.buzz();const d=document.createElement('div');d.className='blackout';document.body.appendChild(d);const s=document.createElement('div');s.className='sil';document.body.appendChild(s);setTimeout(()=>{d.remove();s.remove()},1900)}
+  else if(t==='wall'){SND.chalk();const w=document.createElement('div');w.className='wall';w.textContent='다시 읽어 '.repeat(160);fx.appendChild(w);setTimeout(()=>w.remove(),5100)}
+  else if(t==='heart'){SND.heart()}
+}
+
+/* ═════════ 힌트 = 환기구 미로 ═════════ */
+function hintMaze(k,after){
+  SND.tap();
+  open(`<div class="eyebrow">힌트 받기</div><h2>환기구를 지나 무전기까지</h2>
+    <p style="font-size:15.5px">손가락으로 길을 따라 끌어서 <b>오른쪽 끝 무전기</b>까지 가자. 벽을 뚫고 가면 처음부터 다시.</p>
+    <div id="mz"></div><div class="mzmsg" id="mzmsg"></div>
+    <div class="row"><button class="go ghost" id="x">문제로 돌아간다</button></div>`);
+  $('#x').onclick=()=>quiz(k,after);
+  mazeGame($('#mz'),{cols:7,rows:5,seed:Math.floor(Math.random()*1e6),goalTag:'📻',onWin:()=>{
+    S.hints++;S.hintShown[k]=(S.hintShown[k]||0)+1;SND.radio();
+    const h=Q[k].h[S.hintShown[k]-1];
+    wsShow({who:'teacher',text:`치익… 들리니? ${TEACHER_CALL}야.<br>${h}`,slot:null,delay:0,btn:'알겠어요'},()=>quiz(k,after));
+  }});
+}
+
+/* ═════════ 미로 (힌트·회로 공용) ═════════ */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeMaze(cols,rows,seed){
+  const R=mulberry(seed),W=[];for(let i=0;i<cols*rows;i++)W.push({n:1,e:1,s:1,w:1});
+  const seen=new Set([0]),st=[0];
+  while(st.length){const c=st[st.length-1],x=c%cols,y=(c/cols)|0;
+    const nb=[];if(y>0&&!seen.has(c-cols))nb.push(['n',c-cols,'s']);if(x<cols-1&&!seen.has(c+1))nb.push(['e',c+1,'w']);
+    if(y<rows-1&&!seen.has(c+cols))nb.push(['s',c+cols,'n']);if(x>0&&!seen.has(c-1))nb.push(['w',c-1,'e']);
+    if(!nb.length){st.pop();continue}const [d,n,od]=nb[Math.floor(R()*nb.length)];W[c][d]=0;W[n][od]=0;seen.add(n);st.push(n)}
+  return W;
+}
+function mazePath(W,cols,a,b){const prev={[a]:-1},q=[a];while(q.length){const c=q.shift();if(c===b)break;
+  for(const [d,n] of [['n',c-cols],['e',c+1],['s',c+cols],['w',c-1]])if(!W[c][d]&&!(n in prev)){prev[n]=c;q.push(n)}}
+  const p=[];for(let c=b;c!==-1;c=prev[c])p.unshift(c);return p}
+function mazeGame(box,{cols,rows,seed,bulbs=0,decoys=0,goalTag='🏁',startTag='',onWin}){
+  const W=makeMaze(cols,rows,seed),start=Math.floor(rows/2)*cols,goal=Math.floor(rows/2)*cols+cols-1;
+  const path=mazePath(W,cols,start,goal);const B=new Set();
+  if(bulbs){for(let i=1;i<=bulbs;i++)B.add(path[Math.round(i*(path.length-1)/(bulbs+1))])}
+  if(decoys){const off=[];for(let i=0;i<cols*rows;i++){const w=W[i];if(!path.includes(i)&&(w.n+w.e+w.s+w.w)===3)off.push(i)}
+    const R=mulberry(seed+7);for(let i=0;i<decoys&&off.length;i++)B.add(off.splice(Math.floor(R()*off.length),1)[0])}
+  const size=Math.min(62,Math.floor((Math.min(innerWidth-80,560))/cols));
+  box.innerHTML=`<div class="maze" style="grid-template-columns:repeat(${cols},${size}px);grid-template-rows:repeat(${rows},${size}px);width:${cols*size+4}px"></div>`;
+  const g=box.firstChild,cells=[];
+  for(let i=0;i<cols*rows;i++){const d=document.createElement('div');d.className='mz';d.dataset.i=i;const w=W[i];
+    d.style.borderWidth=`${w.n?2:0}px ${w.e?2:0}px ${w.s?2:0}px ${w.w?2:0}px`;
+    if(B.has(i))d.innerHTML='<i class="bulb"></i>';
+    if(i===goal)d.innerHTML+=`<span class="tag" style="font-size:${size*.45}px">${goalTag}</span>`;
+    if(i===start&&startTag)d.innerHTML+=`<span class="tag" style="font-size:${size*.3}px">${startTag}</span>`;
+    g.appendChild(d);cells.push(d)}
+  let trail=[start],done=false,dragging=false;
+  const draw=()=>{cells.forEach((c,i)=>{c.classList.toggle('on',trail.includes(i));c.classList.toggle('cur',i===trail[trail.length-1]);const b=c.querySelector('.bulb');if(b)b.classList.toggle('lit',trail.includes(i))})};
+  const open2=(a,b)=>{const ax=a%cols,bx=b%cols;if(b===a-cols)return!W[a].n;if(b===a+cols)return!W[a].s;if(b===a+1&&bx===ax+1)return!W[a].e;if(b===a-1&&bx===ax-1)return!W[a].w;return false};
+  const isNb=(a,b)=>b===a-cols||b===a+cols||(b===a+1&&b%cols!==0)||(b===a-1&&a%cols!==0);
+  const msg=t=>{const m=box.parentElement.querySelector('#mzmsg');if(m)m.textContent=t};
+  const fail=()=>{SND.buzz();g.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});trail=[start];draw();msg('지지직! 벽에 닿았다. 처음부터.')};
+  const moveTo=i=>{if(done)return;const cur=trail[trail.length-1];if(i===cur)return;
+    if(trail.length>1&&i===trail[trail.length-2]){trail.pop();draw();return}
+    if(open2(cur,i)&&!trail.includes(i)){trail.push(i);SND.tone(300+trail.length*8,.04,{vol:.02});draw();msg('');
+      if(i===goal){done=true;dragging=false;const lit=trail.filter(c=>B.has(c)).length;setTimeout(()=>onWin(lit),350)}}
+    else if(dragging&&isNb(cur,i))fail()};
+  const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains('mz')?+el.dataset.i:null};
+  g.onpointerdown=e=>{e.preventDefault();const i=cellAt(e);if(i==null)return;const cur=trail[trail.length-1];
+    if(i===cur){dragging=true;return}
+    if(trail.includes(i)){trail=trail.slice(0,trail.indexOf(i)+1);draw();dragging=true;return}
+    dragging=false;if(open2(cur,i))moveTo(i);else{SND.bad();msg('바로 옆 칸만 갈 수 있다. 내 위치(빛나는 칸)에서 끌어 보자.')}};
+  g.onpointermove=e=>{if(!dragging)return;const i=cellAt(e);if(i!=null)moveTo(i)};
+  addEventListener('pointerup',()=>dragging=false);
+  draw();msg('빛나는 칸에서 시작한다.');
+}
+
+/* ═════════ 줄긋기 (배전반) ═════════ */
+const SYM={
+  전류:'전하가 전선을 따라 흐르는 것',
+  전압:'전류를 흐르게 하는 능력',
+  저항:'전류의 흐름을 방해하는 정도',
+  대전:'마찰한 물체가 전기를 띠는 현상',
+  전기력:'전기를 띤 두 물체 사이에 작용하는 힘',
+  자기장:'자석 주위에서 자석의 힘이 미치는 공간',
+};
+const ENZ={
+  아밀레이스:'침 속에서 녹말을 엿당으로 분해한다',
+  펩신:'위에서 단백질을 분해한다',
+  트립신:'이자액 속에서 단백질을 분해한다',
+  라이페이스:'지방을 지방산과 모노글리세라이드로 분해한다',
+  융털:'작은창자 안쪽 벽에서 영양소를 흡수한다',
+  큰창자:'소화 작용은 거의 없고 주로 물을 흡수한다',
+};
+function matchGame(onWin,O){
+  O=O||{map:SYM,eb:'배전반',title:'차단기 이름표를 맞춰라',intro:'차단기 이름표가 다 떨어져 있다.',fail:'차단기가 다시 내려간다'};const MAP=O.map;
+  const keys=Object.keys(MAP),L=shuffle(keys),Rr=shuffle(keys);const T=50;
+  open(`<div class="eyebrow">${O.eb}</div><h2>${O.title}</h2>
+    <p style="font-size:15.5px">${O.intro} <b>왼쪽 설명</b>을 누르고, 알맞은 <b>오른쪽 낱말</b>을 눌러 선을 잇자. ${T}초 안에 모두!</p>
+    <div class="mg-top"><span id="mgc">0 / 6</span><div class="tbar"><i id="tb" style="width:100%"></i></div></div>
+    <div class="match" id="mt"><svg class="lines" id="ln"></svg>
+      ${L.map((k,i)=>`<div class="mcell L txt" data-k="${k}" style="grid-column:1;grid-row:${i+1}">${MAP[k]}</div>`).join('')}
+      ${Rr.map((k,i)=>`<div class="mcell R" data-k="${k}" style="grid-column:2;grid-row:${i+1}">${k}</div>`).join('')}
+    </div><div class="say" id="say"></div>
+    <div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  let sel=null,ok=0,left=T,tm;
+  const mt=$('#mt'),ln=$('#ln');
+  const line=(a,b,color)=>{const r=mt.getBoundingClientRect(),A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+    ln.insertAdjacentHTML('beforeend',`<line x1="${A.right-r.left}" y1="${A.top+A.height/2-r.top}" x2="${B.left-r.left}" y2="${B.top+B.height/2-r.top}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`)};
+  const stop=()=>clearInterval(tm);
+  const reset=()=>{stop();SND.buzz();say('시간이 다 됐다. '+O.fail+'…',false);setTimeout(()=>matchGame(onWin,O),1400)};
+  tm=setInterval(()=>{left--;$('#tb').style.width=(left/T*100)+'%';if(left<=0)reset()},1000);
+  $('#x').onclick=()=>{stop();close()};
+  mt.querySelectorAll('.L').forEach(c=>c.onclick=()=>{if(c.classList.contains('ok'))return;SND.tap();mt.querySelectorAll('.L').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c});
+  mt.querySelectorAll('.R').forEach(c=>c.onclick=()=>{if(!sel||c.classList.contains('ok'))return;
+    if(c.dataset.k===sel.dataset.k){line(sel,c,'#57c08e');sel.classList.add('ok');c.classList.add('ok');sel.classList.remove('sel');sel=null;ok++;SND.tone(500+ok*80,.1);
+      $('#mgc').textContent=ok+' / 6';if(ok===6){stop();setTimeout(onWin,500)}}
+    else{c.classList.add('bad');sel.classList.add('bad');const s=sel;setTimeout(()=>{c.classList.remove('bad');s.classList.remove('bad')},400);SND.bad();left=Math.max(1,left-3);say('지지직! 3초가 줄었다.',false)}});
+}
+
+/* ═════════ 학습지 알림 ═════════ */
+const wsQ=[];let wsOn=false;
+function wsShow(o,cb){wsQ.push([o,cb]);if(!wsOn)wsNext()}
+function wsNext(){
+  const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
+  wsOn=true;const [o,cb]=it;const box=$('#ws');
+  const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:5));
+  box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
+    <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
+    <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b> — ${o.slot.t}</div>`:''}
+    <div class="row" style="justify-content:flex-end"><button class="go pri" id="wsok" ${d?'disabled':''}>${o.btn||'다 적었어'}${d?` (${d})`:''}</button></div></div>`;
+  box.classList.add('on');
+  if(o.who==='teacher')SND.radio();else if(o.who==='bone')SND.laugh();else SND.noise(.25,.05,1500,{type:'bandpass'});
+  let left=d;const b=$('#wsok');
+  if(d){const t=setInterval(()=>{left--;b.textContent=`${o.btn||'다 적었어'}${left>0?` (${left})`:''}`;if(left<=0){clearInterval(t);b.disabled=false}},1000)}
+  b.onclick=()=>{SND.tap();box.classList.remove('on');cb&&cb();setTimeout(wsNext,150)};
+}
+
+/* ═════════ 장면 행동 ═════════ */
+const ACT={
+  enterLab(){
+    SND.creak();
+    story('문이 열린다',`<div class="scrap">손잡이를 돌리자 문이 스르르 열린다. 과학실 안은 생각보다 춥다.<br>한 걸음 들어서는 순간 — 등 뒤에서 <b>철컥.</b><br>문이 잠겼다. 그리고 불이 나간다.</div>`,'안으로',()=>{
+      SND.slam();const d=document.createElement('div');d.className='blackout';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);
+      setTimeout(()=>go('lab'),300)});
+  },
+  openPanel(){SND.creak();S.flags.panelOpen=true;go('panel_open',scene.querySelector('.spot'))},
+  breakers(){
+    if(S.flags.power)return story('차단기','<p>차단기가 모두 올라가 있다. 비상등이 웅웅거린다.</p>','돌아간다');
+    matchGame(()=>{S.flags.power=true;SND.buzz();setTimeout(()=>SND.unlock(),300);
+      story('비상등이 켜진다',`<div class="scrap">딸깍, 딸깍, 딸깍. 차단기가 하나씩 올라간다.<br>천장의 비상등이 <b>붉게</b> 켜진다. 과학실이 피처럼 붉게 물든다.<br>…칠판 쪽에서 분필 긁는 소리가 들린다.</div>`,'계속',()=>{
+        wsShow({who:'bone',text:'오~ 불 켰네? 근데 빨간 건 내 취향 아닌데.<br>칠판 한번 가 봐. 누가 또 뭘 썼더라~',slot:null,delay:0,btn:'…'})});
+    });
+  },
+  lockerBottom(using){
+    if(S.flags.lockerLit)return readNote('lockerDoor');
+    if(!using)return story('아래 칸','<p>너무 깜깜해서 아무것도 보이지 않는다. 손을 넣기엔… 싫다.<br>불빛이 있으면 좋겠다.</p>','돌아간다');
+    S.flags.lockerLit=true;SND.item();
+    story('손전등을 비춘다','<div class="scrap">빛이 닿자 무언가 후다닥 안쪽으로 숨는다. 쥐였겠지.<br>바닥에 누렇게 바랜 <b>종이 한 장</b>이 떨어져 있다.</div>','줍는다');
+  },
+  circuit(){
+    if(!S.solved.Q1)return quiz('Q1');
+    if(!S.solved.Q4)return quiz('Q4');
+    if(!S.flags.maze)return wireMaze();
+    story('회로판','<p>전구 세 개가 희미하게 켜져 있다. 회로는 이제 이어져 있다.</p>','돌아간다');
+  },
+  drawerR(){
+    if(S.solved.Q2){SND.creak();return go('drawerR',[...scene.querySelectorAll('.spot')][2])}
+    quiz('Q2',()=>{SND.unlock();toast('자물쇠가 툭 떨어졌다.');setTimeout(()=>{SND.creak();go('drawerR',[...scene.querySelectorAll('.spot')][2])},300)});
+  },
+  darkDoor(using){
+    if(!S.flags.doorUnlocked){
+      if(!using)return story('뒷문','<p>암실로 이어지는 뒷문이다. 잠겨 있다.<br>열쇠 구멍에 붉은 녹이 슬어 있다.</p>','돌아간다');
+      S.flags.doorUnlocked=true;take('key_dark');SND.unlock();toast('녹슨 열쇠가 돌아갔다!');
+    }
+    const left=[];
+    if(!S.flags.power)left.push('배전반');
+    if(!S.solved.Q1||!S.solved.Q4||!S.flags.maze)left.push('실험대 회로판');
+    if(!S.solved.Q2)left.push('실험대 오른쪽 서랍');
+    if(!S.solved.Q3)left.push('칠판');
+    if(!S.solved.Q5)left.push('사물함');
+    if(!S.solved.Q6)left.push('교탁');
+    if(left.length)return story('문이 꿈쩍도 않는다',`<p>열쇠는 돌아갔지만 문 옆 비상 잠금이 붉게 깜빡인다.<br>과학실의 실험을 아직 다 끝내지 못했다.</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE',toDark);
+  },
+  openBox(){
+    const sp=scene.querySelector('.spot');
+    if(S.solved.QD4){SND.creak();return go('dbox_open',sp)}
+    quiz('QD4',()=>{SND.unlock();toast('자물쇠가 철컥 열렸다.');setTimeout(()=>{SND.creak();go('dbox_open',scene.querySelector('.spot'))},300)});
+  },
+  hidden(){
+    if(S.flags.hidden)return story('어수선한 구석','<p>이미 샅샅이 뒤졌다. 더 찾을 것은 없다.</p>','돌아간다');
+    hiddenGame();
+  },
+  reflect(){
+    if(S.flags.reflect)return story('빛 감지기','<p>감지기가 초록빛으로 빛나고 있다. 문 쪽에서 딸깍, 소리가 났다.</p>','돌아간다');
+    reflectGame();
+  },
+  darkGate(){
+    const left=[];
+    if(!S.solved.QD1||!S.solved.QD2||!S.solved.QD5)left.push('광학 선반');
+    if(!S.solved.QD3)left.push('벽 거울');
+    if(!S.solved.QD4)left.push('실험대 위 상자');
+    if(!S.solved.QD6)left.push('광학 실험대');
+    if(!S.flags.hidden)left.push('어수선한 구석');
+    if(!S.flags.reflect)left.push('빛 감지기');
+    if(!S.bag.includes('pass')&&!S.flags.passUsed)left.push('검은 상자 속');
+    if(left.length)return story('손잡이가 돌아가지 않는다',`<p>손잡이가 꿈쩍도 하지 않는다. 문은 빛으로만 열린다고 했다.<br>암실에서 아직 끝내지 못한 것이 있다.</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE2',toBroadcast);
+  },
+};
+Object.assign(ACT,{
+  micFork(using){
+    if(S.solved.QB3)return quiz('QB3');
+    if(!using)return story('스탠드 마이크','<p>스탠드에 꽂힌 마이크. 화면이 달린 믹서와 연결되어 있다.<br>소리가 나는 무언가를 가까이 대면 소리 모양이 보일 것 같다.</p>','돌아간다');
+    SND.tone(440,1.4,{vol:.06});toast('소리굽쇠를 두드려 마이크에 댔다. 우웅—');setTimeout(()=>quiz('QB3'),600);
+  },
+  deck(using){
+    if(using==='battery'){S.flags.battery=true;take('battery');SND.item();toast('건전지를 넣었다. 카세트 플레이어에 작은 불이 들어온다.')}
+    if(using==='tape'){S.flags.tapeIn=true;take('tape');SND.item();toast('테이프를 넣었다. 철컥.')}
+    if(!S.flags.battery||!S.flags.tapeIn){
+      const need=[];if(!S.flags.battery)need.push('건전지 칸이 비어 있다');if(!S.flags.tapeIn)need.push('테이프가 들어 있지 않다');
+      if(!using)story('카세트 플레이어',`<p>낡은 카세트 플레이어. ${need.join(', ')}.<br>필요한 것을 가방에서 손에 들고 눌러 보자.</p>`,'돌아간다');
+      return;
+    }
+    const first=!S.flags.tapePlayed;S.flags.tapePlayed=true;SND.radio();setTimeout(()=>SND.whisper(),900);
+    readNote('TAPE');
+    $('#x').textContent=first?'계속':'그만 듣는다';
+    $('#x').onclick=()=>{if(!S.solved.QB5)quiz('QB5');else close()};
+  },
+  bDrawer(){
+    const sp=scene.querySelector('.spot');
+    if(S.solved.QB4){SND.creak();return go('bdrawer_open',sp)}
+    quiz('QB4',()=>{SND.unlock();toast('자물쇠가 툭 떨어졌다.');setTimeout(()=>{SND.creak();go('bdrawer_open',scene.querySelector('.spot'))},300)});
+  },
+  simon(){
+    if(S.flags.simon)return story('소리 버튼들','<p>믹서 화면에 「4판 통과」라는 글자가 깜빡인다.</p>','돌아간다');
+    simonGame();
+  },
+  cabLock(){
+    if(S.solved.QG6){SND.creak();return go('gcab_open',scene.querySelector('.spot'))}
+    quiz('QG6',()=>{S.flags.cabOpen=true;SND.unlock();toast('자물쇠가 풀렸다. 도구함 문이 저절로 열린다.');setTimeout(()=>{SND.creak();go('gcab_open',scene.querySelector('.spot'))},300)});
+  },
+  memory(){
+    if(S.flags.memory)return story('칸마다 꽂힌 카드','<p>카드가 모두 앞면으로 놓여 있다. 짝은 모두 6쌍이었다.</p>','돌아간다');
+    memoryGame();
+  },
+  microMirror(held){
+    if(S.flags.microLit)return story('반사경','<p>거울 조각이 반사경 자리에 끼워져 달빛을 모으고 있다.</p>','돌아간다');
+    if(held!=='mirror')return story('깨진 반사경','<p>현미경 아래쪽 반사경이 깨져 있다. 빛을 렌즈 쪽으로 올려 보내는 거울이다.<br>대신 끼울 만한 거울이 있으면 좋겠다.</p>','돌아간다');
+    S.flags.microLit=true;take('mirror');SND.unlock();
+    story('거울 조각을 끼웠다','<div class="scrap">암실에서 주운 거울 조각을 반사경 자리에 끼웠다. 달빛이 거울에 반사되어 렌즈 쪽으로 올라간다.<br>…거울 속 내 얼굴이 마지막으로 한 번 웃었다.</div>','계속',()=>ACT.microView());
+  },
+  microView(){
+    if(!S.flags.microLit)return readNote('eyepiece');
+    quiz('QG3');
+  },
+  ghGate(){
+    const left=[];
+    if(!S.solved.QG1||!S.solved.QG5)left.push('화분 선반');
+    if(!S.solved.QG6||!S.solved.QG2||!S.flags.memory||!S.taken.key_nurse)left.push('원예 도구함');
+    if(!S.solved.QG3)left.push('현미경');
+    if(!S.solved.QG4)left.push('유리벽');
+    if(left.length)return story('문이 열리지 않는다',`<p>문고리를 돌리자 문 너머에서 누군가 반대쪽으로 문고리를 꽉 붙잡는다.</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE4',toNurse);
+  },
+  shadow(held){
+    if(!S.solved.QN2)return quiz('QN2');
+    if(S.solved.QN3)return story('커튼 뒤','<p>그림자는 이제 숨을 쉬지 않는다. 그런데 사라지지도 않았다.</p>','돌아간다');
+    if(held!=='stethoscope')return story('커튼 뒤 그림자','<p>그림자가 무언가 중얼거린다. 너무 작아서 들리지 않는다.<br>몸속 소리를 크게 들을 수 있는 도구가 있으면 좋겠다.</p>','돌아간다');
+    quiz('QN3');
+  },
+  ncabLock(){
+    if(S.solved.QN4){SND.creak();return go('ncab_open',scene.querySelector('.spot'))}
+    quiz('QN4',()=>{SND.unlock();toast('글자 다이얼이 딸깍 맞물렸다.');setTimeout(()=>{SND.creak();go('ncab_open',scene.querySelector('.spot'))},300)});
+  },
+  sort(){
+    if(S.flags.sort)return story('기록지','<p>이름표가 호흡계, 배설계 두 칸에 가지런히 붙어 있다.</p>','돌아간다');
+    sortGame();
+  },
+  nGate(){
+    const left=[];
+    if(!S.solved.QN1)left.push('벽 포스터');
+    if(!S.solved.QN2||!S.solved.QN3)left.push('커튼 친 침대');
+    if(!S.solved.QN4||!S.solved.QN5||!S.taken.key_prep)left.push('약품장');
+    if(!S.solved.QN6||!S.flags.sort)left.push('보건 책상');
+    if(left.length)return story('문이 열리지 않는다',`<p>뒷문 손잡이가 얼음처럼 차갑다. 커튼 쪽에서 누군가 길게 숨을 내쉰다.</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE5',toPrep);
+  },
+  enzyme(){
+    if(S.flags.enzyme)return story('실험 책상','<p>책상 위 카드들이 모두 짝을 찾았다.</p>','돌아간다');
+    matchGame(()=>{S.flags.enzyme=true;SND.unlock();give('heart');
+      story('카드를 모두 이었다',`<div class="scrap">마지막 선을 잇자 책상 서랍이 덜컥 열린다. 안에서 무언가 쿵, 쿵 뛰고 있다.<br>인체 모형의 <b>심장 부품</b>이다. 가방에 넣었다.</div>`,'계속',()=>render())},
+      {map:ENZ,eb:'실험 책상',title:'소화 카드를 이어라',intro:'책상 위에 소화에 관한 카드가 흩어져 있다.',fail:'카드가 다시 흩어진다'});
+  },
+  pLock(){
+    if(S.solved.QP6){SND.creak();return go('pcab_open',scene.querySelector('.spot'))}
+    quiz('QP6',()=>{SND.unlock();toast('자물쇠가 툭 떨어졌다.');setTimeout(()=>{SND.creak();go('pcab_open',scene.querySelector('.spot'))},300)});
+  },
+  organ(held){
+    const Q={heart:'QP4',lung:'QP5',stomach:'QP2',liver:'QP3'};
+    if(!held){const miss=['heart','lung','stomach','liver'].filter(k=>!S.flags['p_'+k]).map(k=>ITEMS[k].n.replace(' 부품',''));
+      return story('텅 빈 인체 모형',`<p>모형의 장기가 모두 빠져 있다. 빈자리에 맞는 부품을 찾아 가방에서 골라 끼우자.</p><div class="scrap">아직 빈자리 — ${miss.join(', ')}</div>`,'돌아간다')}
+    quiz(Q[held],()=>{take(held);S.flags['p_'+held]=1;SND.heart();render();
+      if(['heart','lung','stomach','liver'].every(k=>S.flags['p_'+k]))setTimeout(()=>story('모형이 눈을 떴다',`<div class="scrap">마지막 부품을 끼우자 모형의 가슴이 오르내리고, 배 속에서 꾸르륵 소리가 난다.<br>감겨 있던 모형의 눈이 천천히 떠진다. 그리고 복도 문을 가리킨다.</div>`,'계속',()=>
+        wsShow({who:'journal',text:'모형에 장기를 몇 개 끼웠는지 적어.<br>…이제 이 아이도 숨을 쉬고, 먹고, 피가 돈다.',slot:{n:18,t:'인체 모형에 끼운 장기 수'}})),600)});
+  },
+  pGate(){
+    const left=[];
+    if(!S.solved.QP1||!S.taken.lung)left.push('표본장');
+    if(!S.flags.enzyme)left.push('실험 책상');
+    if(!S.solved.QP6||!S.taken.stomach||!S.taken.liver)left.push('서랍장');
+    if(!['heart','lung','stomach','liver'].every(k=>S.flags['p_'+k]))left.push('인체 모형');
+    if(left.length)return story('문이 열리지 않는다',`<p>문고리를 잡자 등 뒤에서 무언가 바닥을 끄는 소리가 난다. 스윽… 스윽…</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE6',finish);
+  },
+  bcGate(){
+    const left=[];
+    if(!S.solved.QB1)left.push('왼쪽 스피커');
+    if(!S.solved.QB2||!S.flags.simon||!S.solved.QW2)left.push('믹서');
+    if(!S.solved.QB3)left.push('스탠드 마이크');
+    if(!S.solved.QB4||!S.taken.key_green||!S.solved.QW3)left.push('책상 서랍');
+    if(!S.solved.QW4)left.push('책상 위 마이크');
+    if(!S.flags.tapePlayed||!S.solved.QB5)left.push('카세트 플레이어');
+    if(!S.solved.QB6||!S.solved.QW1)left.push('창문');
+    if(left.length)return story('문이 열리지 않는다',`<p>문 손잡이가 꿈쩍도 하지 않는다. 스피커에서 "아직이야" 하는 속삭임.</p><div class="scrap">남은 곳 — ${left.join(', ')}</div>`,'돌아간다');
+    quiz('GATE3',toGreen);
+  },
+});
+function toBroadcast(){
+  fillSlot(1,'6');SND.unlock();
+  story('철문이 열린다',`<div class="scrap">무거운 철문이 끼이익 열린다. 복도 저편 방송실에서 지직거리는 소리가 새어 나온다.<br>방송실 문에는 카드 인식기가 달려 있다. 검은 상자에서 나온 출입증을 대 본다.<br><b>삐빅.</b> 문이 열린다. …누군가 방송을 켜 두었다.</div>`,'방송실로',()=>{S.flags.passUsed=true;take('pass');go('bc')});
+}
+
+function toGreen(){
+  fillSlot(2,'7');SND.unlock();
+  story('복도로 나가는 문이 열린다',`<div class="scrap">다이얼이 맞물리자 문이 열린다. 등 뒤에서 방송이 저절로 켜진다.<br>"…다음은 옥상 온실입니다." 내 목소리였다.<br>계단 끝, 옥상 온실 문에 초록 끈이 달린 열쇠를 꽂는다. 철컥. 축축하고 따뜻한 공기가 얼굴에 닿는다.</div>`,'온실로',()=>{take('key_green');go('gh')});
+}
+
+function toNurse(){
+  fillSlot(3,'8');SND.unlock();
+  story('계단 문이 열린다',`<div class="scrap">다이얼이 맞물리자 문을 붙잡던 힘이 스르르 풀린다. 계단 아래에서 소독약 냄새가 올라온다.<br>한 층 내려가자 보건실 문. 흰 끈 열쇠를 꽂는다. 철컥.<br>안쪽 커튼이 바람도 없이 살짝 흔들린다.</div>`,'보건실로',()=>{take('key_nurse');go('nurse')});
+}
+
+/* ═════════ 이름표 분류 (보건 책상) ═════════ */
+function sortGame(){
+  const C=[['코','호흡'],['숨관','호흡'],['숨관가지','호흡'],['허파','호흡'],['콩팥','배설'],['오줌관','배설'],['방광','배설'],['요도','배설']];
+  const T=45;let deck=shuffle(C),left=T,ok=0,tm,busyS=false;
+  open(`<div class="eyebrow">보건 책상</div><h2>이름표를 나눠 붙여라</h2>
+    <p style="font-size:15.5px">기록지에 붙어 있던 기관 이름표가 뒤섞였다. 나오는 이름표가 <b>호흡계</b>인지 <b>배설계</b>인지 골라 붙이자. ${T}초 안에 8장 모두! 틀리면 3초가 줄어든다.</p>
+    <div class="mg-top"><span id="mgc">0 / 8</span><div class="tbar"><i id="tb" style="width:100%"></i></div></div>
+    <div class="sortcard" id="sc"></div>
+    <div class="sortbtns"><button data-k="호흡">호흡계<small>공기가 드나드는 길</small></button><button data-k="배설">배설계<small>노폐물을 내보내는 길</small></button></div>
+    <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  const show=()=>$('#sc').textContent=deck[0][0];
+  const stop=()=>clearInterval(tm);
+  tm=setInterval(()=>{left--;$('#tb').style.width=(left/T*100)+'%';if(left<=0){stop();SND.buzz();say('시간이 다 됐다. 이름표가 다시 흩어진다…',false);setTimeout(sortGame,1400)}},1000);
+  $('#x').onclick=()=>{stop();close()};
+  card.querySelectorAll('.sortbtns button').forEach(b=>b.onclick=()=>{if(busyS||!deck.length)return;
+    if(b.dataset.k===deck[0][1]){ok++;deck.shift();SND.tone(480+ok*60,.08);$('#mgc').textContent=ok+' / 8';say('');
+      if(!deck.length){stop();busyS=true;S.flags.sort=true;SND.unlock();$('#sc').textContent='완료!';
+        setTimeout(()=>story('이름표를 모두 붙였다',`<div class="scrap">마지막 이름표를 붙이자 기록지 맨 아래에 연필 글씨가 떠오른다.<br>「숨은 들어오고, 찌꺼기는 나간다. 너는?」</div>`,'계속',()=>{
+          wsShow({who:'bone',text:'분류 끝~ 배설계 이름표가 몇 장이었는지 적어 둬.<br>나는 배설할 게 없어. 뼈만 있거든.',slot:{n:15,t:'배설계 이름표의 수'}})}),700);return}
+      show()}
+    else{SND.bad();left=Math.max(1,left-3);say('지지직! 3초가 줄었다.',false);$('#sc').classList.add('bad');setTimeout(()=>$('#sc').classList.remove('bad'),400);deck.push(deck.shift());show()}});
+  show();
+}
+
+function toPrep(){
+  fillSlot(4,'6');SND.unlock();
+  story('뒷문이 열린다',`<div class="scrap">다이얼이 맞물리자 뒷문이 스르르 열린다. 복도 끝에 「과학준비실」 명패가 희미하게 보인다.<br>검은 끈 열쇠를 꽂는다. 철컥. 포르말린 냄새가 훅 끼친다.<br>방 한가운데 인체 모형이 나를 향해 서 있다.</div>`,'준비실로',()=>{take('key_prep');go('prep')});
+}
+
+/* ═════════ 카드 짝 맞추기 (도구함) ═════════ */
+function memoryGame(){
+  const P=[['🌱','새싹'],['🍃','잎'],['☀️','햇빛'],['💧','물'],['🌸','꽃'],['🌰','씨앗']];
+  const cards=shuffle([...P,...P].map(([e,n],i)=>({e,n,k:n})));
+  open(`<div class="eyebrow">원예 도구함</div><h2>같은 카드 짝 찾기</h2>
+    <p style="font-size:15.5px">칸마다 카드가 뒤집혀 꽂혀 있다. 두 장씩 뒤집어 <b>같은 카드</b>끼리 짝을 맞추자. 처음 3초 동안 모든 카드를 보여 준다. 잘 외워 두자!</p>
+    <div class="mg-top"><span id="mgc">0 / 6 쌍</span><span id="mgt">뒤집은 횟수 0</span></div>
+    <div class="mem">${cards.map((c,i)=>`<button class="mc up" data-i="${i}"><span class="e">${c.e}</span>${c.n}</button>`).join('')}</div>
+    <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  $('#x').onclick=close;
+  const els=[...card.querySelectorAll('.mc')];let open1=null,busyM=true,ok=0,tries=0;
+  setTimeout(()=>{els.forEach(e=>e.classList.remove('up'));busyM=false},3000);
+  els.forEach(el=>el.onclick=()=>{if(busyM||el.classList.contains('up')||el.classList.contains('ok'))return;
+    SND.tap();el.classList.add('up');
+    if(!open1){open1=el;return}
+    tries++;$('#mgt').textContent='뒤집은 횟수 '+tries;
+    const a=open1,b=el;open1=null;
+    if(cards[a.dataset.i].k===cards[b.dataset.i].k){a.classList.add('ok');b.classList.add('ok');ok++;SND.tone(500+ok*80,.1);$('#mgc').textContent=ok+' / 6 쌍';
+      if(ok===6){S.flags.memory=true;SND.unlock();say('모든 짝을 찾았다!',true);
+        setTimeout(()=>story('6쌍 모두 찾았다',`<div class="scrap">마지막 짝을 맞추자 카드들이 한꺼번에 툭 떨어진다.<br>카드 뒷면마다 같은 글씨가 적혀 있다. 「여기서 나가게 해 줘.」</div>`,'계속',()=>{
+          wsShow({who:'bone',text:'짝 맞추기 끝~ 몇 쌍이었는지 적어 둬.<br>나는 짝이 없어. 뼈만 있거든. …농담이야.',slot:{n:12,t:'도구함 카드 짝의 수'}})}),900)}}
+    else{busyM=true;b.classList.add('bad');a.classList.add('bad');SND.bad();setTimeout(()=>{a.classList.remove('up','bad');b.classList.remove('up','bad');busyM=false},800)}});
+}
+
+/* ═════════ 소리 따라 하기 (믹서) ═════════ */
+function simonGame(){
+  const P=[{k:'hi',n:'높은 소리',s:'진동수가 크다',f:880,v:.12},{k:'lo',n:'낮은 소리',s:'진동수가 작다',f:196,v:.14},{k:'loud',n:'큰 소리',s:'진폭이 크다',f:440,v:.3},{k:'soft',n:'작은 소리',s:'진폭이 작다',f:440,v:.025}];
+  const LENS=[3,4,5,6];let round=0,seq=[],got=0,busyS=true;
+  open(`<div class="eyebrow">믹서</div><h2>소리를 따라 하라</h2>
+    <p style="font-size:15.5px">믹서가 소리를 차례로 들려준다. 불이 켜진 버튼과 소리를 잘 기억했다가 <b>같은 순서로</b> 눌러 보자. 모두 4판이다.<br><span style="color:var(--mute)">소리가 꺼져 있어도 불빛만 보고 할 수 있다.</span></p>
+    <div class="mg-top"><span id="sr">1 / 4 판</span><span id="sm">잘 들어 봐…</span></div>
+    <div class="simon">${P.map((p,i)=>`<button class="pad ${p.k}" data-i="${i}">${p.n}<small>${p.s}</small></button>`).join('')}</div>
+    <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  $('#x').onclick=close;
+  const pads=[...card.querySelectorAll('.pad')];
+  const flash=(i,ms=450)=>{pads[i].classList.add('on');SND.tone(P[i].f,ms/1000,{vol:P[i].v,type:'triangle'});setTimeout(()=>pads[i].classList.remove('on'),ms)};
+  function play(){busyS=true;got=0;$('#sm').textContent='잘 들어 봐…';$('#sr').textContent=`${round+1} / 4 판`;
+    seq.forEach((v,j)=>setTimeout(()=>flash(v),700+j*750));
+    setTimeout(()=>{busyS=false;$('#sm').textContent='이제 따라 눌러!'},700+seq.length*750)}
+  function next(){seq=Array.from({length:LENS[round]},()=>Math.floor(Math.random()*4));play()}
+  pads.forEach((b,i)=>b.onclick=()=>{if(busyS)return;flash(i,250);
+    if(i!==seq[got]){busyS=true;SND.buzz();say('틀렸다! 이번 판을 다시 들려준다.',false);setTimeout(()=>{say('');play()},1300);return}
+    got++;if(got===seq.length){busyS=true;round++;
+      if(round===LENS.length){S.flags.simon=true;SND.unlock();$('#sm').textContent='4판 통과!';say('믹서 화면에 「4판 통과」가 뜬다.',true);
+        setTimeout(()=>story('4판 통과',`<div class="scrap">마지막 소리가 끝나자 믹서의 모든 불이 한꺼번에 꺼진다.<br>그리고 스피커에서… 박수 소리. 이 방에는 나밖에 없는데.</div>`,'계속',()=>{
+          wsShow({who:'bone',text:'오~ 귀 좋은데? 몇 판 넘겼는지 적어 둬~<br>나는 귀가 없어서 이런 거 못 해. 뼈만 있거든.',slot:{n:9,t:'믹서에서 넘긴 판 수'}})}),900)}
+      else{say('통과! 다음 판.',true);setTimeout(()=>{say('');next()},1100)}}});
+  next();
+}
+function fillSlot(i,v){const e=$('#slots').children[i];e.textContent=v;e.style.color='var(--gold)';e.style.borderColor='#6b5a2a'}
+function toDark(){
+  fillSlot(0,'5');SND.unlock();
+  story('암실 문이 열린다',`<div class="scrap">다이얼이 맞물리는 소리. 문틈으로 더 짙은 어둠이 새어 나온다.<br>약품 냄새. 손전등을 켜고 한 걸음 들어선다.<br>등 뒤에서 문이 스르르 닫힌다. 이번에도.</div>`,'암실로',()=>go('dark'));
+}
+
+/* ═════════ 숨은그림 찾기 (손전등) ═════════ */
+function hiddenGame(){
+  const T=[{n:'깨진 거울 조각',x:31,y:86,w:6.5,h:12},{n:'돋보기',x:71,y:57,w:10,h:12},{n:'시험관 꽂이',x:63,y:31,w:15,h:18},{n:'프리즘',x:38,y:82,w:9,h:14},{n:'볼록 렌즈',x:24,y:29,w:12,h:12}];
+  const got=new Set();
+  open(`<div class="eyebrow">어수선한 구석</div><h2>손전등으로 비춰 찾아라</h2>
+    <p style="font-size:15.5px">깜깜한 구석에 실험 도구가 잔뜩 쌓여 있다. 손가락을 움직여 손전등을 비추고, 아래 물건 5개를 찾아 눌러 보자.</p>
+    <div class="hg" id="hg"><img src="dark_hidden.jpg" alt=""><div class="torch"></div>
+      ${T.map((t,i)=>`<button class="hgt" data-i="${i}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%" aria-label="${t.n}"></button>`).join('')}</div>
+    <div class="hglist">${T.map((t,i)=>`<span id="hl${i}">${t.n}</span>`).join('')}</div>
+    <div class="row"><button class="go ghost" id="x">그만둔다</button></div>`,true);
+  $('#x').onclick=close;
+  const hg=$('#hg');
+  const mv=e=>{const r=hg.getBoundingClientRect();hg.style.setProperty('--tx',((e.clientX-r.left)/r.width*100)+'%');hg.style.setProperty('--ty',((e.clientY-r.top)/r.height*100)+'%')};
+  hg.addEventListener('pointermove',mv);hg.addEventListener('pointerdown',mv);
+  hg.querySelectorAll('.hgt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(got.has(i))return;
+    got.add(i);b.classList.add('found');$('#hl'+i).classList.add('ok');SND.item();
+    if(got.size===T.length){S.flags.hidden=true;setTimeout(()=>{give('mirror');
+      story('다 찾았다',`<div class="scrap">마지막으로 깨진 거울 조각을 집어 든다.<br>조각에 비친 내 눈이… 한 박자 늦게 깜빡였다.</div><p class="say ok">거울 조각을 얻었다.</p>`,'계속')},500)}});
+}
+
+/* ═════════ 거울 반사 퍼즐 (빛 감지기) ═════════ */
+function reflectGame(){
+  const C=7,Rw=5,cs=58,ox=40,oy=46,W=ox+C*cs+20,H=oy+Rw*cs+20;
+  const M={'2,1':'/','2,4':'/','5,4':'\\','4,2':'\\','1,3':'/'};
+  const TURN={'\\':{E:'S',S:'E',W:'N',N:'W'},'/':{E:'N',N:'E',W:'S',S:'W'}};
+  const D={E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]};
+  open(`<div class="eyebrow">철문</div><h2>빛을 감지기까지 보내라</h2>
+    <p style="font-size:15.5px">왼쪽 손전등의 빛이 거울에 부딪혀 꺾인다. <b>거울을 눌러 방향을 바꿔</b> 빛이 위쪽의 <b>빛 감지기</b>에 닿게 하자.<br>빛이 거울에 부딪힐 때 들어오는 각과 나가는 각은 같다.</p>
+    <svg class="rf" id="rf" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"></svg>
+    <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  $('#x').onclick=close;
+  const svg=$('#rf');let done=false;
+  const cx=x=>ox+x*cs+cs/2, cy=y=>oy+y*cs+cs/2;
+  function trace(){let x=0,y=1,d='E',hits=0,k=0;const pts=[[ox,cy(1)]];
+    while(x>=0&&x<C&&y>=0&&y<Rw&&k++<80){const m=M[x+','+y];if(m){pts.push([cx(x),cy(y)]);d=TURN[m][d];hits++}x+=D[d][0];y+=D[d][1]}
+    const px=x-D[d][0],py=y-D[d][1];
+    pts.push(d==='E'?[ox+C*cs,cy(py)]:d==='W'?[ox,cy(py)]:d==='N'?[cx(px),oy]:[cx(px),oy+Rw*cs]);
+    return {pts,hits,win:d==='N'&&y<0&&x===5};
+  }
+  function draw(){
+    const t=trace();let g='';
+    for(let i=0;i<=C;i++)g+=`<line x1="${ox+i*cs}" y1="${oy}" x2="${ox+i*cs}" y2="${oy+Rw*cs}" stroke="#1c2738"/>`;
+    for(let j=0;j<=Rw;j++)g+=`<line x1="${ox}" y1="${oy+j*cs}" x2="${ox+C*cs}" y2="${oy+j*cs}" stroke="#1c2738"/>`;
+    g+=`<rect x="${ox}" y="${oy}" width="${C*cs}" height="${Rw*cs}" fill="none" stroke="#3a4c69" stroke-width="2"/>`;
+    g+=`<circle cx="${ox-14}" cy="${cy(1)}" r="12" fill="#ffe9a8" stroke="#fff3c9" stroke-width="2"/><text x="${ox-14}" y="${cy(1)+30}" text-anchor="middle" font-size="11" fill="#9fb0c8">손전등</text>`;
+    const sc=t.win?'#7dffb0':'#ff5a5a';
+    g+=`<circle cx="${cx(5)}" cy="${oy-18}" r="13" fill="${sc}" stroke="#ddd" stroke-width="2"${t.win?' style="filter:drop-shadow(0 0 8px #7dffb0)"':''}/><text x="${cx(5)}" y="${oy-36}" text-anchor="middle" font-size="11" fill="#9fb0c8">빛 감지기</text>`;
+    g+=`<polyline points="${t.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe17a" stroke-width="5" stroke-linejoin="round" opacity=".9" style="filter:drop-shadow(0 0 6px #ffd21f)"/>`;
+    for(const k in M){const [x,y]=k.split(',').map(Number),a=cs*.36,m=M[k];
+      const [x1,y1,x2,y2]=m==='/'?[cx(x)-a,cy(y)+a,cx(x)+a,cy(y)-a]:[cx(x)-a,cy(y)-a,cx(x)+a,cy(y)+a];
+      g+=`<g class="mir" data-k="${k}"><rect x="${ox+x*cs+2}" y="${oy+y*cs+2}" width="${cs-4}" height="${cs-4}" rx="8" fill="#14203a" stroke="#4a6a9a"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfe3ff" stroke-width="6" stroke-linecap="round"/></g>`}
+    svg.innerHTML=g;
+    svg.querySelectorAll('.mir').forEach(el=>el.onclick=()=>{if(done)return;const k=el.dataset.k;M[k]=M[k]==='/'?'\\':'/';SND.tone(700,.05,{vol:.03});draw()});
+    if(t.win&&!done){done=true;S.flags.reflect=true;SND.unlock();say('빛이 감지기에 닿았다!',true);
+      setTimeout(()=>story('감지기가 초록빛으로 바뀐다',`<div class="scrap">빛이 감지기에 닿자 붉던 불이 초록빛으로 바뀐다. 문 안쪽에서 딸깍, 걸쇠가 풀리는 소리.<br>…그리고 거울 쪽에서 누가 박수를 친다. 한 번, 두 번.</div>`,'계속',()=>{
+        wsShow({who:'bone',text:'오~ 빛 길 만들었네? 빛이 거울에 몇 번 부딪혔는지 셌어?<br>세어서 적어 둬~ 나중에 문 열 때 필요하거든.',slot:{n:6,t:'빛이 부딪힌 거울의 수'}})}),900)}
+  }
+  draw();
+}
+
+function wireMaze(){
+  open(`<div class="eyebrow">실험대</div><h2>끊어진 회로를 이어라</h2>
+    <p style="font-size:15.5px">전지(왼쪽 빛나는 칸)에서 출발해 손가락을 떼지 말고 <b>오른쪽 끝 스위치</b>까지 전선을 이어 보자. 벽에 닿으면 지지직, 처음부터.<br>회로가 이어지면 지나온 길의 전구가 켜진다. <b>몇 개가 켜졌는지 꼭 세어 두자.</b></p>
+    <div id="mz"></div><div class="mzmsg" id="mzmsg"></div>
+    <div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
+  $('#x').onclick=close;
+  mazeGame($('#mz'),{cols:8,rows:5,seed:20261013,bulbs:3,decoys:3,goalTag:'⏻',startTag:'🔋',onWin:lit=>{
+    S.flags.maze=true;SND.unlock();
+    story('전구가 켜졌다',`<div class="scrap">회로가 이어지자 지나온 길의 전구들이 하나씩 켜진다.<br>…그리고 꺼진 전구들 쪽에서 누가 숨을 내쉬는 소리.</div>`,'계속',()=>{
+      wsShow({who:'bone',text:`어이 거기~ 방금 불 켜진 전구 몇 개였는지 셌지?<br>안 적으면 까먹는다~ 나도 그래서 뼈만 남았잖아.`,slot:{n:3,t:'회로 미로에서 불이 켜진 전구 수'}})});
+  }});
+}
+const AFTER={
+  QN3:()=>{if(!JUMPSCARE||S.seen.scare2)return;S.seen.scare2=1;SND.heart();toast('숨소리가… 멈췄다.');
+    setTimeout(()=>jumpScare({img:'nurse_bed_shadow.jpg',size:'250% auto',pos:'45.8% 21.7%',
+      t:'커튼이 확 젖혀졌다',s:'그림자가 커튼을 뚫고 나를 덮쳤다… 고 생각했다.<br>다시 보니 커튼은 그대로 닫혀 있다. 그런데 그 뒤의 그림자가 <b>이쪽으로 고개를 돌리고</b> 있다.'}),1800)},
+  QP1:()=>{SND.creak();toast('뒤에서 무언가 바닥을 끄는 소리… 스윽.')},
+  QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>로 이루어져 있어.<br>좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:17,t:'심장의 방 수 (심방 + 심실)'}}),
+  QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파를 세어 봐.<br>왼쪽, 오른쪽… 그리고 커튼 쪽을 봐.',slot:{n:14,t:'포스터 속 허파의 개수'}})},
+  QN2:()=>{SND.heart();toast('그림자가 숨을 멈췄다. 이쪽을 보는 것 같다.')},
+  QG1:()=>{SND.whisper();toast('화분 쪽에서 바스락… 무언가 움직였다.')},
+  QG3:()=>wsShow({who:'teacher',text:`치익… 잘 찾았어. 초록색 알갱이가 <b>엽록체</b>야. 엽록체 속 엽록소가 빛에너지를 흡수해.<br>엽록체에서 이산화 탄소와 물로 <b>포도당과 산소</b>, 두 가지 물질이 만들어져.`,slot:{n:11,t:'광합성으로 만들어지는 물질의 수 (포도당, 산소)'}}),
+  QG5:()=>{SND.heart();toast('화분들이 동시에 고개를 숙였다…')},
+  QD1:()=>wsShow({who:'journal',text:'빛 세 가지를 모으면 흰빛.<br>이 세 빛을 잊지 마.',slot:{n:5,t:'빛의 삼원색 세 가지'}}),
+  QD3:()=>{SND.whisper();toast('거울 속에 무언가 달라졌다…')},
+  QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.`,slot:{n:8,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
+  QB5:()=>{SND.heart();toast('창밖에서 무언가 움직였다…')},
+  QW1:()=>{SND.whisper();toast('나뭇잎이 멈췄다. 물결은 아직 퍼지고 있는데.')},
+  QW2:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동에서 가장 높은 곳은 <b>마루</b>, 가장 낮은 곳은 <b>골</b>이야.<br>마루에서 이웃한 마루까지의 거리가 <b>파장</b>, 진동 중심에서 마루까지의 높이가 <b>진폭</b>이야.`,slot:null}),
+  QW3:()=>wsShow({who:'teacher',text:`치익… 맞아, <b>파동</b>이야. 어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 거지.<br>파동에는 물결파, 음파(소리), 전파, 지진파, 빛 등이 있어.`,slot:null}),
+  QW4:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동이 진행할 때 매질이 진동하면서 <b>에너지</b>를 주변으로 전달해.<br>그래서 파도는 바위를 깎고, 지진파는 건물을 무너뜨리기도 해.`,slot:null}),
+  Q1:()=>ACT.circuit(),
+  Q4:()=>ACT.circuit(),
+  Q3:()=>wsShow({who:'journal',text:'적어 두지 않으면 잊어버린다.<br>나처럼.',slot:{n:2,t:'전류가 흐르는 코일 주위에 생기는 것'}}),
+  Q5:()=>toast('주머니 속에 손전등이 있었다. 가방을 눌러 손에 들 수 있다.'),
+};
+function onEnter(id){
+  if(JUMPSCARE&&id==='prep'&&S.solved.QP1&&!S.seen.scare){S.seen.scare=1;setTimeout(()=>jumpScare({img:'scare_model.jpg',
+    t:'…방금 뭐였지?',s:'눈앞에 인체 모형의 얼굴이 있었다. 눈을 번쩍 뜨고.<br>정신을 차리고 보니 인체 모형은 <b>서랍장 옆</b>에 서 있다. 아까는 방 한가운데 있었는데.<br>모형의 눈이 이쪽을 보고 있다.'}),1600)}
+  if(id==='prep'&&!S.seen.prepIntro){S.seen.prepIntro=1;SND.whisper();
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어. 방 이름이랑 목표부터 적자.`,
+      slot:{n:16,t:'방 이름: 과학준비실 / 목표: 인체 모형을 되살리고 마지막 문 열기'}}),700)}
+  if(id==='nurse'&&!S.seen.nurseIntro){S.seen.nurseIntro=1;SND.whisper();
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 보건실이구나. ${TEACHER_CALL}야.<br>여긴 숨과 몸의 방이야. 뒷문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
+      slot:{n:13,t:'방 이름: 보건실 / 목표: 호흡과 배설의 비밀을 풀고 뒷문 열기'}}),700)}
+  if(id==='gh'&&!S.seen.ghIntro){S.seen.ghIntro=1;SND.whisper();
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 옥상 온실이구나. ${TEACHER_CALL}야.<br>여긴 식물의 방이야. 계단 문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
+      slot:{n:10,t:'방 이름: 옥상 온실 / 목표: 식물의 비밀을 풀고 계단 문 열기'}}),700)}
+  if(id==='lab'&&!S.seen.labIntro){S.seen.labIntro=1;
+    setTimeout(()=>{SND.chalk();wsShow({who:'teacher',text:`치익… 치지직… 들리니? ${TEACHER_CALL}야.<br>과학실에 갇혔다고? 침착해. 이 무전기로 도와줄게.<br>지금 있는 방 이름이랑, 해야 할 일부터 학습지에 적자.`,
+      slot:{n:1,t:'방 이름: 과학실 / 목표: 배전반을 고쳐 비상등 켜기, 암실 문 열기'}})},500)}
+  if(id==='board'&&S.flags.power&&!S.seen.boardRed){S.seen.boardRed=1;SND.whisper()}
+  if(id==='dark'&&!S.seen.darkIntro){S.seen.darkIntro=1;toast('손전등을 켰다. 손가락을 움직여 비춰 보자.');
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 암실까지 왔구나. ${TEACHER_CALL}야.<br>여긴 빛의 방이야. 철문은 빛으로만 열린대.<br>방 이름이랑 목표부터 적고 시작하자.`,
+      slot:{n:4,t:'방 이름: 암실 / 목표: 빛 감지기에 빛을 보내 철문 열기'}}),900)}
+  if(id==='dmirror'&&S.solved.QD3&&!S.seen.ghostSeen){S.seen.ghostSeen=1;SND.heart()}
+  if(id==='bc'&&!S.seen.bcIntro){S.seen.bcIntro=1;SND.radio();
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 방송실이구나. ${TEACHER_CALL}야.<br>여긴 소리와 파동의 방이야. 복도로 나가는 문에도 숫자 다이얼이 있대.<br>방 이름이랑 목표부터 적자.`,
+      slot:{n:7,t:'방 이름: 방송실 / 목표: 테이프 녹음을 듣고 복도로 나가는 문 열기'}}),700)}
+  if(id==='bwin'&&S.flags.tapePlayed&&!S.seen.shadow2){S.seen.shadow2=1;SND.heart()}
+}
+
+/* ═════════ 방 끝 ═════════ */
+function finish(){
+  SND.unlock();fillSlot(5,'8');
+  const w=document.createElement('div');w.id='win';
+  const word='탈출 성공!';
+  w.innerHTML=`<div class="light"></div><div class="flash"></div><div class="door"><i></i><i></i></div>
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 20px">
+    <div class="ttl">${[...word].map((c,i)=>`<b style="animation-delay:${1.6+i*.12}s,${2.4+i*.12}s">${c===' '?'&nbsp;':c}</b>`).join('')}</div>
+    <div class="sub">불 꺼진 과학실에서 무사히 빠져나왔다!</div>
+    <div class="who">여섯 개의 방, 여섯 개의 숫자를 모두 찾아냈어요</div>
+    <button class="go" id="winGo">결과 보기</button></div>
+    <img class="gr" src="teacher_full.webp" alt="" onerror="this.remove()"><img class="sk" src="skel_peek.png" alt="" onerror="this.remove()">`;
+  const cols=['#ffd34d','#ff6b6b','#7dffb0','#6bc6ff','#ffffff','#ff9f1c'];
+  for(let i=0;i<70;i++){const c=document.createElement('span');c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${2.6+Math.random()*2.4}s;animation-delay:${1.6+Math.random()*2.2}s;border-radius:${i%3?2:50}%`;w.appendChild(c)}
+  document.body.appendChild(w);
+  SND.creak();setTimeout(()=>SND.fanfare(),1500);
+  $('#winGo').onclick=()=>{SND.tap();w.style.transition='opacity .5s';w.style.opacity=0;setTimeout(()=>w.remove(),500);showResult()};
+}
+function showResult(){
+  const N=MAIN_Q.length,first=MAIN_Q.filter(k=>S.first[k]).length;
+  const stars=first>=N?3:first>=Math.ceil(N*.7)?2:1;
+  const sec=Math.round((Date.now()-S.t0)/1000);
+  open(`<img class="endT" src="teacher_full.webp" alt="" onerror="this.remove()"><div class="eyebrow">탈출 성공</div><h2>불 꺼진 학교를 빠져나왔다</h2>
+    <div class="scrap">여섯 번째 숫자가 맞물리자 모든 문이 한꺼번에 열린다. 복도 불이 하나씩 켜진다.<br>계단 아래에서 손전등 불빛이 올라온다. "${TEACHER_CALL}이야! 괜찮아?"<br>뒤를 돌아보니 준비실 문틈으로 뼈 선배가 손을 흔들고 있다. 다음 실험 때 또 보자고.</div>
+    <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="tally"><div>한 번에 맞힌 문제<b>${first} / ${N}</b></div><div>뼈 선배가 웃은 횟수<b>${S.laugh}번</b></div>
+      <div>받은 힌트<b>${S.hints}개</b></div><div>걸린 시간<b>${Math.floor(sec/60)}분 ${sec%60}초</b></div></div>
+    <p style="font-size:14px;color:var(--mute);text-align:center;margin-top:14px">여섯 개의 방을 모두 탈출했어요. 학습지의 빈칸을 다시 확인해 보세요.</p>
+    <div class="row" style="justify-content:center"><button class="go ghost" id="x">처음부터 다시</button></div>`);
+  if(stars===3)wsShow({who:'bone',text:'…한 번도 안 틀렸다고? 인정. 뼈 빠지게 인정.',slot:null,delay:0,btn:'헤헤'});
+  wsShow({who:'teacher',text:`수고했어. 학습지 맨 아래 칸에 별 개수랑, 뼈 선배가 웃은 횟수 적어 두자.`,slot:{n:'결과',t:`별 ${stars}개 · 뼈 선배 웃음 ${S.laugh}번`}});
+  $('#x').onclick=()=>location.reload();
+}
+
+/* ═════════ 시작 화면 ═════════ */
+function startScreen(){
+  const st=$('#start');st.style.backgroundImage="url('title.jpg')";
+  st.innerHTML=`<div class="sbox"><h1>불 꺼진 과학실의<br>마지막 실험</h1><div class="sub">2학년 과학 방탈출 · 혼자 하는 30분</div>
+    <div><button class="go pri" id="startBtn">시작한다</button></div>
+    <div class="tip2">소리를 켜면 더 무섭습니다 · 학습지와 연필을 옆에 두세요<br>노란 점을 눌러 살펴보세요</div></div>`;
+  $('#startBtn').onclick=()=>{SND.ac();SND.tap();introSlides(st,0)};
+}
+/* 시작 전 이야기 슬라이드 (배경 → 목표 → 도와줄 사람) */
+const SLIDES=[
+  {t:'그날 밤',h:`<p>6교시가 끝나고 집에 가던 길, <b>휴대폰을 과학실에 두고 온 걸</b> 알았다.</p>
+    <p>해가 진 학교에 혼자 들어가 4층으로 올라간 순간, <b>모든 불이 꺼지고</b> 등 뒤에서 철컥, 문이 잠겼다.</p>
+    <p>이 학교에는 오래전 과학실에서 마지막 실험을 하다 사라진 <b>과학반 선배</b> 이야기가 전해진다.</p>`},
+  {t:'탈출 목표',h:`<p>학교 밖으로 나가려면 <b>여섯 개의 방</b>을 차례로 지나야 한다.</p>
+    <div class="route"><span>① 과학실</span><span>② 암실</span><span>③ 방송실</span><span>④ 옥상 온실</span><span>⑤ 보건실</span><span>⑥ 과학준비실</span></div>
+    <p>방마다 <b>과학 문제</b>를 풀고 문을 열면 <b>비밀번호 숫자 하나</b>를 얻는다.</p>
+    <p>숫자 <b>6개</b>를 모두 모으면 탈출 성공!</p>`},
+  {t:'나를 도와줄 것',h:`<div class="who"><img src="teacher_radio.png" alt=""><div><b>가람쌤 (무전)</b><br>학교 밖에서 무전으로 힌트를 보내 준다.</div></div>
+    <div class="who"><img src="skel_peek.png" alt=""><div><b>뼈 선배</b><br>과학실 해골 표본. 문제를 틀리면 놀리러 나타난다.</div></div>
+    <div class="who"><div style="font-size:44px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
+];
+const SLIDE_SEC=(window.__READSEC??5);
+function introSlides(st,i){
+  if(i>=SLIDES.length)return howTo(st);
+  const sl=SLIDES[i];
+  st.innerHTML=`<div class="sbox slide"><h2>${sl.t}</h2><div class="pg">${i+1} / ${SLIDES.length}</div>${sl.h}
+    <button class="go pri" id="nx" disabled>${i<SLIDES.length-1?'다음':'탐험 방법 보기'} ▶ <span id="nxN">(${SLIDE_SEC})</span></button></div>`;
+  const b=$('#nx');let n=SLIDE_SEC;
+  const done=()=>{b.disabled=false;const e=$('#nxN');if(e)e.remove()};
+  if(n<=0)done();else{const t=setInterval(()=>{n--;const e=$('#nxN');if(e)e.textContent=`(${n})`;if(n<=0){clearInterval(t);done()}},1000)}
+  b.onclick=()=>{SND.tap();introSlides(st,i+1)};
+}
+/* 시작 전 '탐험 방법' 한 쪽 */
+function howTo(st){
+  st.innerHTML=`<div class="sbox howto"><h2>탐험 방법</h2>
+    <ol class="steps">
+      <li><span class="dotx"></span><b>노란 점</b>을 누르면 살펴보거나 과제를 풀 수 있어요.</li>
+      <li><span class="dotx off"></span>과제를 해결하면 노란 점이 <b>회색으로 꺼져요</b>. 노란 점을 모두 끄면 문을 열 수 있어요.</li>
+      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
+      <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
+      <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
+      <li>⏳ 글은 <b>5초 동안</b> 천천히 읽어요. 틀리면 <b>5초 → 10초 → 15초</b> 기다려야 해요.</li>
+    </ol>
+    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">20</span>)</button></div></div>`;
+  let n=(window.__READSEC??20);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
+  if(n<=0){b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}
+  else{const t=setInterval(()=>{n--;const e=$('#goN');if(e)e.textContent=n;if(n<=0){clearInterval(t);b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}},1000)}
+  b.onclick=()=>{
+    S.F=shuffle(NAMES);S.t0=Date.now();
+    SND.ac();SND.step();
+    st.style.transition='opacity .8s';st.style.opacity=0;setTimeout(()=>st.remove(),800);
+    setTimeout(()=>story('잊어버린 휴대폰',`<div class="scrap">6교시가 끝나고 다 같이 학교를 나왔다.<br>교문 앞에서야 알았다. <b>휴대폰을 과학실에 두고 왔다.</b><br><br>${josa(F(0),'은는')} 내일 가져가라고 했지만… 혼자 4층으로 다시 올라왔다.<br>복도 불은 꺼져 있고, 비상구 표시등만 초록빛으로 웅웅거린다.</div>`,'복도를 걷는다'),900);
+  };
+}
+
+/* ═════════ 위 막대 버튼 ═════════ */
+$('#slots').innerHTML='<span>?</span>'.repeat(6);
+$('#lookBtn').onclick=()=>{SND.tap();scene.querySelectorAll('.spot').forEach(b=>{b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600)})};
+$('#sndBtn').onclick=e=>{SND.on=!SND.on;e.target.textContent=SND.on?'소리 켬':'소리 끔'};
+$('#logBtn').onclick=()=>{SND.tap();const pages=[['journal','J1'],['journal2','J2']].filter(([k])=>S.bag.includes(k));
+  open(`<div class="eyebrow">지금까지</div><h2>일지</h2>${pages.length?pages.map(([,n])=>NOTE[n]().html).join(''):'<p style="color:var(--mute)">아직 주운 일지가 없다.</p>'}
+    <p style="font-size:14px;color:var(--mute)">비밀번호 숫자는 다시 보여 주지 않는다. 학습지에 적어 둔 것을 믿자.</p>
+    <div class="row"><button class="go ghost" id="x">덮는다</button></div>`);$('#x').onclick=close};
+/* 가끔 깜빡이는 형광등 (비상등 켜기 전) */
+setInterval(()=>{if(S.scene==='lab'&&!S.flags.power&&!veil.classList.contains('on')&&Math.random()<.5){scene.classList.add('flick');setTimeout(()=>scene.classList.remove('flick'),1700)}},14000);
+
+frame.addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect();frame.style.setProperty('--tx',((e.clientX-r.left)/r.width*100)+'%');frame.style.setProperty('--ty',((e.clientY-r.top)/r.height*100)+'%')});
+frame.addEventListener('pointerdown',e=>{const r=frame.getBoundingClientRect();frame.style.setProperty('--tx',((e.clientX-r.left)/r.width*100)+'%');frame.style.setProperty('--ty',((e.clientY-r.top)/r.height*100)+'%')});
+fit();render();bag();startScreen();
+</script>
+</body>
+</html>
