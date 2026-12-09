@@ -20,10 +20,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 
 /* 위 막대 */
 #top{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #121a27;background:#080b11;flex:none}
-#where{font-family:var(--f-title);font-size:20px;letter-spacing:1px;color:#e9dfc8;min-width:120px}
+#where{font-family:var(--f-title);font-size:22px;letter-spacing:1px;color:#e9dfc8;min-width:120px}
 #slots{display:flex;gap:5px;margin-left:auto}
-#slots span{width:26px;height:32px;border:1px solid #2a3850;border-radius:5px;display:grid;place-items:center;font-family:var(--f-bone);color:#4b5a73;font-size:17px;background:#0b111b}
-.tbtn{background:#0e1520;border:1px solid #24324a;border-radius:8px;padding:6px 10px;font-size:14px;color:#b9c4d6}
+#slots span{width:26px;height:32px;border:1px solid #2a3850;border-radius:5px;display:grid;place-items:center;font-family:var(--f-bone);color:#4b5a73;font-size:18.5px;background:#0b111b}
+.tbtn{background:#0e1520;border:1px solid #24324a;border-radius:8px;padding:6px 10px;font-size:15.5px;color:#b9c4d6}
 .tbtn:active{transform:scale(.96)}
 
 /* 무대 */
@@ -50,8 +50,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .pick img{width:100%;display:block}
 #card .endT{float:right;width:34%;max-width:220px;margin:-6px -6px 6px 12px;filter:drop-shadow(0 0 18px rgba(255,236,170,.25));animation:endRise 1.4s cubic-bezier(.2,1.2,.4,1) both,talk 2.4s ease-in-out 1.4s infinite;transform-origin:50% 100%}
 @keyframes endRise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
-.readbar{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,102,.08);border:1px dashed rgba(255,214,102,.45);color:#ffe7a3;font-size:15px;text-align:center}
-.readbar b{font-size:18px;margin:0 2px}
+.readbar{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,102,.08);border:1px dashed rgba(255,214,102,.45);color:#ffe7a3;font-size:16.5px;text-align:center}
+.readbar b{font-size:20px;margin:0 2px}
 #card.reading .opt,#card.reading .chip,#card.reading .go,#card.reading input{opacity:.55}
 #win{position:fixed;inset:0;z-index:320;background:#000;display:grid;place-items:center;overflow:hidden;text-align:center;cursor:default}
 #win .door{position:absolute;inset:0;display:flex}
@@ -69,7 +69,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 @keyframes wBounce{50%{transform:translateY(-10px)}}
 #win .sub{position:relative;margin-top:18px;font-family:var(--f-title);font-size:clamp(20px,3vw,30px);color:#2a1a00;background:rgba(255,248,220,.92);padding:8px 22px;border-radius:40px;opacity:0;animation:wFadeUp .6s ease-out 2.9s forwards}
 #win .who{position:relative;margin-top:10px;font-family:var(--f-note);font-size:clamp(18px,2.4vw,24px);color:#3b2600;opacity:0;animation:wFadeUp .6s ease-out 3.4s forwards}
-#win .go{position:relative;margin-top:26px;font-size:20px;padding:14px 34px;opacity:0;animation:wFadeUp .5s ease-out 4.2s forwards;background:#2a1a00;color:#ffe9a8;border:2px solid #ffd34d;border-radius:14px}
+#win .go{position:relative;margin-top:26px;font-size:22px;padding:14px 34px;opacity:0;animation:wFadeUp .5s ease-out 4.2s forwards;background:#2a1a00;color:#ffe9a8;border:2px solid #ffd34d;border-radius:14px}
 @keyframes wFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #win .cf{position:absolute;top:-20px;width:10px;height:16px;opacity:0;animation:wFall linear forwards}
 @keyframes wFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(720deg)}}
@@ -86,10 +86,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 @keyframes shk{0%{transform:translate(0,0)}25%{transform:translate(-9px,5px)}50%{transform:translate(8px,-6px)}75%{transform:translate(-6px,-4px)}100%{transform:translate(0,0)}}
 #start .sbox.slide{max-width:660px;text-align:left;background:rgba(8,12,20,.86);padding:24px 30px;border-radius:16px;border:1px solid #2d3d57}
-.slide h2{text-align:center;margin:0 0 4px}.slide .pg{text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
-#start .slide p{font-size:17px;line-height:1.8;margin:8px 0;text-align:left}
+.slide h2{text-align:center;margin:0 0 4px}.slide .pg{text-align:center;color:var(--mute);font-size:14.5px;margin-bottom:12px}
+#start .slide p{font-size:18.5px;line-height:1.8;margin:8px 0;text-align:left}
 .slide .route{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
-.slide .route span{padding:4px 10px;border-radius:999px;background:#13203a;border:1px solid #2d3d57;font-size:14px}
+.slide .route span{padding:4px 10px;border-radius:999px;background:#13203a;border:1px solid #2d3d57;font-size:15.5px}
 .slide .who{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin:10px 0}
 .slide .who img{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#0b1220}
 .slide .go{display:block;margin:16px auto 0}
@@ -110,7 +110,7 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 .hgt{position:absolute;background:transparent;border:0;z-index:3;padding:0}
 .hgt.found{border:3px solid #ffd21f;border-radius:50%;box-shadow:0 0 14px rgba(255,210,31,.8);z-index:2}
 .hglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.hglist span{background:#101827;border:1px solid #273650;border-radius:20px;padding:6px 12px;font-size:15px}
+.hglist span{background:#101827;border:1px solid #273650;border-radius:20px;padding:6px 12px;font-size:16.5px}
 .hglist span.ok{border-color:#57c08e;color:#9fe0bd}
 .hglist span.ok::before{content:"✓ "}
 .rf{display:block;margin:6px auto;max-width:100%;touch-action:manipulation}
@@ -118,19 +118,19 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 
 /* 소리 따라 하기 */
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
-.mc{aspect-ratio:1/1;border-radius:12px;border:2px solid #2d3d57;background:#0f1726 repeating-linear-gradient(45deg,#13203a 0 8px,#0f1726 8px 16px);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:transparent;transition:transform .15s}
-.mc .e{font-size:30px;line-height:1}
+.mc{aspect-ratio:1/1;border-radius:12px;border:2px solid #2d3d57;background:#0f1726 repeating-linear-gradient(45deg,#13203a 0 8px,#0f1726 8px 16px);font-size:16.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:transparent;transition:transform .15s}
+.mc .e{font-size:33px;line-height:1}
 .mc.up{background:#16251a;border-color:#4f8a62;color:#e7efe7}
 .mc.ok{background:#0f2219;border-color:#57c08e;color:#cfe9d8;opacity:.7}
 .mc.bad{animation:shake .4s;border-color:var(--red)}
 .mc:not(.up) .e{visibility:hidden}
-.sortcard{margin:14px auto;width:60%;padding:26px 10px;text-align:center;font-size:30px;border-radius:16px;border:2px solid #4b5f80;background:#111a2b;font-family:var(--f-title)}
+.sortcard{margin:14px auto;width:60%;padding:26px 10px;text-align:center;font-size:33px;border-radius:16px;border:2px solid #4b5f80;background:#111a2b;font-family:var(--f-title)}
 .sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sortbtns button{padding:20px 6px;font-size:19px;border-radius:14px;border:2px solid #2d3d57;background:#0f1726}
-.sortbtns button small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.sortbtns button{padding:20px 6px;font-size:21px;border-radius:14px;border:2px solid #2d3d57;background:#0f1726}
+.sortbtns button small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
 .simon{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
-.pad{border-radius:14px;padding:18px 10px;border:2px solid #2d3d57;background:#0f1726;text-align:center;font-size:18px;transition:transform .1s,box-shadow .15s,background .15s}
-.pad small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.pad{border-radius:14px;padding:18px 10px;border:2px solid #2d3d57;background:#0f1726;text-align:center;font-size:20px;transition:transform .1s,box-shadow .15s,background .15s}
+.pad small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
 .pad.on{background:#3b3412;border-color:#ffd21f;box-shadow:0 0 24px rgba(255,210,31,.55);transform:scale(1.03)}
 .pad.hi.on{background:#1f2f4a;border-color:#7fb2ff;box-shadow:0 0 24px rgba(127,178,255,.6)}
 .pad.lo.on{background:#3a1f2f;border-color:#ff8ab0;box-shadow:0 0 24px rgba(255,138,176,.5)}
@@ -139,13 +139,13 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 
 /* 가방 */
 #bagbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid #121a27;background:#080b11;min-height:74px}
-#bagbar .lbl{font-size:13px;color:var(--mute);writing-mode:horizontal-tb;min-width:34px}
+#bagbar .lbl{font-size:14.5px;color:var(--mute);writing-mode:horizontal-tb;min-width:34px}
 #items{display:flex;gap:8px;overflow-x:auto;flex:1}
 .it{width:58px;height:58px;flex:none;border-radius:10px;background:#0d1420;border:1px solid #24324a;display:grid;place-items:center;padding:5px;position:relative}
 .it img{max-width:100%;max-height:100%}
 .it.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,194,122,.35),0 0 18px rgba(227,194,122,.25)}
-.empty{color:#4f5d73;font-size:14px}
-#holding{font-size:13px;color:var(--gold);min-width:0}
+.empty{color:#4f5d73;font-size:15.5px}
+#holding{font-size:14.5px;color:var(--gold);min-width:0}
 
 /* 카드(대화 상자) */
 .veil{position:fixed;inset:0;background:rgba(2,4,8,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:14px}
@@ -153,45 +153,45 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 #card.wide{width:min(980px,100%)}
 #card{width:min(620px,100%);max-height:92dvh;overflow:auto;background:#0b1019;border:1px solid #26354d;border-radius:14px;padding:22px 22px 18px;position:relative;box-shadow:0 20px 60px #000;animation:pop .25s ease}
 @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
-.eyebrow{font-size:13px;letter-spacing:2px;color:var(--teal);margin-bottom:4px}
-#card h2{font-family:var(--f-title);font-weight:400;font-size:26px;margin:0 0 12px;color:#efe5cc}
-#card p{line-height:1.75;font-size:17px;margin:8px 0}
-.scrap{background:#0f1622;border-left:3px solid #3a4c69;padding:10px 14px;border-radius:6px;line-height:1.75;font-size:16.5px;color:#cdd6e3;margin:10px 0}
-.qtext{font-size:18px;line-height:1.7;margin:14px 0 10px}
+.eyebrow{font-size:14.5px;letter-spacing:2px;color:var(--teal);margin-bottom:4px}
+#card h2{font-family:var(--f-title);font-weight:400;font-size:28.5px;margin:0 0 12px;color:#efe5cc}
+#card p{line-height:1.75;font-size:18.5px;margin:8px 0}
+.scrap{background:#0f1622;border-left:3px solid #3a4c69;padding:10px 14px;border-radius:6px;line-height:1.75;font-size:18px;color:#cdd6e3;margin:10px 0}
+.qtext{font-size:20px;line-height:1.7;margin:14px 0 10px}
 .photo{width:100%;border-radius:8px;margin:6px 0}
 .ans{position:relative;min-height:120px}
 .opts{display:grid;gap:9px}
-.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#101827;border:1px solid #273650;border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.5}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#101827;border:1px solid #273650;border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.5}
 .opt .k{font-family:var(--f-bone);color:var(--teal);min-width:20px}
 .opt.on{border-color:var(--gold);background:#1a1a12}
 .opt.good{border-color:#57c08e;background:#0f2219}
 .opt.bad{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{background:#101827;border:1px solid #273650;border-radius:22px;padding:10px 16px;font-size:16.5px}
+.chip{background:#101827;border:1px solid #273650;border-radius:22px;padding:10px 16px;font-size:18px}
 .chip.on{border-color:#57c08e;background:#0f2219;color:#9fe0bd}
 .chip.bad{animation:shake .4s;border-color:var(--red)}
-.seq{margin-top:10px;font-size:15px;color:var(--mute)}
+.seq{margin-top:10px;font-size:16.5px;color:var(--mute)}
 .inrow{display:flex;gap:8px}
-.inrow input{flex:1;font-family:var(--f-body);font-size:20px;padding:10px 14px;border-radius:10px;border:1px solid #2d3d57;background:#070b12;color:var(--ink);outline:none}
+.inrow input{flex:1;font-family:var(--f-body);font-size:22px;padding:10px 14px;border-radius:10px;border:1px solid #2d3d57;background:#070b12;color:var(--ink);outline:none}
 .inrow input:focus{border-color:var(--teal)}
-.go{background:#1b2a3f;border:1px solid #39506f;border-radius:10px;padding:10px 18px;font-size:16px;color:#e6edf6}
+.go{background:#1b2a3f;border:1px solid #39506f;border-radius:10px;padding:10px 18px;font-size:17.5px;color:#e6edf6}
 .go.pri{background:#264536;border-color:#3f7a5d}
 .go.ghost{background:transparent}
 .go:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
-.say{min-height:22px;margin-top:10px;font-size:15.5px}
+.say{min-height:22px;margin-top:10px;font-size:17px}
 .say.no{color:#ff9a9a}.say.ok{color:#8fe0b5}
-.hintbtn{background:transparent;border:1px dashed #3d5170;border-radius:10px;padding:8px 14px;font-size:14.5px;color:#9fb0c8}
-.hint{margin-top:10px;background:#0f1a16;border:1px solid #24493b;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.65;color:#bfe6d2}
-.hint b{display:block;font-size:12px;letter-spacing:1px;color:#6fbf9a;margin-bottom:2px}
+.hintbtn{background:transparent;border:1px dashed #3d5170;border-radius:10px;padding:8px 14px;font-size:16px;color:#9fb0c8}
+.hint{margin-top:10px;background:#0f1a16;border:1px solid #24493b;border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.65;color:#bfe6d2}
+.hint b{display:block;font-size:13px;letter-spacing:1px;color:#6fbf9a;margin-bottom:2px}
 
 /* 오답 잠금 */
 .lock{position:absolute;inset:-4px;background:rgba(3,5,9,.94);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;z-index:5;border:1px solid #3b1f24;animation:pop .2s}
-.lock .cnt{font-family:var(--f-bone);font-size:46px;color:var(--red);line-height:1}
-.lock .msg{font-size:16px;color:#d9c3c3;padding:0 14px}
-.lock .msg.chalky{font-family:var(--f-chalk);font-size:30px;color:#f1f1ea}
-.lock .sub{font-size:13px;color:#7d8798}
+.lock .cnt{font-family:var(--f-bone);font-size:50.5px;color:var(--red);line-height:1}
+.lock .msg{font-size:17.5px;color:#d9c3c3;padding:0 14px}
+.lock .msg.chalky{font-family:var(--f-chalk);font-size:33px;color:#f1f1ea}
+.lock .sub{font-size:14.5px;color:#7d8798}
 
 /* 뼈 선배 */
 #bone{position:fixed;right:18px;bottom:90px;z-index:72;display:flex;align-items:flex-end;gap:8px;transform:translateY(calc(100% + 130px));transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
@@ -216,7 +216,7 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 @keyframes talk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2deg)}50%{transform:translateY(0) scale(1.03)}75%{transform:translateY(-1px) rotate(2deg)}}
 @keyframes sig{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){#bone .face,#bone .face>*,.wsbox .av>*,.jaw,.wsbox.teacher .av::after{animation:none!important}}
-.bub{background:#f5f1e6;color:#1b1b1b;font-family:var(--f-bone);font-size:21px;line-height:1.35;padding:12px 16px;border-radius:18px 18px 4px 18px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.bub{background:#f5f1e6;color:#1b1b1b;font-family:var(--f-bone);font-size:23px;line-height:1.35;padding:12px 16px;border-radius:18px 18px 4px 18px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 
 /* 효과 */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:66}
@@ -228,7 +228,7 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 @keyframes bo{0%{opacity:0}15%{opacity:.96}70%{opacity:.9}100%{opacity:0}}
 .sil{position:fixed;inset:0;z-index:65;pointer-events:none;background:radial-gradient(ellipse 9% 30% at 50% 58%,rgba(0,0,0,.95),transparent 70%),radial-gradient(circle 4.5% at 50% 26%,rgba(0,0,0,.95),transparent 72%);animation:sil 1.8s ease forwards}
 @keyframes sil{0%,100%{opacity:0}20%,45%{opacity:1}30%{opacity:.2}}
-.wall{position:fixed;inset:0;z-index:65;pointer-events:none;font-family:var(--f-chalk);color:rgba(235,240,232,.16);font-size:44px;line-height:1.1;overflow:hidden;padding:20px;word-break:keep-all;animation:wallin 5s ease forwards}
+.wall{position:fixed;inset:0;z-index:65;pointer-events:none;font-family:var(--f-chalk);color:rgba(235,240,232,.16);font-size:48.5px;line-height:1.1;overflow:hidden;padding:20px;word-break:keep-all;animation:wallin 5s ease forwards}
 @keyframes wallin{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
 
 /* 학습지 알림 */
@@ -240,31 +240,31 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 .wshead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .wshead .av{width:74px;height:74px;border-radius:14px;flex:none;overflow:hidden;display:grid;place-items:center;background:#0a120e;border:1px solid #2b5843}
 .wshead .av img{width:100%;height:100%;object-fit:cover}
-.wshead .nm{font-size:14px;color:#8fd3b0;letter-spacing:1px}
+.wshead .nm{font-size:15.5px;color:#8fd3b0;letter-spacing:1px}
 .wsbox.bone .nm{color:#ddd}
 .wsbox.journal .nm{color:#6b5a3a}
-.wstext{font-size:18px;line-height:1.7}
-.wsbox.bone .wstext{font-family:var(--f-bone);font-size:21px}
-.wsbox.journal .wstext{font-family:var(--f-note);font-size:23px;line-height:1.5}
-.wsslot{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:16px;line-height:1.6}
+.wstext{font-size:20px;line-height:1.7}
+.wsbox.bone .wstext{font-family:var(--f-bone);font-size:23px}
+.wsbox.journal .wstext{font-family:var(--f-note);font-size:25.5px;line-height:1.5}
+.wsslot{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:17.5px;line-height:1.6}
 .wsbox.journal .wsslot{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.25)}
 .static{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);animation:stat .2s steps(2) infinite}
 @keyframes stat{50%{background-position:0 2px}}
 
 /* 쪽지·일지 */
-.paper{background:var(--paper);color:#2b2418;border-radius:6px;padding:18px 20px;font-family:var(--f-note);font-size:23px;line-height:1.5;box-shadow:inset 0 0 40px rgba(120,90,40,.25);margin:8px 0}
+.paper{background:var(--paper);color:#2b2418;border-radius:6px;padding:18px 20px;font-family:var(--f-note);font-size:25.5px;line-height:1.5;box-shadow:inset 0 0 40px rgba(120,90,40,.25);margin:8px 0}
 .paper .ln{display:block}
-.paper.log{font-size:21px}
+.paper.log{font-size:23px}
 .paper.log .ln{border-bottom:1px solid rgba(80,60,30,.25);padding:2px 0}
 .big{display:block;margin:6px auto;max-height:220px;max-width:70%}
 
 /* 미니게임 */
-.mg-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px;font-size:14.5px;color:var(--mute)}
+.mg-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px;font-size:16px;color:var(--mute)}
 .tbar{height:6px;background:#1a2333;border-radius:4px;overflow:hidden;flex:1;margin-left:12px}
 .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .25s linear}
 .match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 70px;padding:4px 0}
 .match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.mcell{background:#101827;border:1px solid #273650;border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:17px;padding:6px}
+.mcell{background:#101827;border:1px solid #273650;border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:18.5px;padding:6px}
 .mcell svg{width:78px;height:40px}
 .mcell.sel{border-color:var(--gold)}
 .mcell.ok{border-color:#57c08e;background:#0f2219;opacity:.75}
@@ -273,17 +273,17 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 .mz{position:relative;border:0 solid #6d84a6}
 .mz.on{background:radial-gradient(circle,rgba(230,150,80,.55) 0 22%,rgba(230,150,80,.12) 23% 60%,transparent 62%)}
 .mz.cur{background:radial-gradient(circle,#ffd28a 0 26%,rgba(255,200,120,.25) 28% 60%,transparent 62%)}
-.mz .tag{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#9fb0c8;pointer-events:none;font-family:var(--f-bone)}
+.mz .tag{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#9fb0c8;pointer-events:none;font-family:var(--f-bone)}
 .mz .bulb{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #8a8f96;background:#1b1f25;pointer-events:none}
 .mz .bulb.lit{background:#ffe9a8;border-color:#fff3c9;box-shadow:0 0 14px 4px rgba(255,220,130,.7)}
-.mzmsg{text-align:center;font-size:15px;color:var(--mute);min-height:22px;margin-top:6px}
+.mzmsg{text-align:center;font-size:16.5px;color:var(--mute);min-height:22px;margin-top:6px}
 
 /* 시작 화면 */
 #start{position:fixed;inset:0;z-index:90;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:16px}
 #start .sbox.howto{max-width:660px;text-align:left;background:rgba(8,12,20,.85);padding:22px 28px;border-radius:16px;border:1px solid #2d3d57}
 #start .howto .steps li{text-align:left}
 .howto h2{text-align:center;margin:0 0 12px}
-.steps{margin:0 0 18px;padding-left:22px;line-height:1.7;font-size:16.5px}
+.steps{margin:0 0 18px;padding-left:22px;line-height:1.7;font-size:18px}
 .steps li{margin:6px 0}
 .dotx{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.3);margin-right:6px;vertical-align:-1px}
 .dotx.off{background:#8a8f98;box-shadow:0 0 0 3px rgba(138,143,152,.25)}
@@ -291,22 +291,22 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 #start::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82) 70%)}
 .sbox{position:relative;width:min(560px,100%);text-align:center}
 .sbox h1{font-family:var(--f-title);font-weight:400;font-size:clamp(30px,6vw,50px);line-height:1.25;margin:0 0 8px;color:#f0e6cc;text-shadow:0 4px 30px #000}
-.sbox .sub{color:#aab6c8;font-size:15px;margin-bottom:22px}
+.sbox .sub{color:#aab6c8;font-size:16.5px;margin-bottom:22px}
 .cls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
-.cls button{background:rgba(10,16,26,.85);border:1px solid #33465f;border-radius:22px;padding:9px 16px;font-size:16px}
+.cls button{background:rgba(10,16,26,.85);border:1px solid #33465f;border-radius:22px;padding:9px 16px;font-size:17.5px}
 .cls button.on{border-color:var(--gold);color:var(--gold)}
-.sbox input{width:100%;font-family:var(--f-body);font-size:20px;padding:12px 16px;border-radius:12px;border:1px solid #33465f;background:rgba(5,8,13,.9);color:var(--ink);text-align:center;outline:none}
-.sbox .go{margin-top:16px;font-size:19px;padding:12px 34px}
-.sbox .tip2{margin-top:14px;font-size:13px;color:#7f8ba0}
+.sbox input{width:100%;font-family:var(--f-body);font-size:22px;padding:12px 16px;border-radius:12px;border:1px solid #33465f;background:rgba(5,8,13,.9);color:var(--ink);text-align:center;outline:none}
+.sbox .go{margin-top:16px;font-size:21px;padding:12px 34px}
+.sbox .tip2{margin-top:14px;font-size:14.5px;color:#7f8ba0}
 
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:rgba(8,12,20,.95);border:1px solid #2d3d57;border-radius:24px;padding:10px 18px;font-size:15.5px;z-index:95;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:rgba(8,12,20,.95);border:1px solid #2d3d57;border-radius:24px;padding:10px 18px;font-size:17px;z-index:95;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
-.final{font-family:var(--f-bone);font-size:44px;letter-spacing:12px;text-align:center;color:var(--gold);margin:10px 0}
+.final{font-family:var(--f-bone);font-size:48.5px;letter-spacing:12px;text-align:center;color:var(--gold);margin:10px 0}
 .tally{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.tally div{background:#101827;border:1px solid #273650;border-radius:10px;padding:10px;text-align:center;font-size:14px;color:var(--mute)}
-.tally b{display:block;font-size:22px;color:var(--ink);font-family:var(--f-bone);margin-top:2px}
-.stars{text-align:center;font-size:40px;letter-spacing:6px;color:var(--gold)}
-.mcell.L.txt{font-size:14.5px;line-height:1.35;text-align:left;padding:6px 12px;justify-content:flex-start}
+.tally div{background:#101827;border:1px solid #273650;border-radius:10px;padding:10px;text-align:center;font-size:15.5px;color:var(--mute)}
+.tally b{display:block;font-size:24px;color:var(--ink);font-family:var(--f-bone);margin-top:2px}
+.stars{text-align:center;font-size:44px;letter-spacing:6px;color:var(--gold)}
+.mcell.L.txt{font-size:16px;line-height:1.35;text-align:left;padding:6px 12px;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -715,7 +715,7 @@ const SC={
     {x:32,y:70,w:11,h:10,t:'책상 위 마이크',q:'QW4'},
     {x:43,y:69,w:30,h:16,t:'믹서',go:'bmixer'},
     {x:79,y:73,w:20,h:15,t:'카세트 플레이어',go:'bdeck'},
-    {x:28,y:87,w:46,h:13,t:'책상 서랍',go:'bdrawer'},
+    {x:30,y:84,w:22,h:16,t:'책상 서랍',go:'bdrawer'},
     {x:95,y:14,w:5,h:45,t:'게시판',n:'board_bc'},
     {x:28,y:31,w:8,h:28,t:'복도로 나가는 문',act:'bcGate',done:()=>S.solved.GATE3}]},
   bspeaker:{name:'스피커',img:'broadcast_speaker.jpg',parent:'bc',spots:[
@@ -728,7 +728,8 @@ const SC={
     {x:61,y:10,w:15,h:23,t:'모니터 화면',q:'QW2'}]},
   bdeck:{name:'카세트 플레이어',img:'broadcast_deck.jpg',parent:'bc',spots:[
     {x:34,y:24,w:41,h:66,t:'카세트 플레이어',act:'deck',need:['battery','tape'],done:()=>S.flags.tapePlayed&&S.solved.QB5}]},
-  bdrawer:{name:'책상 서랍',img:'broadcast_drawer_closed.jpg',parent:'bc',spots:[
+  bdrawer:{name:'책상 서랍',img:'broadcast_drawer_closed.jpg',parent:'bc',
+    extra:()=>S.solved.QB4?'':'<div style="position:absolute;left:52.5%;top:55%;transform:translate(-50%,0);font-size:3em;pointer-events:none;filter:drop-shadow(0 .1em .25em rgba(0,0,0,.8))">🔒</div>',spots:[
     {x:31,y:37,w:46,h:34,t:'자물쇠 걸린 서랍',act:'bDrawer',done:()=>S.solved.QB4&&sceneDone('bdrawer_open')}]},
   bdrawer_open:{name:'열린 서랍',img:'broadcast_drawer_open.jpg',parent:'bc',spots:[
     {x:30,y:66,w:40,h:20,t:'서랍 바닥 글씨',q:'QW3'}],
@@ -956,8 +957,8 @@ function itemView(k){
 
 /* ═════════ 대화 상자 ═════════ */
 function open(html,wide){clearInterval(card._rt);card.classList.remove('reading');card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
-/* 글이 나오면 4초 동안 읽기만 (버튼 잠금) */
-const READ_SEC=(window.__READSEC??4);
+/* 글이 나오면 3초 동안 읽기만 (버튼 잠금) */
+const READ_SEC=(window.__READSEC??3);
 const READ_SEEN=new Set();
 function readHold(key,sec=READ_SEC){
   if(sec<=0)return;
@@ -1051,7 +1052,7 @@ const SPOOK=[
 ];
 function miss(k){
   S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
-  const lv=Math.min(S.wrongs[k],3)-1, secs=5*Math.min(S.wrongs[k],3);
+  const lv=Math.min(S.wrongs[k],3)-1, secs=S.wrongs[k]===1?3:5;  /* 오답 대기: 3초 → 5초 → 이후 계속 5초 */
   const mock=Math.random()<.5;
   const ans=$('#ans');if(!ans)return;
   const lk=document.createElement('div');lk.className='lock';
@@ -1090,14 +1091,14 @@ function doFx(t){
 function hintMaze(k,after){
   SND.tap();
   open(`<div class="eyebrow">힌트 받기</div><h2>환기구를 지나 무전기까지</h2>
-    <p style="font-size:15.5px">손가락으로 길을 따라 끌어서 <b>오른쪽 끝 무전기</b>까지 가자. 벽을 뚫고 가면 처음부터 다시.</p>
+    <p style="font-size:17px">손가락으로 길을 따라 끌어서 <b>오른쪽 끝 무전기</b>까지 가자. 벽을 뚫고 가면 처음부터 다시.</p>
     <div id="mz"></div><div class="mzmsg" id="mzmsg"></div>
     <div class="row"><button class="go ghost" id="x">문제로 돌아간다</button></div>`);
   $('#x').onclick=()=>quiz(k,after);
   mazeGame($('#mz'),{cols:7,rows:5,seed:Math.floor(Math.random()*1e6),goalTag:'📻',onWin:()=>{
     S.hints++;S.hintShown[k]=(S.hintShown[k]||0)+1;SND.radio();
     const h=Q[k].h[S.hintShown[k]-1];
-    wsShow({who:'teacher',text:`치익… 들리니? ${TEACHER_CALL}야.<br>${h}`,slot:null,delay:0,btn:'알겠어요'},()=>quiz(k,after));
+    wsShow({who:'teacher',text:`치익… 들리니? ${TEACHER_CALL}이야.<br>${h}`,slot:null,delay:0,btn:'알겠어요'},()=>quiz(k,after));
   }});
 }
 
@@ -1172,7 +1173,7 @@ function matchGame(onWin,O){
   O=O||{map:SYM,eb:'배전반',title:'차단기 이름표를 맞춰라',intro:'차단기 이름표가 다 떨어져 있다.',fail:'차단기가 다시 내려간다'};const MAP=O.map;
   const keys=Object.keys(MAP),L=shuffle(keys),Rr=shuffle(keys);const T=50;
   open(`<div class="eyebrow">${O.eb}</div><h2>${O.title}</h2>
-    <p style="font-size:15.5px">${O.intro} <b>왼쪽 설명</b>을 누르고, 알맞은 <b>오른쪽 낱말</b>을 눌러 선을 잇자. ${T}초 안에 모두!</p>
+    <p style="font-size:17px">${O.intro} <b>왼쪽 설명</b>을 누르고, 알맞은 <b>오른쪽 낱말</b>을 눌러 선을 잇자. ${T}초 안에 모두!</p>
     <div class="mg-top"><span id="mgc">0 / 6</span><div class="tbar"><i id="tb" style="width:100%"></i></div></div>
     <div class="match" id="mt"><svg class="lines" id="ln"></svg>
       ${L.map((k,i)=>`<div class="mcell L txt" data-k="${k}" style="grid-column:1;grid-row:${i+1}">${MAP[k]}</div>`).join('')}
@@ -1201,7 +1202,7 @@ function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
-  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:4));
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:3));
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
     <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b> — ${o.slot.t}</div>`:''}
@@ -1425,7 +1426,7 @@ function sortGame(){
   const C=[['코','호흡'],['숨관','호흡'],['숨관가지','호흡'],['허파','호흡'],['콩팥','배설'],['오줌관','배설'],['방광','배설'],['요도','배설']];
   const T=45;let deck=shuffle(C),left=T,ok=0,tm,busyS=false;
   open(`<div class="eyebrow">보건 책상</div><h2>이름표를 나눠 붙여라</h2>
-    <p style="font-size:15.5px">기록지에 붙어 있던 기관 이름표가 뒤섞였다. 나오는 이름표가 <b>호흡계</b>인지 <b>배설계</b>인지 골라 붙이자. ${T}초 안에 8장 모두! 틀리면 3초가 줄어든다.</p>
+    <p style="font-size:17px">기록지에 붙어 있던 기관 이름표가 뒤섞였다. 나오는 이름표가 <b>호흡계</b>인지 <b>배설계</b>인지 골라 붙이자. ${T}초 안에 8장 모두! 틀리면 3초가 줄어든다.</p>
     <div class="mg-top"><span id="mgc">0 / 8</span><div class="tbar"><i id="tb" style="width:100%"></i></div></div>
     <div class="sortcard" id="sc"></div>
     <div class="sortbtns"><button data-k="호흡">호흡계<small>공기가 드나드는 길</small></button><button data-k="배설">배설계<small>노폐물을 내보내는 길</small></button></div>
@@ -1454,7 +1455,7 @@ function memoryGame(){
   const P=[['🌱','새싹'],['🍃','잎'],['☀️','햇빛'],['💧','물'],['🌸','꽃'],['🌰','씨앗']];
   const cards=shuffle([...P,...P].map(([e,n],i)=>({e,n,k:n})));
   open(`<div class="eyebrow">원예 도구함</div><h2>같은 카드 짝 찾기</h2>
-    <p style="font-size:15.5px">칸마다 카드가 뒤집혀 꽂혀 있다. 두 장씩 뒤집어 <b>같은 카드</b>끼리 짝을 맞추자. 처음 3초 동안 모든 카드를 보여 준다. 잘 외워 두자!</p>
+    <p style="font-size:17px">칸마다 카드가 뒤집혀 꽂혀 있다. 두 장씩 뒤집어 <b>같은 카드</b>끼리 짝을 맞추자. 처음 3초 동안 모든 카드를 보여 준다. 잘 외워 두자!</p>
     <div class="mg-top"><span id="mgc">0 / 6 쌍</span><span id="mgt">뒤집은 횟수 0</span></div>
     <div class="mem">${cards.map((c,i)=>`<button class="mc up" data-i="${i}"><span class="e">${c.e}</span>${c.n}</button>`).join('')}</div>
     <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
@@ -1478,7 +1479,7 @@ function simonGame(){
   const P=[{k:'hi',n:'높은 소리',s:'진동수가 크다',f:880,v:.12},{k:'lo',n:'낮은 소리',s:'진동수가 작다',f:196,v:.14},{k:'loud',n:'큰 소리',s:'진폭이 크다',f:440,v:.3},{k:'soft',n:'작은 소리',s:'진폭이 작다',f:440,v:.025}];
   const LENS=[3,4,5,6];let round=0,seq=[],got=0,busyS=true;
   open(`<div class="eyebrow">믹서</div><h2>소리를 따라 하라</h2>
-    <p style="font-size:15.5px">믹서가 소리를 차례로 들려준다. 불이 켜진 버튼과 소리를 잘 기억했다가 <b>같은 순서로</b> 눌러 보자. 모두 4판이다.<br><span style="color:var(--mute)">소리가 꺼져 있어도 불빛만 보고 할 수 있다.</span></p>
+    <p style="font-size:17px">믹서가 소리를 차례로 들려준다. 불이 켜진 버튼과 소리를 잘 기억했다가 <b>같은 순서로</b> 눌러 보자. 모두 4판이다.<br><span style="color:var(--mute)">소리가 꺼져 있어도 불빛만 보고 할 수 있다.</span></p>
     <div class="mg-top"><span id="sr">1 / 4 판</span><span id="sm">잘 들어 봐…</span></div>
     <div class="simon">${P.map((p,i)=>`<button class="pad ${p.k}" data-i="${i}">${p.n}<small>${p.s}</small></button>`).join('')}</div>
     <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
@@ -1509,7 +1510,7 @@ function hiddenGame(){
   const T=[{n:'깨진 거울 조각',x:31,y:86,w:6.5,h:12},{n:'돋보기',x:71,y:57,w:10,h:12},{n:'시험관 꽂이',x:63,y:31,w:15,h:18},{n:'프리즘',x:38,y:82,w:9,h:14},{n:'볼록 렌즈',x:24,y:29,w:12,h:12}];
   const got=new Set();
   open(`<div class="eyebrow">어수선한 구석</div><h2>손전등으로 비춰 찾아라</h2>
-    <p style="font-size:15.5px">깜깜한 구석에 실험 도구가 잔뜩 쌓여 있다. 손가락을 움직여 손전등을 비추고, 아래 물건 5개를 찾아 눌러 보자.</p>
+    <p style="font-size:17px">깜깜한 구석에 실험 도구가 잔뜩 쌓여 있다. 손가락을 움직여 손전등을 비추고, 아래 물건 5개를 찾아 눌러 보자.</p>
     <div class="hg" id="hg"><img src="dark_hidden.jpg" alt=""><div class="torch"></div>
       ${T.map((t,i)=>`<button class="hgt" data-i="${i}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%" aria-label="${t.n}"></button>`).join('')}</div>
     <div class="hglist">${T.map((t,i)=>`<span id="hl${i}">${t.n}</span>`).join('')}</div>
@@ -1531,7 +1532,7 @@ function reflectGame(){
   const TURN={'\\':{E:'S',S:'E',W:'N',N:'W'},'/':{E:'N',N:'E',W:'S',S:'W'}};
   const D={E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]};
   open(`<div class="eyebrow">철문</div><h2>빛을 감지기까지 보내라</h2>
-    <p style="font-size:15.5px">왼쪽 손전등의 빛이 거울에 부딪혀 꺾인다. <b>거울을 눌러 방향을 바꿔</b> 빛이 위쪽의 <b>빛 감지기</b>에 닿게 하자.<br>빛이 거울에 부딪힐 때 들어오는 각과 나가는 각은 같다.</p>
+    <p style="font-size:17px">왼쪽 손전등의 빛이 거울에 부딪혀 꺾인다. <b>거울을 눌러 방향을 바꿔</b> 빛이 위쪽의 <b>빛 감지기</b>에 닿게 하자.<br>빛이 거울에 부딪힐 때 들어오는 각과 나가는 각은 같다.</p>
     <svg class="rf" id="rf" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"></svg>
     <div class="say" id="say"></div><div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
   $('#x').onclick=close;
@@ -1566,7 +1567,7 @@ function reflectGame(){
 
 function wireMaze(){
   open(`<div class="eyebrow">실험대</div><h2>끊어진 회로를 이어라</h2>
-    <p style="font-size:15.5px">전지(왼쪽 빛나는 칸)에서 출발해 손가락을 떼지 말고 <b>오른쪽 끝 스위치</b>까지 전선을 이어 보자. 벽에 닿으면 지지직, 처음부터.<br>회로가 이어지면 지나온 길의 전구가 켜진다. <b>몇 개가 켜졌는지 꼭 세어 두자.</b></p>
+    <p style="font-size:17px">전지(왼쪽 빛나는 칸)에서 출발해 손가락을 떼지 말고 <b>오른쪽 끝 스위치</b>까지 전선을 이어 보자. 벽에 닿으면 지지직, 처음부터.<br>회로가 이어지면 지나온 길의 전구가 켜진다. <b>몇 개가 켜졌는지 꼭 세어 두자.</b></p>
     <div id="mz"></div><div class="mzmsg" id="mzmsg"></div>
     <div class="row"><button class="go ghost" id="x">그만둔다</button></div>`);
   $('#x').onclick=close;
@@ -1604,24 +1605,24 @@ function onEnter(id){
   if(JUMPSCARE&&id==='prep'&&S.solved.QP1&&!S.seen.scare){S.seen.scare=1;setTimeout(()=>jumpScare({img:'scare_model.jpg',
     t:'…방금 뭐였지?',s:'눈앞에 인체 모형의 얼굴이 있었다. 눈을 번쩍 뜨고.<br>정신을 차리고 보니 인체 모형은 <b>서랍장 옆</b>에 서 있다. 아까는 방 한가운데 있었는데.<br>모형의 눈이 이쪽을 보고 있다.'}),1600)}
   if(id==='prep'&&!S.seen.prepIntro){S.seen.prepIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어.`,
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}이야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어.`,
       slot:null}),700)}
   if(id==='nurse'&&!S.seen.nurseIntro){S.seen.nurseIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 보건실이구나. ${TEACHER_CALL}야.<br>여긴 숨과 몸의 방이야. 뒷문에도 숫자 다이얼이 있대.`,
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 보건실이구나. ${TEACHER_CALL}이야.<br>여긴 숨과 몸의 방이야. 뒷문에도 숫자 다이얼이 있대.`,
       slot:null}),700)}
   if(id==='gh'&&!S.seen.ghIntro){S.seen.ghIntro=1;SND.whisper();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 옥상 온실이구나. ${TEACHER_CALL}야.<br>여긴 식물의 방이야. 계단 문에도 숫자 다이얼이 있대.`,
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 옥상 온실이구나. ${TEACHER_CALL}이야.<br>여긴 식물의 방이야. 계단 문에도 숫자 다이얼이 있대.`,
       slot:null}),700)}
   if(id==='lab'&&!S.seen.labIntro){S.seen.labIntro=1;
-    setTimeout(()=>{SND.chalk();wsShow({who:'teacher',text:`치익… 치지직… 들리니? ${TEACHER_CALL}야.<br>과학실에 갇혔다고? 침착해. 이 무전기로 도와줄게.<br>노란 점을 하나씩 눌러 살펴보자.`,
+    setTimeout(()=>{SND.chalk();wsShow({who:'teacher',text:`치익… 치지직… 들리니? ${TEACHER_CALL}이야.<br>과학실에 갇혔다고? 침착해. 이 무전기로 도와줄게.<br>노란 점을 하나씩 눌러 살펴보자.`,
       slot:null})},500)}
   if(id==='board'&&S.flags.power&&!S.seen.boardRed){S.seen.boardRed=1;SND.whisper()}
   if(id==='dark'&&!S.seen.darkIntro){S.seen.darkIntro=1;toast('손전등을 켰다. 손가락을 움직여 비춰 보자.');
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 암실까지 왔구나. ${TEACHER_CALL}야.<br>여긴 빛의 방이야. 철문은 빛으로만 열린대.`,
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 암실까지 왔구나. ${TEACHER_CALL}이야.<br>여긴 빛의 방이야. 철문은 빛으로만 열린대.`,
       slot:null}),900)}
   if(id==='dmirror'&&S.solved.QD3&&!S.seen.ghostSeen){S.seen.ghostSeen=1;SND.heart()}
   if(id==='bc'&&!S.seen.bcIntro){S.seen.bcIntro=1;SND.radio();
-    setTimeout(()=>wsShow({who:'teacher',text:`치익… 방송실이구나. ${TEACHER_CALL}야.<br>여긴 소리와 파동의 방이야. 복도로 나가는 문에도 숫자 다이얼이 있대.`,
+    setTimeout(()=>wsShow({who:'teacher',text:`치익… 방송실이구나. ${TEACHER_CALL}이야.<br>여긴 소리와 파동의 방이야. 복도로 나가는 문에도 숫자 다이얼이 있대.`,
       slot:null}),700)}
   if(id==='bwin'&&S.flags.tapePlayed&&!S.seen.shadow2){S.seen.shadow2=1;SND.heart()}
 }
@@ -1654,7 +1655,7 @@ function showResult(){
     <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
     <div class="tally"><div>한 번에 맞힌 문제<b>${first} / ${N}</b></div><div>뼈 선배가 웃은 횟수<b>${S.laugh}번</b></div>
       <div>받은 힌트<b>${S.hints}개</b></div><div>걸린 시간<b>${Math.floor(sec/60)}분 ${sec%60}초</b></div></div>
-    <p style="font-size:14px;color:var(--mute);text-align:center;margin-top:14px">여섯 개의 방을 모두 탈출했어요. 학습지의 빈칸을 다시 확인해 보세요.</p>
+    <p style="font-size:15.5px;color:var(--mute);text-align:center;margin-top:14px">여섯 개의 방을 모두 탈출했어요. 학습지의 빈칸을 다시 확인해 보세요.</p>
     <div class="row" style="justify-content:center"><button class="go ghost" id="x">처음부터 다시</button></div>`);
   if(stars===3)wsShow({who:'bone',text:'…한 번도 안 틀렸다고? 인정. 뼈 빠지게 인정.',slot:null,delay:0,btn:'헤헤'});
   wsShow({who:'teacher',text:`수고했어. 학습지 맨 아래 칸에 별 개수랑, 뼈 선배가 웃은 횟수 적어 두자.`,slot:{n:'결과',t:`별 ${stars}개 · 뼈 선배 웃음 ${S.laugh}번`}});
@@ -1680,9 +1681,9 @@ const SLIDES=[
     <p>숫자 <b>6개</b>를 모두 모으면 탈출 성공!</p>`},
   {t:'나를 도와줄 것',h:`<div class="who"><img src="teacher_radio.png" alt=""><div><b>가람쌤 (무전)</b><br>학교 밖에서 무전으로 힌트를 보내 준다.</div></div>
     <div class="who"><img src="skel_peek.png" alt=""><div><b>뼈 선배</b><br>과학실 해골 표본. 문제를 틀리면 놀리러 나타난다.</div></div>
-    <div class="who"><div style="font-size:44px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
+    <div class="who"><div style="font-size:48.5px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
 ];
-const SLIDE_SEC=(window.__READSEC??4);
+const SLIDE_SEC=(window.__READSEC??3);
 function introSlides(st,i){
   if(i>=SLIDES.length)return howTo(st);
   const sl=SLIDES[i];
@@ -1702,10 +1703,10 @@ function howTo(st){
       <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
-      <li>⏳ 글은 <b>4초 동안</b> 천천히 읽어요. 틀리면 <b>5초 → 10초 → 15초</b> 기다려야 해요.</li>
+      <li>⏳ 글은 <b>3초 동안</b> 천천히 읽어요. 틀리면 처음엔 <b>3초</b>, 그다음부터는 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
     </ol>
-    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">20</span>)</button></div></div>`;
-  let n=(window.__READSEC??20);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
+    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">15</span>)</button></div></div>`;
+  let n=(window.__READSEC??15);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
   if(n<=0){b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}
   else{const t=setInterval(()=>{n--;const e=$('#goN');if(e)e.textContent=n;if(n<=0){clearInterval(t);b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}},1000)}
   b.onclick=()=>{
@@ -1722,7 +1723,7 @@ $('#lookBtn').onclick=()=>{SND.tap();scene.querySelectorAll('.spot').forEach(b=>
 $('#sndBtn').onclick=e=>{SND.on=!SND.on;e.target.textContent=SND.on?'소리 켬':'소리 끔'};
 $('#logBtn').onclick=()=>{SND.tap();const pages=[['journal','J1'],['journal2','J2']].filter(([k])=>S.bag.includes(k));
   open(`<div class="eyebrow">지금까지</div><h2>일지</h2>${pages.length?pages.map(([,n])=>NOTE[n]().html).join(''):'<p style="color:var(--mute)">아직 주운 일지가 없다.</p>'}
-    <p style="font-size:14px;color:var(--mute)">비밀번호 숫자는 다시 보여 주지 않는다. 학습지에 적어 둔 것을 믿자.</p>
+    <p style="font-size:15.5px;color:var(--mute)">비밀번호 숫자는 다시 보여 주지 않는다. 학습지에 적어 둔 것을 믿자.</p>
     <div class="row"><button class="go ghost" id="x">덮는다</button></div>`);$('#x').onclick=close};
 /* 가끔 깜빡이는 형광등 (비상등 켜기 전) */
 setInterval(()=>{if(S.scene==='lab'&&!S.flags.power&&!veil.classList.contains('on')&&Math.random()<.5){scene.classList.add('flick');setTimeout(()=>scene.classList.remove('flick'),1700)}},14000);
