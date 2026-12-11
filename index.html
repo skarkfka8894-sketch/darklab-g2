@@ -1380,7 +1380,7 @@ Object.assign(ACT,{
     if(!held&&['heart','lung','stomach','liver'].every(k=>S.flags['p_'+k]))return story('인체 모형 · 기록 다시 보기','<p>모형의 가슴이 천천히 오르내린다.</p><div class="scrap">📝 인체 모형에 끼운 장기: <b>4개</b> (심장, 폐, 위, 간) → 학습지 12번 칸</div>','돌아간다');
     if(!held){const miss=['heart','lung','stomach','liver'].filter(k=>!S.flags['p_'+k]).map(k=>ITEMS[k].n.replace(' 부품',''));
       return story('텅 빈 인체 모형',`<p>모형의 장기가 모두 빠져 있다. 빈자리에 맞는 부품을 찾아 가방에서 골라 끼우자.</p><div class="scrap">아직 빈자리 — ${miss.join(', ')}</div>`,'돌아간다')}
-    quiz(Q[held],()=>{take(held);S.flags['p_'+held]=1;SND.heart();render();
+    quiz(Q[held],()=>{take(held);S.flags['p_'+held]=1;SND.heart();render();if(AFTER[Q[held]])AFTER[Q[held]]();
       if(['heart','lung','stomach','liver'].every(k=>S.flags['p_'+k]))setTimeout(()=>story('모형이 눈을 떴다',`<div class="scrap">마지막 부품을 끼우자 모형의 가슴이 오르내리고, 배 속에서 꾸르륵 소리가 난다.<br>감겨 있던 모형의 눈이 천천히 떠진다. 그리고 복도 문을 가리킨다.</div>`,'계속',()=>
         wsShow({who:'journal',text:'모형에 끼운 장기는 <b style="font-size:1.35em;color:#a11d1d">4개</b>. 심장, 폐, 위, 간.<br>학습지 12번 칸에 <b style="font-size:1.35em;color:#a11d1d">4</b> 적어. …이제 이 아이도 숨을 쉬고, 먹고, 피가 돈다.',slot:{n:12,t:'인체 모형에 끼운 장기 수: 4개'}})),600)});
   },
@@ -1582,13 +1582,13 @@ const AFTER={
     setTimeout(()=>jumpScare({img:'nurse_bed_shadow.jpg',size:'250% auto',pos:'45.8% 21.7%',
       t:'커튼이 확 젖혀졌다',s:'그림자가 커튼을 뚫고 나를 덮쳤다… 고 생각했다.<br>다시 보니 커튼은 그대로 닫혀 있다. 그런데 그 뒤의 그림자가 <b>이쪽으로 고개를 돌리고</b> 있다.'}),1800)},
   QP1:()=>{SND.creak();toast('뒤에서 무언가 바닥을 끄는 소리… 스윽.')},
-  QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>로 이루어져 있어.<br>좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:11,t:'심장의 방 수 (심방 + 심실)'}}),
-  QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파를 세어 봐.<br>왼쪽, 오른쪽… 그리고 커튼 쪽을 봐.',slot:{n:9,t:'포스터 속 허파의 개수'}})},
+  QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>, 모두 <b style="font-size:1.35em;color:#ffd76a">4개</b>의 방으로 이루어져 있어.<br>학습지 11번 칸에 <b style="font-size:1.35em;color:#ffd76a">2, 2, 4</b> 적어 둬. 좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:11,t:'심방 2개 + 심실 2개 = 심장의 방 4개'}}),
+  QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파는 왼쪽 하나, 오른쪽 하나. 모두 <b style="font-size:1.35em;color:#a11d1d">2개</b>.<br>학습지 9번 칸에 <b style="font-size:1.35em;color:#a11d1d">2</b> 적어. …그리고 커튼 쪽을 봐.',slot:{n:9,t:'포스터 속 허파의 개수: 2개'}})},
   QN2:()=>{SND.heart();toast('그림자가 숨을 멈췄다. 이쪽을 보는 것 같다.')},
   QG1:()=>{SND.whisper();toast('화분 쪽에서 바스락… 무언가 움직였다.')},
-  QG3:()=>wsShow({who:'teacher',text:`치익… 잘 찾았어. 초록색 알갱이가 <b>엽록체</b>야. 엽록체 속 엽록소가 빛에너지를 흡수해.<br>엽록체에서 이산화 탄소와 물로 <b>포도당과 산소</b>, 두 가지 물질이 만들어져.`,slot:{n:7,t:'광합성으로 만들어지는 물질의 수 (포도당, 산소)'}}),
+  QG3:()=>wsShow({who:'teacher',text:`치익… 잘 찾았어. 초록색 알갱이가 <b>엽록체</b>야. 엽록체 속 엽록소가 빛에너지를 흡수해.<br>엽록체에서 이산화 탄소와 물로 <b>포도당과 산소</b>, 두 가지 물질이 만들어져.<br>학습지 7번 칸에 <b style="font-size:1.35em;color:#ffd76a">포도당, 산소</b> 적어 둬.`,slot:{n:7,t:'광합성으로 생기는 것: 포도당, 산소 (2가지)'}}),
   QG5:()=>{SND.heart();toast('화분들이 동시에 고개를 숙였다…')},
-  QD1:()=>wsShow({who:'journal',text:'빛 세 가지를 모으면 흰빛.<br>이 세 빛을 잊지 마.',slot:{n:3,t:'빛의 삼원색 세 가지'}}),
+  QD1:()=>wsShow({who:'journal',text:'빛의 삼원색은 <b style="font-size:1.35em;color:#a11d1d">빨강, 초록, 파랑</b>. 세 빛을 모으면 흰빛.<br>학습지 3번 칸에 세 가지 모두 적어. 이 세 빛을 잊지 마.',slot:{n:3,t:'빛의 삼원색: 빨강, 초록, 파랑 (3가지)'}}),
   QD3:()=>{SND.whisper();toast('거울 속에 무언가 달라졌다…')},
   QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.`,slot:{n:5,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
   QB5:()=>{SND.heart();toast('창밖에서 무언가 움직였다…')},
@@ -1598,7 +1598,7 @@ const AFTER={
   QW4:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동이 진행할 때 매질이 진동하면서 <b>에너지</b>를 주변으로 전달해.<br>그래서 파도는 바위를 깎고, 지진파는 건물을 무너뜨리기도 해.`,slot:null}),
   Q1:()=>ACT.circuit(),
   Q4:()=>ACT.circuit(),
-  Q3:()=>wsShow({who:'journal',text:'적어 두지 않으면 잊어버린다.<br>나처럼.',slot:{n:1,t:'전류가 흐르는 코일 주위에 생기는 것'}}),
+  Q3:()=>wsShow({who:'journal',text:'전류가 흐르는 코일 주위에는 <b style="font-size:1.35em;color:#a11d1d">자기장</b>이 생긴다.<br>학습지 1번 칸에 <b style="font-size:1.35em;color:#a11d1d">자기장</b> 적어. 적어 두지 않으면 잊어버린다. 나처럼.',slot:{n:1,t:'전류가 흐르는 코일 주위에 생기는 것: 자기장'}}),
   Q5:()=>toast('주머니 속에 손전등이 있었다. 가방을 눌러 손에 들 수 있다.'),
 };
 function onEnter(id){
