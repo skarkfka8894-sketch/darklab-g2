@@ -516,7 +516,7 @@ const CELLS=(()=>{const cells=[[95,40],[165,30],[235,35],[305,45],[80,105],[150,
   <g clip-path="url(#fov)"><rect width="420" height="180" fill="#dfe9c4"/>
   ${cells.map(([x,y],i)=>`<rect x="${x-34}" y="${y-28}" width="68" height="56" rx="10" fill="#e9f1d2" stroke="#8aa26a" stroke-width="2.5"/>`+Array.from({length:7},(_,j)=>{const a=rnd(i*7+j)*6.28,r=10+rnd(i*13+j)*14;return `<ellipse cx="${(x+Math.cos(a)*r*1.3).toFixed(1)}" cy="${(y+Math.sin(a)*r*.8).toFixed(1)}" rx="5.5" ry="3.6" transform="rotate(${Math.round(a*57)} ${(x+Math.cos(a)*r*1.3).toFixed(1)} ${(y+Math.sin(a)*r*.8).toFixed(1)})" fill="#4f9a3a" stroke="#2c6421" stroke-width=".8"/>`}).join('')).join('')}</g>
   <circle cx="210" cy="90" r="86" fill="none" stroke="#000" stroke-width="3"/>
-  <path d="M232 105 L328 150" stroke="#ffd76a" stroke-width="1.8"/><text x="300" y="168" fill="#ffd76a" font-size="13" font-family="sans-serif">초록색 알갱이 = ?</text>
+  <path d="M232 105 L328 150" stroke="#ffd76a" stroke-width="1.8"/><text x="300" y="168" fill="#ffd76a" font-size="13" font-family="sans-serif">광합성 하는 곳 = ?</text>
   <path d="M150 80 L70 30" stroke="#9fd0ff" stroke-width="1.6"/><text x="18" y="24" fill="#9fd0ff" font-size="13" font-family="sans-serif">세포</text></svg>`})();
 const WAVE=`<svg class="wave" viewBox="0 0 420 150"><text x="10" y="20" fill="#8fe0b5" font-size="15" font-family="sans-serif">A</text><text x="10" y="95" fill="#8fe0b5" font-size="15" font-family="sans-serif">B</text>
   <path d="${Array.from({length:181},(_,i)=>`${i?'L':'M'}${30+i*2} ${42+22*Math.sin(i/180*Math.PI*2*3)}`).join(' ')}" fill="none" stroke="#7dffb0" stroke-width="2.5"/>
@@ -577,8 +577,8 @@ Object.assign(Q,{
     q:'잎이 청람색으로 변했다. 잎 속에 무엇이 있다는 뜻일까?',o:['녹말','포도당','산소','물'],a:['녹말'],
     h:['광합성으로 만들어진 포도당은 잎에서 다른 물질로 바뀌어 잠시 저장된다.','아이오딘 반응: 녹말을 만나면 청람색으로 변한다.']},
   QG3:{t:'현미경 속 잎',room:'온실',kind:'text',s:'반사경에 달빛이 비치자 시야가 밝아진다. 받침유리 위 얇은 잎 조각이 보인다. 세포마다 초록색 알갱이가 가득하다.'+CELLS,
-    q:'그림 속 초록색 알갱이에 들어 있는 초록색 색소는 엽록소이다. 엽록소가 들어 있고 광합성이 일어나는 장소, 곧 이 초록색 알갱이의 이름은? (세 글자)',a:['엽록체'],ph:'세 글자',
-    h:['엽록소는 알갱이 속에 든 색소의 이름이다. 묻는 것은 그 색소가 들어 있는 알갱이(장소)의 이름!','엽○체 — 광합성이 일어나는 곳.']},
+    q:'광합성이 일어나는 세포 속 작은 기관의 이름은? (세 글자)',a:['엽록체'],ph:'세 글자',
+    h:['그림 속 세포마다 가득한 초록색 알갱이가 바로 그 기관이다.','엽○체 — 광합성이 일어나는 곳.']},
   QG4:{t:'김 서린 유리',room:'온실',kind:'multi',pick:3,s:'김 서린 유리에 누가 손가락으로 써 놓았다. <b>「더 밝게. 더 따뜻하게. 이산화 탄소를 더 많이.」</b> 식물을 살리려던 사람의 마지막 메모 같다.',
     q:'광합성에 영향을 미치는 환경요인 세 가지를 고르자.',o:['빛의 세기','이산화 탄소의 농도','온도','화분의 색깔','물뿌리개의 크기'],a:['빛의 세기','이산화 탄소의 농도','온도'],
     h:['유리에 적힌 메모 세 줄을 다시 읽어 보자.','빛이 셀수록, 이산화 탄소가 많을수록 광합성이 활발해진다. 온도는 알맞을 때 가장 활발하다.']},
@@ -1039,7 +1039,7 @@ function solve(k,after){
   render();veil.classList.add('on');
 }
 
-/* ── 틀렸을 때: 5→10→15초(그 뒤 계속 15초) 기다림 + 뼈 선배 / 으스스한 일 ── */
+/* ── 틀렸을 때: 매번 5초 기다림 + 뼈 선배 / 으스스한 일 ── */
 const MOCK=[
   [()=>'찍었지? 다 봤어 ㅋ',()=>'음~ 그건 아니지~',()=>'문제 다시 읽어 봐~ 천천히~',()=>'보기를 다 눌러 볼 생각이었지?'],
   [()=>'이 속도면 졸업 전엔 나가겠네~',()=>'나도 그렇게 찍다가 뼈만 남았어.',()=>`${josa(F(1),'은는')} 이거 한 번에 맞혔는데?`,()=>'천천히. 문제는 도망 안 가.'],
@@ -1052,7 +1052,7 @@ const SPOOK=[
 ];
 function miss(k){
   S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
-  const lv=Math.min(S.wrongs[k],3)-1, secs=S.wrongs[k]===1?3:5;  /* 오답 대기: 3초 → 5초 → 이후 계속 5초 */
+  const lv=Math.min(S.wrongs[k],3)-1, secs=5;  /* 오답 대기: 틀릴 때마다 5초 */
   const mock=Math.random()<.5;
   const ans=$('#ans');if(!ans)return;
   const lk=document.createElement('div');lk.className='lock';
@@ -1703,7 +1703,7 @@ function howTo(st){
       <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
-      <li>⏳ 글은 <b>3초 동안</b> 천천히 읽어요. 틀리면 처음엔 <b>3초</b>, 그다음부터는 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
+      <li>⏳ 글은 <b>3초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
     </ol>
     <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">15</span>)</button></div></div>`;
   let n=(window.__READSEC??15);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
