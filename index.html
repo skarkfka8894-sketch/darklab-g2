@@ -1244,7 +1244,7 @@ const ACT={
   },
   drawerR(){
     if(S.solved.Q2){SND.creak();return go('drawerR',[...scene.querySelectorAll('.spot')][2])}
-    quiz('Q2',()=>{SND.unlock();toast('자물쇠가 툭 떨어졌다.');setTimeout(()=>{SND.creak();go('drawerR',[...scene.querySelectorAll('.spot')][2])},300)});
+    quiz('Q2',()=>{SND.unlock();toast('자물쇠가 툭 떨어졌다.');setTimeout(()=>{SND.creak();go('drawerR',[...scene.querySelectorAll('.spot')][2]);wsShow({who:'teacher',text:`치익… 열었구나. 전류 = 전압 ÷ 저항 = 6 ÷ 3 = <b style="font-size:1.35em;color:#ffd76a">2 A</b>.<br>학습지 과학실 칸 아래 <b>첫째</b> 식의 <b>서랍</b> 자리에 <b style="font-size:1.35em;color:#ffd76a">2</b> 적어 둬. 첫 번째 문 열 때 필요해.`,slot:{n:'첫째 식 서랍',t:'서랍 자물쇠 번호: 2'}})},300)});
   },
   darkDoor(using){
     if(!S.flags.doorUnlocked){
@@ -1590,7 +1590,7 @@ const AFTER={
   QG5:()=>{SND.heart();toast('화분들이 동시에 고개를 숙였다…')},
   QD1:()=>wsShow({who:'journal',text:'빛의 삼원색은 <b style="font-size:1.35em;color:#a11d1d">빨강, 초록, 파랑</b>. 세 빛을 모으면 흰빛.<br>학습지 3번 칸에 세 가지 모두 적어. 이 세 빛을 잊지 마.',slot:{n:3,t:'빛의 삼원색: 빨강, 초록, 파랑 (3가지)'}}),
   QD3:()=>{SND.whisper();toast('거울 속에 무언가 달라졌다…')},
-  QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.`,slot:{n:5,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
+  QB3:()=>(take('fork'),wsShow({who:'teacher',text:`치익… 잘했어. 소리 모양(파형)을 보면 소리를 구별할 수 있어.<br>소리의 세기는 <b>진폭</b>, 높낮이는 <b>진동수</b>, 그리고 악기마다 다른 소리 느낌인 <b>음색</b>은 <b>파형</b>에 따라 달라져.<br>이 세 가지를 소리의 3요소라고 해.<br>학습지 5번 칸 괄호 앞에 <b style="font-size:1.35em;color:#ffd76a">세기, 높낮이, 음색</b> 적어 둬.`,slot:{n:5,t:'소리의 3요소: 세기(진폭), 높낮이(진동수), 음색(파형)'}})),
   QB5:()=>{SND.heart();toast('창밖에서 무언가 움직였다…')},
   QW1:()=>{SND.whisper();toast('나뭇잎이 멈췄다. 물결은 아직 퍼지고 있는데.')},
   QW2:()=>wsShow({who:'teacher',text:`치익… 잘했어. 파동에서 가장 높은 곳은 <b>마루</b>, 가장 낮은 곳은 <b>골</b>이야.<br>마루에서 이웃한 마루까지의 거리가 <b>파장</b>, 진동 중심에서 마루까지의 높이가 <b>진폭</b>이야.`,slot:null}),
