@@ -516,7 +516,7 @@ const CELLS=(()=>{const cells=[[95,40],[165,30],[235,35],[305,45],[80,105],[150,
   <g clip-path="url(#fov)"><rect width="420" height="180" fill="#dfe9c4"/>
   ${cells.map(([x,y],i)=>`<rect x="${x-34}" y="${y-28}" width="68" height="56" rx="10" fill="#e9f1d2" stroke="#8aa26a" stroke-width="2.5"/>`+Array.from({length:7},(_,j)=>{const a=rnd(i*7+j)*6.28,r=10+rnd(i*13+j)*14;return `<ellipse cx="${(x+Math.cos(a)*r*1.3).toFixed(1)}" cy="${(y+Math.sin(a)*r*.8).toFixed(1)}" rx="5.5" ry="3.6" transform="rotate(${Math.round(a*57)} ${(x+Math.cos(a)*r*1.3).toFixed(1)} ${(y+Math.sin(a)*r*.8).toFixed(1)})" fill="#4f9a3a" stroke="#2c6421" stroke-width=".8"/>`}).join('')).join('')}</g>
   <circle cx="210" cy="90" r="86" fill="none" stroke="#000" stroke-width="3"/>
-  <path d="M232 105 L328 150" stroke="#ffd76a" stroke-width="1.8"/><text x="300" y="168" fill="#ffd76a" font-size="13" font-family="sans-serif">광합성 하는 곳 = ?</text>
+  <circle cx="244.8" cy="110" r="8" fill="none" stroke="#ffd76a" stroke-width="2"/><path d="M252 113.5 L328 150" stroke="#ffd76a" stroke-width="1.8"/><text x="300" y="168" fill="#ffd76a" font-size="13" font-family="sans-serif">광합성 하는 곳 = ?</text>
   <path d="M150 80 L70 30" stroke="#9fd0ff" stroke-width="1.6"/><text x="18" y="24" fill="#9fd0ff" font-size="13" font-family="sans-serif">세포</text></svg>`})();
 const WAVE=`<svg class="wave" viewBox="0 0 420 150"><text x="10" y="20" fill="#8fe0b5" font-size="15" font-family="sans-serif">A</text><text x="10" y="95" fill="#8fe0b5" font-size="15" font-family="sans-serif">B</text>
   <path d="${Array.from({length:181},(_,i)=>`${i?'L':'M'}${30+i*2} ${42+22*Math.sin(i/180*Math.PI*2*3)}`).join(' ')}" fill="none" stroke="#7dffb0" stroke-width="2.5"/>
