@@ -20,6 +20,13 @@ async def main():
     async def spot(label):
       await pg.locator('.spot',has_text=label).first.click(); await W(1100)
     async def back(): await ws(); await pg.click('#back'); await W(1100)
+    async def relo(tag):  # 중간에 튕긴 것처럼 새로고침 → 이어서 하기
+      await ws(); await W(3500)
+      before=await pg.evaluate("JSON.stringify([S.scene,Object.keys(S.solved).length,S.bag.length,(S.slots||[]).join('')])")
+      await pg.reload(); await W(900)
+      await pg.click('#resumeBtn'); await W(1500)
+      after=await pg.evaluate("JSON.stringify([S.scene,Object.keys(S.solved).length,S.bag.length,(S.slots||[]).join('')])")
+      print('reload',tag,before,'->',after,'OK' if before==after else 'MISMATCH')
     async def cont():
       if await pg.is_visible('#x2'): await pg.click('#x2'); await W(700)
     async def choose(t): await pg.locator('.opt',has_text=t).first.click(); await W(400)
@@ -150,6 +157,7 @@ async def main():
     await pg.click('.it[data-k=fork]'); await W(300); await pg.click('#hold'); await W(400)
     await spot('스탠드 마이크'); await W(900); await pg.screenshot(path=SH+'64_wave.png')
     await choose('B ('); await cont(); await ws()
+    await relo('방송실')
     await spot('복도로 나가는 문'); await pg.fill('#inp','7'); await pg.click('#chk'); await W(400); await cont(); await W(700)
     await pg.click('#x'); await W(2200); await ws()
     await pg.screenshot(path=SH+'70_gh.png')
@@ -199,6 +207,7 @@ async def main():
     await spot('갈색 약병'); await choose('요소'); await cont(); await W(500)
     await pg.screenshot(path=SH+'86_key.png')
     await pg.click('.pick',force=True); await W(600); await back()
+    await relo('보건실')
     await spot('뒷문'); await pg.fill('#inp','6'); await pg.click('#chk'); await W(400); await cont(); await W(700)
     await pg.click('#x'); await W(2200); await ws()
     await pg.screenshot(path=SH+'90_prep.png')
@@ -232,6 +241,7 @@ async def main():
     await put('liver','텅 빈 배'); await choose('쓸개즙'); await cont(); await W(900)
     await pg.screenshot(path=SH+'95_model_full.png')
     await pg.click('#x'); await W(500); await ws(); await back()
+    await relo('준비실')
     await spot('복도로 나가는 문')
     FINAL=os.environ.get('FINAL','8')
     for i in range(12):

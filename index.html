@@ -284,6 +284,8 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 
 /* 시작 화면 */
 #start{position:fixed;inset:0;z-index:90;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:16px}
+#start .resume{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+#start .resume p{font-size:17px;margin:0}
 #start .sbox.howto{max-width:660px;text-align:left;background:rgba(8,12,20,.85);padding:22px 28px;border-radius:16px;border:1px solid #2d3d57}
 #start .howto .steps li{text-align:left}
 .howto h2{text-align:center;margin:0 0 12px}
@@ -1564,7 +1566,7 @@ function simonGame(){
       else{say('통과! 다음 판.',true);setTimeout(()=>{say('');next()},1100)}}});
   next();
 }
-function fillSlot(i,v){const e=$('#slots').children[i];e.textContent=v;e.style.color='var(--gold)';e.style.borderColor='#6b5a2a'}
+function fillSlot(i,v){(S.slots=S.slots||[])[i]=v;const e=$('#slots').children[i];e.textContent=v;e.style.color='var(--gold)';e.style.borderColor='#6b5a2a'}
 function toDark(){
   fillSlot(0,'5');SND.unlock();
   story('암실 문이 열린다',`<div class="scrap">다이얼이 맞물리는 소리. 문틈으로 더 짙은 어둠이 새어 나온다.<br>약품 냄새. 손전등을 켜고 한 걸음 들어선다.<br>등 뒤에서 문이 스르르 닫힌다. 이번에도.</div>`,'암실로',()=>go('dark'));
@@ -1694,7 +1696,7 @@ function onEnter(id){
 
 /* ═════════ 방 끝 ═════════ */
 function finish(){
-  SND.unlock();fillSlot(5,'8');
+  SND.unlock();fillSlot(5,'8');S.won=1;saveClear();
   const w=document.createElement('div');w.id='win';
   const word='탈출 성공!';
   w.innerHTML=`<div class="light"></div><div class="flash"></div><div class="door"><i></i><i></i></div>
@@ -1731,9 +1733,34 @@ function showResult(){
 function startScreen(){
   const st=$('#start');st.style.backgroundImage="url('title.jpg')";
   st.innerHTML=`<div class="sbox"><h1>불 꺼진 과학실의<br>마지막 실험</h1><div class="sub">2학년 과학 방탈출 · 혼자 하는 30분</div>
-    <div><button class="go pri" id="startBtn">시작한다</button></div>
+    ${hasSave()?`<div class="resume"><p>이 태블릿에 하던 기록이 있어요. <b>${SC[saveLoad().scene]?.name||''}</b>까지 왔어요.</p><button class="go pri" id="resumeBtn">이어서 하기</button><button class="go ghost" id="startBtn">처음부터</button></div>`
+      :`<div><button class="go pri" id="startBtn">시작한다</button></div>`}
     <div class="tip2">소리를 켜면 더 무섭습니다 · 학습지와 연필을 옆에 두세요<br>노란 점을 눌러 살펴보세요</div></div>`;
-  $('#startBtn').onclick=()=>{SND.ac();SND.tap();introSlides(st,0)};
+  $('#startBtn').onclick=()=>{
+    if(hasSave()&&!confirmBox())return;
+    saveClear();SND.ac();SND.tap();introSlides(st,0)};
+  const rb=$('#resumeBtn');if(rb)rb.onclick=()=>{SND.ac();SND.tap();resumeGame(st)};
+  function confirmBox(){const b=$('#startBtn');if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='정말 처음부터? 한 번 더 누르면 기록이 지워져요';b.classList.add('pri');return false}
+}
+/* ═════════ 태블릿에 진행 저장 · 이어서 하기 ═════════
+   화면이 조용할 때(창·알림·장면 이동이 없을 때 2.5초 이상)만 저장한다.
+   → 문제를 풀던 중에 튕기면 그 문제 직전부터 다시 이어진다. */
+const SAVE_KEY='darklab-g2-save-v1';
+function saveLoad(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
+function hasSave(){const s=saveLoad();return !!(s&&s.t0&&!s.won&&SC[s.scene])}
+function saveClear(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function saveNow(){if(!S.t0||S.won)return;try{const o={...S,sel:null,el:Date.now()-S.t0};localStorage.setItem(SAVE_KEY,JSON.stringify(o))}catch(e){}}
+let calmTicks=0;
+function isCalm(){return S.t0&&!S.won&&!$('#start')&&!veil.classList.contains('on')&&!$('#ws').classList.contains('on')&&!busy&&!$('#win')&&!lockTimer}
+setInterval(()=>{if(isCalm()){if(++calmTicks===5)saveNow()}else calmTicks=0},500);
+function resumeGame(st){
+  const o=saveLoad();if(!o)return;
+  const el=o.el||0;delete o.el;
+  Object.assign(S,o);S.sel=null;S.t0=Date.now()-el;
+  (S.slots||[]).forEach((v,i)=>{if(v!=null)fillSlot(i,v)});
+  st.style.transition='opacity .6s';st.style.opacity=0;setTimeout(()=>st.remove(),600);
+  render();bag();
+  setTimeout(()=>toast('하던 곳부터 이어서 해요. 학습지에 적은 것을 확인하세요.'),700);
 }
 /* 시작 전 이야기 슬라이드 (배경 → 목표 → 도와줄 사람) */
 const SLIDES=[
@@ -1748,7 +1775,7 @@ const SLIDES=[
     <div class="who"><img src="skel_peek.png" alt=""><div><b>뼈 선배</b><br>과학실 해골 표본. 문제를 틀리면 놀리러 나타난다.</div></div>
     <div class="who"><div style="font-size:48.5px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
 ];
-const SLIDE_SEC=(window.__READSEC??3);
+const SLIDE_SEC=(window.__READSEC??2);
 function introSlides(st,i){
   if(i>=SLIDES.length)return howTo(st);
   const sl=SLIDES[i];
