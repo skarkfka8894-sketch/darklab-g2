@@ -231,6 +231,10 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 .wall{position:fixed;inset:0;z-index:65;pointer-events:none;font-family:var(--f-chalk);color:rgba(235,240,232,.16);font-size:48.5px;line-height:1.1;overflow:hidden;padding:20px;word-break:keep-all;animation:wallin 5s ease forwards}
 @keyframes wallin{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
 
+/* 학습지에 안 써도 되는 글 표시 */
+.nowrite{margin:10px 0 2px;padding:7px 11px;border-radius:8px;background:rgba(120,180,255,.12);border:1px dashed rgba(150,200,255,.55);color:#cfe6ff;font-size:15.5px}
+.wsbox.journal .nowrite{color:#2b4a6b;background:rgba(60,110,170,.1);border-color:rgba(60,110,170,.5)}
+.bighint{display:block;margin-top:6px;color:#ffd76a}
 /* 학습지 알림 */
 #ws{z-index:80}
 .wsbox{width:min(520px,100%);border-radius:16px;padding:20px;position:relative;animation:pop .3s}
@@ -562,7 +566,7 @@ Object.assign(Q,{
     q:'마루 → 골 → 파장 → 진폭 차례대로 그림의 기호를 눌러 보자.',items:['㉠','㉡','㉢','㉣'],seq:[1,3,2,0],
     h:['물결에서 가장 높은 곳을 마루, 가장 낮은 곳을 골이라고 한다.','마루에서 이웃한 마루까지의 거리를 파장, 진동 중심에서 마루나 골까지의 거리를 진폭이라고 한다.']},
   QW3:{t:'서랍 바닥 글씨',room:'방송실',kind:'text',s:'서랍 바닥에 손톱으로 긁은 글씨가 있다. 긁힌 자국이 아직 하얗다.<br><b>「어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것. 물결파도, 소리도, 빛도 이것이다. 이름을 불러 줘.」</b>',
-    q:'어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것을 무엇이라고 할까? 두 글자로 넣자.',a:['파동'],ph:'두 글자',
+    q:'어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것을 무엇이라고 할까? 두 글자로 넣자. (초성힌트: ㅍㄷ)',a:['파동'],ph:'두 글자',
     h:['잔잔한 호수에 솔방울이 떨어지면 동그란 물결이 퍼져 나간다.','어느 한곳에서 발생한 진동이 주위로 퍼져 나가는 것을 파동이라고 한다.']},
   QW4:{t:'책상 위 마이크',room:'방송실',kind:'choice',s:'책상 위 마이크에 귀를 대자, 꺼져 있던 마이크에서 오래된 뉴스가 흘러나온다.<br>"…파도가 오랜 시간 동안 바위를 깎아 절벽을 만들었습니다… 지진파에 의해 건물이 무너졌습니다…"<br>마지막에 아주 작은 목소리. "…나도 이렇게 깎여 나갔어."',
     q:'파도가 바위를 깎고, 지진파가 건물을 무너뜨릴 수 있는 까닭은?',o:['파동이 진행할 때 에너지를 전달하기 때문에','매질이 파동을 따라 멀리 이동하기 때문에','파동은 진동하지 않기 때문에','바위와 건물이 물에 녹기 때문에'],a:['파동이 진행할 때 에너지를 전달하기 때문에'],
@@ -634,6 +638,56 @@ Object.assign(Q,{
     q:'학습지에 적어 둔 단서로 여섯째 자리 숫자를 계산해 넣자.',a:['8'],ph:'숫자 하나',
     h:['학습지 11번, 12번 칸을 다시 보자.','심장의 방 수(심방 2개 + 심실 2개) + 모형에 끼운 장기 수.']},
 });
+/* 마지막 힌트 = 정답에 가까운 결정적 힌트 */
+const BIG_HINT={
+  Q1:'정답은 「꺼○다」. 길이 하나뿐이라 한 곳만 끊겨도 모두 꺼진다.',
+  Q2:'6 ÷ 3 = □. 3 × □ = 6 이 되는 수가 정답!',
+  Q3:'정답은 「코일 주위에 자○○이 생겨서」.',
+  Q4:'차례: 전지 (−)극 → 스○○ → 전○ → 전지 (+)극',
+  Q5:'같은 N극끼리니까 정답은 「서로 ○○낸다」.',
+  Q6:'정답은 「마찰할 때 풍선과 머리카락이 ○○를 띠어서」.',
+  GATE:'불 켜진 전구 3개 + 서랍 자물쇠 번호 2 → 3 + 2 = □',
+  QD1:'정답: 빨○, 초○, 파○ — 이 세 가지를 골라!',
+  QD2:'돋보기로 보면 글씨가 커 보인다. 정답은 「실제보다 ○게 보인다」.',
+  QD3:'정답은 「실제와 ○다」.',
+  QD4:'입사각 35° = 반사각 □°. 들어온 각과 똑같은 숫자를 넣자.',
+  QD5:'무지개처럼 나뉜다. 정답은 「여러 가지 색의 빛으로 ○○다」.',
+  QD6:'정답은 「빛이 ○게 나아가서」.',
+  GATE2:'빛의 삼원색 3가지 + 거울 3개 → 3 + 3 = □',
+  QB1:'정답은 「스피커가 ○○기 때문에」.',
+  QB2:'정답은 「진○ (떨림의 크기)」.',
+  QB3:'물결이 더 촘촘한 쪽이 정답! A와 B 중 촘촘한 쪽을 고르자.',
+  QB4:'진동수 = 1초에 떨리는 횟수. 쪽지에 적힌 숫자 4○0 을 그대로 넣자.',
+  QB5:'정답은 「소리를 전달하는 ○○(공기 등)이 없어서」.',
+  QB6:'정답은 「빛이 소리보다 훨씬 ○○기 때문에」.',
+  QW1:'정답은 「제자리에서 위아래로 ○○만 한다」.',
+  QW2:'마루 = ㉡, 골 = ㉣. 가로 화살표 ㉢은 파장, 세로 화살표 ㉠은 진폭!',
+  QW3:'정답은 「파○」 (초성 ㅍㄷ). 물결파도 소리도 빛도 이것!',
+  QW4:'정답은 「파동이 진행할 때 ○○○를 전달하기 때문에」.',
+  GATE3:'소리의 3요소 3가지 + 믹서에서 넘긴 4판 → 3 + 4 = □',
+  QG1:'정답은 「물」과 「이○○ 탄소」. 산소·포도당은 만들어지는 쪽이다.',
+  QG2:'정답은 「녹○」.',
+  QG3:'정답은 「엽○체」. 가운데 글자는 「엽록소」의 둘째 글자와 같다.',
+  QG4:'정답: 빛의 ○○, 이산화 탄소의 ○○, 온○. 색깔·크기는 빼자.',
+  QG5:'밤엔 빛이 없어 광합성은 못 한다. 정답은 「호흡○ 한다」.',
+  QG6:'정답: 「적당한 양의 물」과 「알맞은 ○○」. 빛과 흙은 없어도 싹이 튼다.',
+  GATE4:'광합성으로 생기는 물질 2가지(포도당, 산소) + 카드 짝 6쌍 → 2 + 6 = □',
+  QN1:'차례: 코 → 숨○ → 숨관○○ → 허파꽈리',
+  QN2:'정답은 「갈비뼈는 ○라가고, 가로막은 ○려간다」.',
+  QN3:'숨 쉬어 들어온 기체가 혈액으로 들어간다. 정답은 「산○」.',
+  QN4:'정답은 「콩○」 (초성 ㅋㅍ).',
+  QN5:'정답은 「요○」 (초성 ㅇㅅ).',
+  QN6:'정답은 「약 3○.5 °C」.',
+  GATE5:'포스터 속 허파 2개 + 배설계 이름표 4장 → 2 + 4 = □',
+  QP1:'정답은 「포○당」.',
+  QP3:'정답은 「쓸○즙」.',
+  QP5:'정답은 「적○구」. 붉은색 혈구!',
+  QP6:'정답은 「몸 곳곳에 산소와 영양소를 더 많이 ○○기 위해서」.',
+  GATE6:'심장의 방 4개 + 모형에 끼운 장기 4개 → 4 + 4 = □'
+};
+for(const k in BIG_HINT){const h=Q[k].h;h[h.length-1]+=`<br><b class="bighint">👉 ${BIG_HINT[k]}</b>`}
+/* 문 다이얼: 6자리 전체 비밀번호(앞자리까지)를 넣어도 정답으로 인정 */
+['GATE','GATE2','GATE3','GATE4','GATE5','GATE6'].forEach((k,i)=>Q[k].code='567868'.slice(0,i+1));
 const MAIN_Q=['Q1','Q2','Q3','Q4','Q5','Q6','QD1','QD2','QD3','QD4','QD5','QD6','QB1','QB2','QB3','QB4','QB5','QB6','QW1','QW2','QW3','QW4','QG1','QG2','QG3','QG4','QG5','QG6','QN1','QN2','QN3','QN4','QN5','QN6','QP1','QP2','QP3','QP4','QP5','QP6'];
 
 /* ── 장면 ── x,y,w,h 는 그림 크기의 % */
@@ -957,8 +1011,8 @@ function itemView(k){
 
 /* ═════════ 대화 상자 ═════════ */
 function open(html,wide){clearInterval(card._rt);card.classList.remove('reading');card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
-/* 글이 나오면 3초 동안 읽기만 (버튼 잠금) */
-const READ_SEC=(window.__READSEC??3);
+/* 글이 나오면 1초 동안 읽기만 (버튼 잠금) */
+const READ_SEC=(window.__READSEC??1);
 const READ_SEEN=new Set();
 function readHold(key,sec=READ_SEC){
   if(sec<=0)return;
@@ -974,11 +1028,12 @@ function say(t,ok){const e=$('#say');if(e){e.textContent=t;e.className='say '+(o
 let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
 function story(title,html,btn='계속',cb){open(`<div class="eyebrow">${SC[S.scene].name}</div><h2>${title}</h2>${html}<div class="row"><button class="go pri" id="x">${btn}</button></div>`);$('#x').onclick=()=>{close();cb&&cb()};readHold('st:'+title+'|'+html)}
 function readNote(k){S.read[k]=1;SND.noise(.25,.05,1500,{type:'bandpass'});const n=NOTE[k]();
-  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold('n:'+k+'|'+n.t+'|'+(n.html||n.s))}
+  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}${NOWRITE}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold('n:'+k+'|'+n.t+'|'+(n.html||n.s))}
 
 /* ═════════ 문제 ═════════ */
 let lockTimer=null;
 function quiz(k,after){
+  if(lockTimer){clearInterval(lockTimer);lockTimer=null;hideBone()}
   const q=Q[k];
   if(S.solved[k]&&k!=='GATE'){open(`<div class="eyebrow">${q.room}</div><h2>${q.t}</h2><p>이미 풀었다. 더 볼 것은 없다.</p><div class="row"><button class="go ghost" id="x">돌아간다</button></div>`);return $('#x').onclick=close}
   const shown=S.hintShown[k]||0;
@@ -1015,9 +1070,13 @@ function quiz(k,after){
       if([...picked].every(t=>q.a.includes(t))){card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(picked.has(x.dataset.t))x.classList.add('good')});$('#chk').disabled=true;win()}
       else{card.querySelectorAll('.opt.on').forEach(x=>{x.classList.remove('on')});picked.clear();$('#chk').disabled=true;wrong(null)}};
   }else if(q.kind==='text'){
-    const inp=$('#inp');const norm=s=>s.replace(/\s|℃|°C|°|A|a|암페어|도|Hz|hz|헤르츠/g,'').trim();
+    const inp=$('#inp');const norm=s=>s.normalize('NFKC').replace(/\s|℃|°C|°|A|a|암페어|도|Hz|hz|헤르츠/g,'').trim();
+    const numeric=q.a.every(x=>/^\d+$/.test(x));
+    const isRight=v=>{v=v.normalize('NFKC');
+      if(numeric){const d=v.replace(/\D/g,'');return q.a.includes(d)||(!!q.code&&d===q.code)}
+      return q.a.map(norm).includes(norm(v))};
     const chk=()=>{if(lockTimer)return;if(!inp.value.trim())return;
-      if(q.a.map(norm).includes(norm(inp.value))){inp.disabled=true;$('#chk').disabled=true;win()}else{inp.value='';wrong(null)}};
+      if(isRight(inp.value)){inp.disabled=true;$('#chk').disabled=true;win()}else{inp.value='';wrong(null)}};
     $('#chk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
   }else if(q.kind==='order'){
     let got=[];
@@ -1051,7 +1110,7 @@ const SPOOK=[
   [{m:'다시 읽어',fx:'wall',chalk:true},{m:'심장 소리가 점점 커진다.',fx:'heart'}],
 ];
 function miss(k){
-  S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
+  const q0=Q[k];S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
   const lv=Math.min(S.wrongs[k],3)-1, secs=5;  /* 오답 대기: 틀릴 때마다 5초 */
   const mock=Math.random()<.5;
   const ans=$('#ans');if(!ans)return;
@@ -1060,9 +1119,14 @@ function miss(k){
   if(mock){S.laugh++;msg=rnd(MOCK[lv])();showBone(msg);SND.laugh();lk.innerHTML=`<div class="cnt" id="cnt">${secs}</div><div class="msg">뼈 선배가 웃고 있다.</div><div class="sub">문제를 다시 읽으며 기다리자</div>`}
   else{const sp=rnd(SPOOK[lv]);doFx(sp.fx);lk.innerHTML=`<div class="cnt" id="cnt">${secs}</div><div class="msg${sp.chalk?' chalky':''}">${sp.m}</div><div class="sub">숨을 죽이고 문제를 다시 읽자</div>`}
   ans.appendChild(lk);say('');
+  /* 기다리는 동안 입력칸·확인 버튼도 잠가 둔다 (몰래 눌러도 무시되는 일 방지) */
+  const locked=[...ans.querySelectorAll('input,#chk')].filter(e=>!e.disabled);locked.forEach(e=>e.disabled=true);
+  if(lockTimer){clearInterval(lockTimer);lockTimer=null}
   let left=secs;
-  lockTimer=setInterval(()=>{left--;const c=$('#cnt');if(c)c.textContent=left;
-    if(left<=0){clearInterval(lockTimer);lockTimer=null;lk.remove();hideBone()}},1000);
+  const myLock=lockTimer=setInterval(()=>{left--;const c=lk.querySelector('.cnt');if(c)c.textContent=left;
+    if(left<=0||!lk.isConnected){clearInterval(myLock);if(lockTimer===myLock)lockTimer=null;lk.remove();hideBone();
+      locked.forEach(e=>{if(e.isConnected&&!S.solved[k])e.disabled=(e.id==='chk'&&q0.kind==='multi')});
+      const ip=ans.querySelector('input');if(ip&&ip.isConnected&&!ip.disabled)ip.focus()}},1000);
 }
 let boneT;
 function showBone(m){const B=$('#bone');B.classList.remove('laugh');void B.offsetWidth;B.classList.add('laugh');const f=$('#boneFace');f.innerHTML=imgOr('skel_peek.png',SKULL);$('#boneSay').textContent=m;$('#bone').classList.add('on');clearTimeout(boneT)}
@@ -1197,20 +1261,22 @@ function matchGame(onWin,O){
 
 /* ═════════ 학습지 알림 ═════════ */
 const wsQ=[];let wsOn=false;
+const NOWRITE='<div class="nowrite">📖 학습지에는 쓰지 않아도 돼요. 읽고 넘어가세요.</div>';
 function wsShow(o,cb){wsQ.push([o,cb]);if(!wsOn)wsNext()}
 function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
-  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:3));
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:1));
+  const btnT=o.btn||(o.slot?'다 적었어':'읽었어요');
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
-    <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b> — ${o.slot.t}</div>`:''}
-    <div class="row" style="justify-content:flex-end"><button class="go pri" id="wsok" ${d?'disabled':''}>${o.btn||'다 적었어'}${d?` (${d})`:''}</button></div></div>`;
+    <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b>에 적어요 — ${o.slot.t}</div>`:NOWRITE}
+    <div class="row" style="justify-content:flex-end"><button class="go pri" id="wsok" ${d?'disabled':''}>${btnT}${d?` (${d})`:''}</button></div></div>`;
   box.classList.add('on');
   if(o.who==='teacher')SND.radio();else if(o.who==='bone')SND.laugh();else SND.noise(.25,.05,1500,{type:'bandpass'});
   let left=d;const b=$('#wsok');
-  if(d){const t=setInterval(()=>{left--;b.textContent=`${o.btn||'다 적었어'}${left>0?` (${left})`:''}`;if(left<=0){clearInterval(t);b.disabled=false}},1000)}
+  if(d){const t=setInterval(()=>{left--;b.textContent=`${btnT}${left>0?` (${left})`:''}`;if(left<=0){clearInterval(t);b.disabled=false}},1000)}
   b.onclick=()=>{SND.tap();box.classList.remove('on');cb&&cb();setTimeout(wsNext,150)};
 }
 
@@ -1700,10 +1766,10 @@ function howTo(st){
     <ol class="steps">
       <li><span class="dotx"></span><b>노란 점</b>을 누르면 살펴보거나 과제를 풀 수 있어요.</li>
       <li><span class="dotx off"></span>과제를 해결하면 노란 점이 <b>회색으로 꺼져요</b>. 노란 점을 모두 끄면 문을 열 수 있어요.</li>
-      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
+      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.<br>📖 <b>학습지 칸 이름이 없는 글</b>은 읽기만 하고 넘어가요. 학습지에 쓰지 않아도 돼요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
-      <li>⏳ 글은 <b>3초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
+      <li>⏳ 글은 <b>1초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
     </ol>
     <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">15</span>)</button></div></div>`;
   let n=(window.__READSEC??15);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;

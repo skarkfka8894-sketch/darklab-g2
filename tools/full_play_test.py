@@ -19,7 +19,7 @@ async def main():
           await pg.wait_for_selector('#wsok:not([disabled])',timeout=8000); await pg.click('#wsok'); await W(400)
     async def spot(label):
       await pg.locator('.spot',has_text=label).first.click(); await W(1100)
-    async def back(): await pg.click('#back'); await W(1100)
+    async def back(): await ws(); await pg.click('#back'); await W(1100)
     async def cont():
       if await pg.is_visible('#x2'): await pg.click('#x2'); await W(700)
     async def choose(t): await pg.locator('.opt',has_text=t).first.click(); await W(400)
@@ -69,7 +69,7 @@ async def main():
     await pg.screenshot(path=SH+'18_maze_done.png'); await pg.mouse.up(); await W(900)
     await pg.click('#x'); await W(500); await ws()
     # 오른쪽 서랍
-    await spot('오른쪽 서랍'); await pg.fill('#inp','2'); await pg.click('#chk'); await W(400); await cont(); await W(1600)
+    await spot('오른쪽 서랍'); await pg.fill('#inp','2'); await pg.click('#chk'); await W(400); await cont(); await W(1600); await ws()
     await pg.screenshot(path=SH+'19_drawerR.png')
     for _ in range(2):
       await pg.click('.pick >> nth=0',force=True); await W(400)
@@ -232,7 +232,18 @@ async def main():
     await put('liver','텅 빈 배'); await choose('쓸개즙'); await cont(); await W(900)
     await pg.screenshot(path=SH+'95_model_full.png')
     await pg.click('#x'); await W(500); await ws(); await back()
-    await spot('복도로 나가는 문'); await pg.fill('#inp','8'); await pg.click('#chk'); await W(400); await cont(); await W(900)
+    await spot('복도로 나가는 문')
+    FINAL=os.environ.get('FINAL','8')
+    for i in range(12):
+      await pg.wait_for_selector('#inp:not([disabled])',timeout=9000)
+      await pg.fill('#inp',['9','567869'][i%2]); await pg.click('#chk'); await W(300)
+      dis=await pg.evaluate("document.querySelector('#inp').disabled")
+      if i==11: await pg.screenshot(path=SH+'95b_wrong12.png'); print('wrong12 locked input:',dis, 'wrongs',await pg.evaluate('S.wrongs.GATE6'))
+    await pg.wait_for_selector('#inp:not([disabled])',timeout=9000)
+    await pg.fill('#inp',FINAL); await pg.click('#chk'); await W(400)
+    print('GATE6 solved after 12 wrong:',await pg.evaluate('!!S.solved.GATE6'))
+    await cont(); await W(900)
+    print('win shown:',await pg.is_visible('#win'))
     await pg.screenshot(path=SH+'96_final.png')
     print('slots',await pg.evaluate("[...document.querySelectorAll('#slots span')].map(e=>e.textContent).join('')"))
     print('bag',await pg.evaluate("S.bag.join(',')"))
