@@ -232,8 +232,6 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 @keyframes wallin{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
 
 /* 학습지에 안 써도 되는 글 표시 */
-.nowrite{margin:10px 0 2px;padding:7px 11px;border-radius:8px;background:rgba(120,180,255,.12);border:1px dashed rgba(150,200,255,.55);color:#cfe6ff;font-size:15.5px}
-.wsbox.journal .nowrite{color:#2b4a6b;background:rgba(60,110,170,.1);border-color:rgba(60,110,170,.5)}
 .bighint{display:block;margin-top:6px;color:#ffd76a}
 /* 학습지 알림 */
 #ws{z-index:80}
@@ -250,8 +248,10 @@ body.shake #app,body.shake #frame{animation:shk .08s linear 10}
 .wstext{font-size:20px;line-height:1.7}
 .wsbox.bone .wstext{font-family:var(--f-bone);font-size:23px}
 .wsbox.journal .wstext{font-family:var(--f-note);font-size:25.5px;line-height:1.5}
-.wsslot{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:17.5px;line-height:1.6}
-.wsbox.journal .wsslot{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.25)}
+.wsslot{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(255,215,106,.14);border:2px solid #ffd76a;font-size:18.5px;line-height:1.6}
+.wsslot .wsgo{display:block;color:#ffd76a;font-size:1.12em;font-weight:800;margin-bottom:2px}
+.wsbox.journal .wsslot{background:rgba(161,29,29,.07);border-color:#a11d1d}
+.wsbox.journal .wsslot .wsgo{color:#a11d1d}
 .static{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);animation:stat .2s steps(2) infinite}
 @keyframes stat{50%{background-position:0 2px}}
 
@@ -1028,7 +1028,7 @@ function say(t,ok){const e=$('#say');if(e){e.textContent=t;e.className='say '+(o
 let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
 function story(title,html,btn='계속',cb){open(`<div class="eyebrow">${SC[S.scene].name}</div><h2>${title}</h2>${html}<div class="row"><button class="go pri" id="x">${btn}</button></div>`);$('#x').onclick=()=>{close();cb&&cb()};readHold('st:'+title+'|'+html)}
 function readNote(k){S.read[k]=1;SND.noise(.25,.05,1500,{type:'bandpass'});const n=NOTE[k]();
-  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}${NOWRITE}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold('n:'+k+'|'+n.t+'|'+(n.html||n.s))}
+  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold('n:'+k+'|'+n.t+'|'+(n.html||n.s))}
 
 /* ═════════ 문제 ═════════ */
 let lockTimer=null;
@@ -1261,17 +1261,16 @@ function matchGame(onWin,O){
 
 /* ═════════ 학습지 알림 ═════════ */
 const wsQ=[];let wsOn=false;
-const NOWRITE='<div class="nowrite">📖 학습지에는 쓰지 않아도 돼요. 읽고 넘어가세요.</div>';
 function wsShow(o,cb){wsQ.push([o,cb]);if(!wsOn)wsNext()}
 function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
   const d=o.delay??(window.__READSEC===0?0:(o.slot?10:1));
-  const btnT=o.btn||(o.slot?'다 적었어':'읽었어요');
+  const btnT=o.btn||(o.slot?'다 적었어':'확인');
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
-    <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b>에 적어요 — ${o.slot.t}</div>`:NOWRITE}
+    <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot"><span class="wsgo">✏️ 학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸에 적으세요!</span>${o.slot.t}</div>`:''}
     <div class="row" style="justify-content:flex-end"><button class="go pri" id="wsok" ${d?'disabled':''}>${btnT}${d?` (${d})`:''}</button></div></div>`;
   box.classList.add('on');
   if(o.who==='teacher')SND.radio();else if(o.who==='bone')SND.laugh();else SND.noise(.25,.05,1500,{type:'bandpass'});
@@ -1766,7 +1765,7 @@ function howTo(st){
     <ol class="steps">
       <li><span class="dotx"></span><b>노란 점</b>을 누르면 살펴보거나 과제를 풀 수 있어요.</li>
       <li><span class="dotx off"></span>과제를 해결하면 노란 점이 <b>회색으로 꺼져요</b>. 노란 점을 모두 끄면 문을 열 수 있어요.</li>
-      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.<br>📖 <b>학습지 칸 이름이 없는 글</b>은 읽기만 하고 넘어가요. 학습지에 쓰지 않아도 돼요.</li>
+      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
       <li>⏳ 글은 <b>1초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
