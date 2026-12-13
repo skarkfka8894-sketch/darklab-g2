@@ -1100,7 +1100,7 @@ function solve(k,after){
   render();veil.classList.add('on');
 }
 
-/* ── 틀렸을 때: 매번 5초 기다림 + 뼈 선배 / 으스스한 일 ── */
+/* ── 틀렸을 때: 매번 3초 기다림 + 뼈 선배 / 으스스한 일 ── */
 const MOCK=[
   [()=>'찍었지? 다 봤어 ㅋ',()=>'음~ 그건 아니지~',()=>'문제 다시 읽어 봐~ 천천히~',()=>'보기를 다 눌러 볼 생각이었지?'],
   [()=>'이 속도면 졸업 전엔 나가겠네~',()=>'나도 그렇게 찍다가 뼈만 남았어.',()=>`${josa(F(1),'은는')} 이거 한 번에 맞혔는데?`,()=>'천천히. 문제는 도망 안 가.'],
@@ -1113,7 +1113,7 @@ const SPOOK=[
 ];
 function miss(k){
   const q0=Q[k];S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
-  const lv=Math.min(S.wrongs[k],3)-1, secs=5;  /* 오답 대기: 틀릴 때마다 5초 */
+  const lv=Math.min(S.wrongs[k],3)-1, secs=3;  /* 오답 대기: 틀릴 때마다 3초 */
   const mock=Math.random()<.5;
   const ans=$('#ans');if(!ans)return;
   const lk=document.createElement('div');lk.className='lock';
@@ -1149,7 +1149,7 @@ function doFx(t){
   else if(t==='whisper'){SND.whisper();scene.classList.add('flick');setTimeout(()=>scene.classList.remove('flick'),1700)}
   else if(t==='foot'){SND.foot(5)}
   else if(t==='sil'){SND.buzz();const d=document.createElement('div');d.className='blackout';document.body.appendChild(d);const s=document.createElement('div');s.className='sil';document.body.appendChild(s);setTimeout(()=>{d.remove();s.remove()},1900)}
-  else if(t==='wall'){SND.chalk();const w=document.createElement('div');w.className='wall';w.textContent='다시 읽어 '.repeat(160);fx.appendChild(w);setTimeout(()=>w.remove(),5100)}
+  else if(t==='wall'){SND.chalk();const w=document.createElement('div');w.className='wall';w.textContent='다시 읽어 '.repeat(160);fx.appendChild(w);setTimeout(()=>w.remove(),3100)}
   else if(t==='heart'){SND.heart()}
 }
 
@@ -1268,7 +1268,7 @@ function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
-  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:1));
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?6:1));
   const btnT=o.btn||(o.slot?'다 적었어':'확인');
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
@@ -1795,7 +1795,7 @@ function howTo(st){
       <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
       <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
-      <li>⏳ 글은 <b>1초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>5초</b> 기다려야 해요.</li>
+      <li>⏳ 글은 <b>1초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>3초</b> 기다려야 해요.</li>
     </ol>
     <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">15</span>)</button></div></div>`;
   let n=(window.__READSEC??15);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
