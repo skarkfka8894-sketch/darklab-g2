@@ -1797,8 +1797,8 @@ function howTo(st){
       <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
       <li>⏳ 글은 <b>1초 동안</b> 천천히 읽어요. 틀릴 때마다 <b>3초</b> 기다려야 해요.</li>
     </ol>
-    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">15</span>)</button></div></div>`;
-  let n=(window.__READSEC??15);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
+    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">12</span>)</button></div></div>`;
+  let n=(window.__READSEC??12);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
   if(n<=0){b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}
   else{const t=setInterval(()=>{n--;const e=$('#goN');if(e)e.textContent=n;if(n<=0){clearInterval(t);b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}},1000)}
   b.onclick=()=>{
